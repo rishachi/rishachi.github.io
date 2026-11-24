@@ -1,5 +1,8 @@
 node_modules/
 source/
 tools/verify.mjs
+_references/
+.agent/
+dist/
 .DS_Store
 Thumbs.db

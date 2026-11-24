@@ -1,19 +1,26 @@
-# Ignore heavy media, vendor bundles & raw production project files (Rule 4)
-node_modules/
-source/
-assets/img/
-assets/video/
-assets/vendor/
-*.psd
-*.clip
-*.mov
+# Ignore heavy media, build artifacts & reference repos so context stays lean
 *.mp4
 *.webm
+*.mov
+*.tga
+*.clip
+*.psd
 *.aep
+*.aepx
 *.blend
 *.jpg
 *.jpeg
 *.png
 *.webp
 *.avif
+
+node_modules/
+dist/
+_references/
+source/
+public/assets/img/
+public/assets/video/
+assets/img/
+assets/video/
+assets/vendor/
 package-lock.json
