@@ -319,6 +319,7 @@ async function ingestPortfolio() {
         makeWebm: job.makeWebm,
         posterOut: path.join(outWorks, job.poster),
         posterSec: job.posterSec,
+        stripAudio: true,
       });
     } else {
       console.warn(`[WARN] Missing ${job.src}`);
