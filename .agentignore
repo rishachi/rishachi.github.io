@@ -18,8 +18,6 @@ node_modules/
 dist/
 _references/
 source/
-public/assets/img/
-public/assets/video/
 assets/img/
 assets/video/
 assets/vendor/

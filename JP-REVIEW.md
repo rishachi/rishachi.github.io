@@ -162,3 +162,39 @@ This document lists all new and updated Japanese strings introduced in the `port
 | `toast.copiedMail` | `✓ rikun113@gmail.com をクリップボードにコピーしました` | ✓ Copied rikun113@gmail.com to clipboard | Toast confirmation when copying email |
 
 
+
+---
+
+### 11. Studio v4 (2026-12-23) — `data/i18n.json` Japanese Localization Log
+- **Location**: `data/i18n.json` (`ja` locale) & `data/projects.json`
+
+| Key | Japanese Text | English Meaning | Notes |
+| :--- | :--- | :--- | :--- |
+| `header.status` | `フリーランス・リモート案件受付中` | Available for Freelance / Remote | Header status pill aligned with Career Radar remote hiring |
+| `hero.role` | `レイアウト・原画・動画仕上げ` | Layout / Genga / Douga & Shiage | Bilingual role headline |
+| `hero.statusBadge` | `フリーランス・リモート案件受付中（単価・トライアル相談可）` | Available for Freelance / Remote (Per-cut / trial negotiable) | Hero availability summary |
+| `hero.summary` | `タイムシート設計に基づいたリズム、閉じた正確な線画、Clip Studio Paint EX・RETAS PaintMan準拠のデジタル作画フローで1カットを通貫対応。有償トライアル、カット／枚単価でのリモートご依頼、日本のスタジオ様との協業に対応しております。` | End-to-end 2D cuts built on X-sheet rhythm, closed linework, and CSP EX / PaintMan workflow; ready for paid trials and per-cut / per-drawing remote work. | Market-fit positioning for Tokyo & global studios |
+| `player.title` | `24fps ショーリール再生デッキ` | 24fps Showreel Deck | Lightweight `<video>` player label |
+| `breakdown.stage.*` | `レイアウト (LO)` / `原画 (Genga)` / `仕上げ (Paint)` / `撮影 (Comp)` | Layout (LO) / Genga / Paint / Comp | 4-stage dual selector labels |
+| `works.filter.*` | `すべて` / `レイアウト` / `原画` / `動画 / 仕上げ` / `制作ツール` | All / Layout / Genga / Douga / Paint / Workflow Tools | Archive category tabs |
+| `spec.workVal` | `フリーランス / リモート · 有償トライアル可 · カット／枚単価相談可` | Freelance / Remote · Paid trial · Per-cut or per-drawing quote | Quick Spec panel |
+| `spec.langVal` | `英語（ビジネス流暢）・ベトナム語（母語）・日本語（中級 / JLPT N2取得目標）` | English (Fluent) · Vietnamese (Native) · Japanese (Intermediate, targeting JLPT N2) | Language readiness |
+| `contact.tzOverlap` | `時差2時間・東京の営業時間帯とリアルタイム連携可` | 2h offset — full Tokyo business-hours overlap | ICT / JST overlap note |
+| `contact.cvPrint` | `経歴シートを印刷 / PDF保存` | Print / Save Spec Sheet (PDF) | Shown cleanly until `assets/cv/PhatTran_CV.pdf` is added |
+
+---
+
+### 12. Art Curation & Authorship Audit (2026-12-23) — `data/projects.json`
+- **Location**: `data/projects.json` (`showreel.clips`, `breakdowns`, `works`)
+
+| ID | Japanese Text | English Meaning | Notes |
+| :--- | :--- | :--- | :--- |
+| `c278-genga` | `カット278 — アクション原画` / `Sino Linh — カット278 二人アクション原画` | Cut 278 — Two-Character Action Genga | Verified `TANPHAT` cut; added to Hero Showreel Deck & Genga tab |
+| `c224-lo` | `Sino Linh — カット224 マルチセルLO` | Cut 224 Multi-Cel Layout (LO) | Verified `TANPHAT` layout with `C① / A① / AB②` & Tsume |
+| `c223-lo` | `Sino Linh — カット223 ボス構図レイアウト` | Cut 223 Boss Layout & Douga | Joint credit: `LO: TANPHAT` / `動画: HOANGNHI` |
+| `c288-genga` | `Sino Linh — カット288 原画＆3コマツメ指示` | Cut 288 Genga & 3-Koma Timing Chart | Verified `TANPHAT` cut with hand-drawn `1..9` Tsume |
+| `c185a-genga` | `Sino Linh — カット185a アクション原画` | Cut 185a Action Fist Genga (hand-drawn) | Replaced AI-generated sheet with genuine `C185a_GE_TANPHAT_PHT0.mp4` |
+| `oc-red-pencil` | `オリジナルキャラクター — 赤鉛筆ラフ設定` | Original Character — Red-Pencil Design Sheet | Hand-drawn full body + 2 expression busts (`OCOCOCOC.jpg`) |
+| `c140-shiage` | `Sino Linh — カット140 動画・仕上げ彩色` | Cut 140 Douga & Digital Paint | Verified `TANPHAT` Douga & Shiage |
+| `sinolinh-c135` | `チーム制作のLOを基に担当した第二原画・影指定（C135_GE_TanPhat）の工程比較。` | 2nd Key / Genga with Kage-nuri built over team production layout | Transparent authorship disclosure |
+| `foreshortening-ink` | `パース・高コントラスト影設計習作` | Foreshortening & High-Contrast Ink Study | Trigger-aligned dessin & contrast piece |

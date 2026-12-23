@@ -18,7 +18,8 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
   '.mp4': 'video/mp4',
-  '.webm': 'video/webm'
+  '.webm': 'video/webm',
+  '.pdf': 'application/pdf'
 };
 
 http.createServer(async (req, res) => {
