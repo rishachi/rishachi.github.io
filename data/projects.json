@@ -197,22 +197,6 @@
       "spec": { "en": "24fps · LO: TANPHAT / DO: HOANGNHI", "ja": "24fps · LO: TANPHAT / 動画: HOANGNHI" }
     },
     {
-      "id": "c129-sheet",
-      "category": "layout",
-      "type": "image",
-      "year": "2026",
-      "thumb": "assets/img/works/c129-2gen-sheet-thumb.webp",
-      "src": "assets/img/works/c129-2gen-sheet.webp",
-      "title": { "en": "Sino Linh — Cut 129 2Gen & Tsume Sheet", "ja": "Sino Linh — カット129 二原・ツメ指示シート" },
-      "summary": {
-        "en": "Production-formatted 2nd key (C129_GE_TanPhat) sheet with in-between timing chart (tsume), +92px camera-shake bleed line, and A/B cel separation notes.",
-        "ja": "ツメ指示・カメラシェイク用+92pxブリードライン・A/Bセル分け仕様を備えた第二原画シート。"
-      },
-      "role": { "en": "Layout / 2nd Genga", "ja": "レイアウト・第二原画" },
-      "tools": "Clip Studio Paint EX",
-      "spec": { "en": "2560×1440 · 50f (2+02k)", "ja": "2560×1440 · 50フレーム (2+02k)" }
-    },
-    {
       "id": "xsheet-blink-talk",
       "category": "layout",
       "type": "image",
@@ -392,14 +376,14 @@
       "thumb": "assets/img/works/c059-poster.webp",
       "poster": "assets/img/works/c059-poster.webp",
       "src": "assets/video/c059-comp.mp4",
-      "title": { "en": "Sino Linh — Cut 59 Textured Sunlight Comp", "ja": "Sino Linh — カット59 質感撮影（木漏れ日）" },
+      "title": { "en": "Sino Linh — Cut 59 Final Sunlight Comp", "ja": "Sino Linh — カット59 撮影完パケ（木漏れ日）" },
       "summary": {
-        "en": "Character close-up composited with forest sunlight, subtle para/shadow falloff, and textured cel integration.",
-        "ja": "森の木漏れ日・質感テクスチャを合成したアップカットの撮影処理。"
+        "en": "Final Satsuei close-up composited with dappled forest sunlight (komorebi), warm hat-brim rim lighting, soft depth-of-field bokeh, and textured cel integration.",
+        "ja": "森の木漏れ日・笠越しのリムライト・被写界深度ボケ・質感テクスチャを合成したアップカットの撮影完パケ。"
       },
       "role": { "en": "Satsuei / Compositing", "ja": "撮影・コンポジット" },
       "tools": "After Effects",
-      "spec": { "en": "24fps · Textured Cel", "ja": "24fps · テクスチャ合成" }
+      "spec": { "en": "24fps · Final Satsuei Comp", "ja": "24fps · 撮影完パケ" }
     },
     {
       "id": "gsr-poster",
@@ -417,54 +401,6 @@
       "role": { "en": "Director / Key Visual", "ja": "監督・キービジュアル" },
       "tools": "CSP EX · After Effects",
       "spec": { "en": "Key Visual · 2025", "ja": "ポスター・2025" }
-    },
-    {
-      "id": "tool-pipeline-app",
-      "category": "tools",
-      "type": "tool",
-      "year": "2026",
-      "badge": "ELECTRON · REACT · TS",
-      "snippet": "anime-studio-2d-pipeline/\n├─ Hybrid CSP EX + RETAS PaintMan 6.6\n├─ Live X-Sheet & Cel Layer Dock\n├─ PSD / CLIP I/O + Pixel Engine\n└─ Built with Electron 34 + Vite + Zustand",
-      "title": { "en": "Anime Studio 2D Pipeline App", "ja": "Anime Studio 2D パイプラインアプリ" },
-      "summary": {
-        "en": "Custom desktop workstation bridging Clip Studio Paint EX and RETAS PaintMan 6.6 workflows with an integrated X-sheet dock and cel manager.",
-        "ja": "CSP EXとRETAS PaintMan 6.6の工程を統合する独自デスクトップツール（タイムシート＆セル管理）。"
-      },
-      "role": { "en": "Pipeline Developer", "ja": "ツール開発" },
-      "tools": "Electron · React · TypeScript · Vite",
-      "spec": { "en": "Desktop App · 2D Studio Workflow", "ja": "デスクトップアプリ・作画支援" }
-    },
-    {
-      "id": "tool-tga-qc",
-      "category": "tools",
-      "type": "tool",
-      "year": "2026",
-      "badge": "PYTHON · RETAS TGA",
-      "snippet": "binarize_douga_1bit.py\n├─ Strict 5-color 1-bit enforcement\n│  (0,0,0 | R | G | B | 255,255,255)\n├─ <3px dust despeckle + RLE=False TGA\npalette_lock_qc.py\n└─ Euclid palette snap + >35% leak report",
-      "title": { "en": "1-Bit Douga TGA & Auto-Shiage QC", "ja": "2値化動画TGA & 仕上げ色漏れQCツール" },
-      "summary": {
-        "en": "Automated Python utilities that binarize Douga linework to strict 5-color uncompressed 24-bit TGA for RETAS PaintMan 6.6 and flag >35% color leaks.",
-        "ja": "RETAS PaintMan 6.6向けに動画線を厳格5色・非圧縮TGAへ変換し、色漏れ(>35%)を自動検知するスクリプト。"
-      },
-      "role": { "en": "Pipeline Automation", "ja": "工程自動化" },
-      "tools": "Python · OpenCV · RETAS PaintMan 6.6",
-      "spec": { "en": "CLI · 24-bit Uncompressed TGA", "ja": "CLI · 24bit 非圧縮TGA" }
-    },
-    {
-      "id": "tool-ahk-turbo",
-      "category": "tools",
-      "type": "tool",
-      "year": "2026",
-      "badge": "AUTOHOTKEY v2",
-      "snippet": "shiage_turbo.ahk & csp_douga_yubipara.ahk\n├─ PaintMan.exe: gap check & turbo fill\n├─ CLIPStudioPaint.exe: 4-color Irosen cycle\n├─ 3-sheet Yubi-para paper flipping\n└─ 1-click Kage-nuri & Nigen prep macros",
-      "title": { "en": "CSP EX & PaintMan AHK v2 Turbo Suite", "ja": "CSP EX / PaintMan 高速化マクロ (AHK v2)" },
-      "summary": {
-        "en": "Keyboard/mouse macros accelerating gap checks, 4-color Irosen rotation, and 3-sheet Yubi-para flipping inside PaintMan and Clip Studio Paint EX.",
-        "ja": "PaintManの塗り残し検査・色トレス4色切替・指パラ3枚めくりを高速化するAutoHotkey v2マクロ集。"
-      },
-      "role": { "en": "Workflow Optimization", "ja": "作業効率化" },
-      "tools": "AutoHotkey v2 · CSP EX · PaintMan",
-      "spec": { "en": "Windows Hotkeys · Studio Macros", "ja": "Windows ショートカット集" }
     }
   ],
   "credits": [

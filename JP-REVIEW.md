@@ -198,3 +198,16 @@ This document lists all new and updated Japanese strings introduced in the `port
 | `c140-shiage` | `Sino Linh — カット140 動画・仕上げ彩色` | Cut 140 Douga & Digital Paint | Verified `TANPHAT` Douga & Shiage |
 | `sinolinh-c135` | `チーム制作のLOを基に担当した第二原画・影指定（C135_GE_TanPhat）の工程比較。` | 2nd Key / Genga with Kage-nuri built over team production layout | Transparent authorship disclosure |
 | `foreshortening-ink` | `パース・高コントラスト影設計習作` | Foreshortening & High-Contrast Ink Study | Trigger-aligned dessin & contrast piece |
+
+---
+
+### 13. Remove Cut 129 & Pipeline Tools, Update Cut 59 Comp (2026-12-23)
+- **Location**: `data/i18n.json`, `data/projects.json`
+
+| Key / ID | Japanese Text | English Meaning | Notes |
+| :--- | :--- | :--- | :--- |
+| `nav.works` | `作品` | Works | Removed `・ツール` after retiring Pipeline Tools section |
+| `works.eyebrow` | `03 · 作品アーカイブ` | 03 · Production Archive | Removed `& 制作ツール` |
+| `works.title` | `選定作品` | Selected Works | Removed `・パイプラインツール` |
+| `works.desc` | `レイアウト・タイムシート、原画・設定画、動画・仕上げ・撮影の工程別に選定カットを分類しています。` | Filtered by production role — Layout & X-Sheets, Key Animation (Genga / Settei), and Douga, Digital Paint & Satsuei. | Removed pipeline tools clause |
+| `c059-comp` | `Sino Linh — カット59 撮影完パケ（木漏れ日）` / `森の木漏れ日・笠越しのリムライト・被写界深度ボケ・質感テクスチャを合成したアップカットの撮影完パケ。` / `24fps · 撮影完パケ` | Final Satsuei close-up composited with dappled forest sunlight (komorebi), warm hat-brim rim lighting, soft depth-of-field bokeh, and textured cel integration. | Replaced `cut 59_textured.mp4` with `final 59.mp4` |

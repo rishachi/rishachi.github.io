@@ -309,7 +309,7 @@ async function ingestPortfolio() {
     { src: path.join(CREATIVE_WORK, 'sino linh', '223', '223.mp4'), base: 'c223-lo', poster: 'c223-poster.webp', crf: 25, makeWebm: false, posterSec: 1.0 },
     { src: path.join(CREATIVE_WORK, 'sino linh', '140', 'sh140.mp4'), base: 'c140-shiage', poster: 'c140-poster.webp', crf: 25, makeWebm: false, posterSec: 0.5 },
     { src: path.join(CREATIVE_WORK, 'sino linh', '@comp', '170', 'C170_COMP_FINAL.mp4'), base: 'c170-comp', poster: 'c170-poster.webp', crf: 26, makeWebm: false, posterSec: 0.5 },
-    { src: path.join(CREATIVE_WORK, 'sino linh', '@comp', 'cut 59_textured.mp4'), base: 'c059-comp', poster: 'c059-poster.webp', crf: 26, makeWebm: false, posterSec: 0.5 },
+    { src: path.join(CREATIVE_WORK, 'sino linh', '@comp', 'final 59.mp4'), base: 'c059-comp', poster: 'c059-poster.webp', crf: 25, makeWebm: false, posterSec: 1.0 },
   ];
   for (const job of videoJobs) {
     if (await fileExists(job.src)) {
@@ -328,7 +328,6 @@ async function ingestPortfolio() {
   // 5) Curated Still Art, X-Sheets & Genga (WebP + thumbs)
   console.log('\n--- Curated Stills & X-Sheets ---');
   const imageJobs = [
-    [path.join(CREATIVE_WORK, 'sino linh', 'cut 129', '_qa', 'psd_composite.png'), 'c129-2gen-sheet.webp'],
     [path.join(CREATIVE_WORK, 'B&T_TS.png'), 'xsheet-blink-talk.webp'],
     [path.join(CREATIVE_WORK, '14e.jpg'), 'gsr-c14e-genga.webp'],
     [path.join(CREATIVE_WORK, 'Project251', 'douga tga', '14e', '14e_0000.png'), 'gsr-c14e-paint.webp'],
