@@ -162,3 +162,22 @@ This document lists all new and updated Japanese strings introduced in the `port
 | `toast.copiedMail` | `✓ rikun113@gmail.com をクリップボードにコピーしました` | ✓ Copied rikun113@gmail.com to clipboard | Toast confirmation when copying email |
 
 
+
+---
+
+### 11. Studio v4 (2026-12-23) — `data/i18n.json` Japanese Localization Log
+- **Location**: `data/i18n.json` (`ja` locale) & `data/projects.json`
+
+| Key | Japanese Text | English Meaning | Notes |
+| :--- | :--- | :--- | :--- |
+| `header.status` | `フリーランス・リモート案件受付中` | Available for Freelance / Remote | Header status pill aligned with Career Radar remote hiring |
+| `hero.role` | `レイアウト・原画・動画仕上げ` | Layout / Genga / Douga & Shiage | Bilingual role headline |
+| `hero.statusBadge` | `フリーランス・リモート案件受付中（単価・トライアル相談可）` | Available for Freelance / Remote (Per-cut / trial negotiable) | Hero availability summary |
+| `hero.summary` | `タイムシート設計に基づいたリズム、閉じた正確な線画、Clip Studio Paint EX・RETAS PaintMan準拠のデジタル作画フローで1カットを通貫対応。有償トライアル、カット／枚単価でのリモートご依頼、日本のスタジオ様との協業に対応しております。` | End-to-end 2D cuts built on X-sheet rhythm, closed linework, and CSP EX / PaintMan workflow; ready for paid trials and per-cut / per-drawing remote work. | Market-fit positioning for Tokyo & global studios |
+| `player.title` | `24fps ショーリール再生デッキ` | 24fps Showreel Deck | Lightweight `<video>` player label |
+| `breakdown.stage.*` | `レイアウト (LO)` / `原画 (Genga)` / `仕上げ (Paint)` / `撮影 (Comp)` | Layout (LO) / Genga / Paint / Comp | 4-stage dual selector labels |
+| `works.filter.*` | `すべて` / `レイアウト` / `原画` / `動画 / 仕上げ` / `制作ツール` | All / Layout / Genga / Douga / Paint / Workflow Tools | Archive category tabs |
+| `spec.workVal` | `フリーランス / リモート · 有償トライアル可 · カット／枚単価相談可` | Freelance / Remote · Paid trial · Per-cut or per-drawing quote | Quick Spec panel |
+| `spec.langVal` | `英語（ビジネス流暢）・ベトナム語（母語）・日本語（中級 / JLPT N2取得目標）` | English (Fluent) · Vietnamese (Native) · Japanese (Intermediate, targeting JLPT N2) | Language readiness |
+| `contact.tzOverlap` | `時差2時間・東京の営業時間帯とリアルタイム連携可` | 2h offset — full Tokyo business-hours overlap | ICT / JST overlap note |
+| `contact.cvPrint` | `経歴シートを印刷 / PDF保存` | Print / Save Spec Sheet (PDF) | Shown cleanly until `assets/cv/PhatTran_CV.pdf` is added |

@@ -1,0 +1,483 @@
+{
+  "_readme": "Edit this file to add/update showreel clips, Breakdown cuts, Selected Works, and CV PDF path. Any breakdown with enabled: false stays hidden from the public site.",
+  "meta": {
+    "name": "Phat Tran (RiSH)",
+    "email": "rikun113@gmail.com",
+    "xHandle": "@Ri_Shachi",
+    "xUrl": "https://x.com/Ri_Shachi",
+    "pixivUrl": "https://www.pixiv.net/en/users/26900996",
+    "keyframeListUrl": "https://keyframe-staff-list.com/person/400619",
+    "youtubeReelUrl": "https://www.youtube.com/watch?v=dxZP3VsqWcM",
+    "cvPdfUrl": "",
+    "_cvNote": "Drop your PDF at assets/cv/PhatTran_CV.pdf and set cvPdfUrl to 'assets/cv/PhatTran_CV.pdf' to switch the button to direct PDF download."
+  },
+  "showreel": {
+    "clips": [
+      {
+        "id": "golden-hour",
+        "label": { "en": "Golden Hour Cut", "ja": "ゴールデンアワー" },
+        "mp4": "assets/video/golden-hour-reel.mp4",
+        "webm": "assets/video/golden-hour-reel.webm",
+        "poster": "assets/img/golden-hour-poster.webp",
+        "width": 1280,
+        "height": 536,
+        "aspectRatio": "1920 / 804",
+        "fps": 24
+      },
+      {
+        "id": "shinkai-turn",
+        "label": { "en": "Wind Turn (26f)", "ja": "振り向きカット (26枚)" },
+        "mp4": "assets/video/shinkai-cut-1.mp4",
+        "webm": "assets/video/shinkai-cut-1.webm",
+        "poster": "assets/img/works/shinkai-poster.webp",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16 / 9",
+        "fps": 24
+      },
+      {
+        "id": "c185a-genga",
+        "label": { "en": "Sino Linh C185a GE", "ja": "C185a 原画" },
+        "mp4": "assets/video/c185a-genga.mp4",
+        "poster": "assets/img/works/c185a-poster.webp",
+        "width": 1280,
+        "height": 720,
+        "aspectRatio": "16 / 9",
+        "fps": 24
+      }
+    ]
+  },
+  "breakdowns": [
+    {
+      "id": "gsr-cut-008",
+      "enabled": true,
+      "title": { "en": "GET_SET RUN — Cut 008", "ja": "GET_SET RUN — カット008" },
+      "stages": {
+        "lo": { "src": "assets/img/process-1-1400.webp" },
+        "genga": { "src": "assets/img/process-2-1400.webp" },
+        "paint": { "src": "assets/img/process-3-1400.webp" },
+        "comp": { "src": "assets/img/process-5-1400.webp" }
+      },
+      "specs": {
+        "fps": "24fps (2s & 3s)",
+        "cels": { "en": "A/B Cel Layers + BG", "ja": "A/Bセル構成 + 背景" },
+        "duration": "06 + 00k",
+        "tools": "CSP EX · RETAS PaintMan · After Effects"
+      },
+      "notes": {
+        "en": "Sprint impact cut showing line-of-action rough layout, clean shadow/highlight pencil guides, flat sai-shiki cel paint, and final Satsuei bloom + directional motion blur.",
+        "ja": "疾走インパクトカット。アクションライン重視のラフLO、色鉛筆の影・ハイライト指定、仕上げ彩色、最終撮影（透過光・ブラー処理）までの4工程比較。"
+      }
+    },
+    {
+      "id": "mizuki-settei",
+      "enabled": true,
+      "title": { "en": "Mizuki Hayate — Settei", "ja": "水樹ハヤテ — キャラ設定画" },
+      "stages": {
+        "lo": { "src": "assets/img/works/mizuki-sketch.webp" },
+        "genga": { "src": "assets/img/works/mizuki-line.webp" },
+        "paint": { "src": "assets/img/works/mizuki-paint.webp" }
+      },
+      "specs": {
+        "fps": "Model Sheet (3-view)",
+        "cels": { "en": "Front / Side / Back + Expressions", "ja": "正面・側面・背面 + 表情集" },
+        "duration": "SETTEI",
+        "tools": "Clip Studio Paint EX"
+      },
+      "notes": {
+        "en": "Pixel-aligned character turnaround from rough green construction sketch to clean closed Iro-toresu line art (black/blue) and base color sheet.",
+        "ja": "ラフなグリーン下描きから、黒・青色トレス指定のクリンナップ線画、基本色指定までの同軸比較。"
+      }
+    },
+    {
+      "id": "sinolinh-c135",
+      "enabled": true,
+      "title": { "en": "Sino Linh — Cut 135", "ja": "Sino Linh — カット135" },
+      "stages": {
+        "lo": { "src": "assets/img/works/c135-lo.webp" },
+        "genga": { "src": "assets/img/works/c135-genga.webp" }
+      },
+      "specs": {
+        "fps": "24fps (1s & 2s)",
+        "cels": { "en": "A-Cel Close-up (Line + Kage)", "ja": "Aセル アップ（線画＋影指定）" },
+        "duration": "01 + 12k",
+        "tools": "Clip Studio Paint EX"
+      },
+      "notes": {
+        "en": "Direct comparison between initial Layout (LO) linework and 2nd-pass Genga with color-coded shadow/highlight kage-nuri zones.",
+        "ja": "レイアウト（LO）線画と、影・ハイライト色分けを指定した第二原画（二原）の比較。"
+      }
+    },
+    {
+      "id": "gsr-c14e",
+      "enabled": true,
+      "title": { "en": "GET_SET RUN — Cut 14e", "ja": "GET_SET RUN — カット14e" },
+      "stages": {
+        "genga": { "src": "assets/img/works/gsr-c14e-genga.webp" },
+        "paint": { "src": "assets/img/works/gsr-c14e-paint.webp" }
+      },
+      "specs": {
+        "fps": "24fps",
+        "cels": { "en": "Close-up Expression Cel", "ja": "表情アップ・1枚セル" },
+        "duration": "02 + 00k",
+        "tools": "CSP EX · RETAS PaintMan"
+      },
+      "notes": {
+        "en": "Emotional close-up comparing Iro-toresu genga guides (red/blue/cyan/yellow trace lines) directly against finished flat digital paint.",
+        "ja": "赤・青・水色・黄色の色トレス影指定を施した原画と、仕上げ完了セルの比較。"
+      }
+    },
+    {
+      "id": "sample-cut-01",
+      "enabled": false,
+      "_howto": "SAMPLE TEMPLATE 1: Replace the src paths below with aligned 16:9 images from your next cut, fill in specs/notes, then change enabled to true.",
+      "title": { "en": "Sample Cut A (Template)", "ja": "サンプルカットA（テンプレート）" },
+      "stages": {
+        "lo": { "src": "assets/img/process-1-1400.webp" },
+        "genga": { "src": "assets/img/process-2-1400.webp" },
+        "paint": { "src": "assets/img/process-3-1400.webp" },
+        "comp": { "src": "assets/img/process-5-1400.webp" }
+      },
+      "specs": {
+        "fps": "24fps (2s)",
+        "cels": { "en": "Replace with cel count", "ja": "セル枚数を記入" },
+        "duration": "00 + 00k",
+        "tools": "Clip Studio Paint EX"
+      },
+      "notes": {
+        "en": "Replace with short camera, perspective, or timing notes for this cut.",
+        "ja": "カメラワークやタイミング・ツメ指示などの備考を記入してください。"
+      }
+    },
+    {
+      "id": "sample-cut-02",
+      "enabled": false,
+      "_howto": "SAMPLE TEMPLATE 2: Replace the src paths below with aligned 16:9 images from your next cut, fill in specs/notes, then change enabled to true.",
+      "title": { "en": "Sample Cut B (Template)", "ja": "サンプルカットB（テンプレート）" },
+      "stages": {
+        "lo": { "src": "assets/img/process-1-1400.webp" },
+        "genga": { "src": "assets/img/process-2-1400.webp" },
+        "paint": { "src": "assets/img/process-3-1400.webp" },
+        "comp": { "src": "assets/img/process-5-1400.webp" }
+      },
+      "specs": {
+        "fps": "24fps (3s)",
+        "cels": { "en": "Replace with cel count", "ja": "セル枚数を記入" },
+        "duration": "00 + 00k",
+        "tools": "CSP EX · After Effects"
+      },
+      "notes": {
+        "en": "Replace with short acting or Satsuei compositing notes for this cut.",
+        "ja": "芝居の意図や撮影処理の備考を記入してください。"
+      }
+    }
+  ],
+  "works": [
+    {
+      "id": "c185a-lo",
+      "category": "layout",
+      "type": "video",
+      "year": "2026",
+      "thumb": "assets/img/works/c185a-lo-poster.webp",
+      "poster": "assets/img/works/c185a-lo-poster.webp",
+      "src": "assets/video/c185a-lo.mp4",
+      "title": { "en": "Sino Linh — Cut 185a Layout (LO)", "ja": "Sino Linh — カット185a レイアウト" },
+      "summary": {
+        "en": "Dynamic foreshortened fist punch layout test establishing camera angle, weight shift, and silhouette before key clean-up.",
+        "ja": "パースを効かせたパンチのレイアウト。カメラアングル、重心移動、シルエットの設計。"
+      },
+      "role": { "en": "Layout (LO)", "ja": "レイアウト (LO)" },
+      "tools": "Clip Studio Paint EX",
+      "spec": { "en": "24fps · 01+00k", "ja": "24fps · 01秒00コマ" }
+    },
+    {
+      "id": "c129-sheet",
+      "category": "layout",
+      "type": "image",
+      "year": "2026",
+      "thumb": "assets/img/works/c129-2gen-sheet-thumb.webp",
+      "src": "assets/img/works/c129-2gen-sheet.webp",
+      "title": { "en": "Sino Linh — Cut 129 2Gen & Tsume Sheet", "ja": "Sino Linh — カット129 二原・ツメ指示シート" },
+      "summary": {
+        "en": "Production-formatted 2nd key (Nigen) sheet with in-between timing chart (tsume), bleed line guide, and A/B cel notes.",
+        "ja": "ツメ指示・ブリードライン・A/Bセル分け仕様を備えた第二原画シート。"
+      },
+      "role": { "en": "Layout / 2nd Genga", "ja": "レイアウト・第二原画" },
+      "tools": "Clip Studio Paint EX",
+      "spec": { "en": "2560×1440 · 50f (2+02k)", "ja": "2560×1440 · 50フレーム (2+02k)" }
+    },
+    {
+      "id": "xsheet-blink-talk",
+      "category": "layout",
+      "type": "image",
+      "year": "2024",
+      "thumb": "assets/img/works/xsheet-blink-talk-thumb.webp",
+      "src": "assets/img/works/xsheet-blink-talk.webp",
+      "title": { "en": "Japanese X-Sheet — Blink & Dialogue (1+18k)", "ja": "タイムシート — まばたき・口パク (1+18k)" },
+      "summary": {
+        "en": "Hand-written standard Japanese timesheet coordinating eye blink (C), lip-sync dialogue (B), and hair follow-through (D).",
+        "ja": "目パチ(C)・口パク台詞(B)・髪揺れ(D)を管理する手書きタイムシート。"
+      },
+      "role": { "en": "Timing / X-Sheet", "ja": "タイムシート設計" },
+      "tools": "Japanese Standard X-Sheet",
+      "spec": { "en": "42f · 1s + 18k", "ja": "42フレーム · 1秒+18コマ" }
+    },
+    {
+      "id": "xsheet-walk",
+      "category": "layout",
+      "type": "image",
+      "year": "2024",
+      "thumb": "assets/img/works/xsheet-walkcycle-thumb.webp",
+      "src": "assets/img/works/xsheet-walkcycle.webp",
+      "title": { "en": "Japanese X-Sheet — Walk Cycle (3+00k)", "ja": "タイムシート — 歩きサイクル (3+00k)" },
+      "summary": {
+        "en": "8-key walk cycle timing sheet on 3s and 4s across a 72-frame (3-second) seamless loop.",
+        "ja": "72フレーム（3秒ループ）で組んだ8枚原画の歩きタイムシート。"
+      },
+      "role": { "en": "Timing / X-Sheet", "ja": "タイムシート設計" },
+      "tools": "Japanese Standard X-Sheet",
+      "spec": { "en": "72f · 3s + 00k", "ja": "72フレーム · 3秒+00コマ" }
+    },
+    {
+      "id": "c185a-genga",
+      "category": "genga",
+      "type": "video",
+      "year": "2026",
+      "thumb": "assets/img/works/c185a-poster.webp",
+      "poster": "assets/img/works/c185a-poster.webp",
+      "src": "assets/video/c185a-genga.mp4",
+      "title": { "en": "Sino Linh — Cut 185a Key Animation (Genga)", "ja": "Sino Linh — カット185a 原画" },
+      "summary": {
+        "en": "Impact close-up key animation with green speed/effect line guides and shadow separation ready for douga and paint.",
+        "ja": "エフェクト線（緑）・影分け指定を入れたインパクトの原画カット。"
+      },
+      "role": { "en": "Key Animation (Genga)", "ja": "原画 (Genga)" },
+      "tools": "Clip Studio Paint EX",
+      "spec": { "en": "24fps · Action Cut", "ja": "24fps · アクション作画" }
+    },
+    {
+      "id": "gsr-c14e-genga",
+      "category": "genga",
+      "type": "image",
+      "year": "2025",
+      "thumb": "assets/img/works/gsr-c14e-genga-thumb.webp",
+      "src": "assets/img/works/gsr-c14e-genga.webp",
+      "title": { "en": "GET_SET RUN — Cut 14e Genga & Kage-nuri", "ja": "GET_SET RUN — カット14e 原画・影指定" },
+      "summary": {
+        "en": "Close-up character expression key frame with full color-coded Iro-toresu trace lines for highlight, shadow, and eye detail.",
+        "ja": "ハイライト・影・瞳の色トレス線を完備した感情表現の原画。"
+      },
+      "role": { "en": "Key Animation (Genga)", "ja": "原画 (Genga)" },
+      "tools": "Clip Studio Paint EX",
+      "spec": { "en": "1600×1137 · Iro-toresu", "ja": "1600×1137 · 色トレス指定" }
+    },
+    {
+      "id": "gia-an-settei",
+      "category": "genga",
+      "type": "image",
+      "year": "2026",
+      "thumb": "assets/img/works/gia-an-settei-thumb.webp",
+      "src": "assets/img/works/gia-an-settei.webp",
+      "title": { "en": "Gia An — Character Turnaround & Prop Notes", "ja": "Gia An — キャラクター設定・小物図" },
+      "summary": {
+        "en": "Full front/side/back turnaround with close-up head angles, bag prop construction, and Satsuei texture callouts.",
+        "ja": "三面図・表情角度・小物構造・撮影テクスチャ指示をまとめた設定画。"
+      },
+      "role": { "en": "Character Design / Genga", "ja": "キャラ設定・原画" },
+      "tools": "Clip Studio Paint EX",
+      "spec": { "en": "Model Sheet · Color Notes", "ja": "設定画 · 色・撮影指示" }
+    },
+    {
+      "id": "ma-lua-turnaround",
+      "category": "genga",
+      "type": "image",
+      "year": "2026",
+      "thumb": "assets/img/works/ma-lua-turnaround-thumb.webp",
+      "src": "assets/img/works/ma-lua-turnaround.webp",
+      "title": { "en": "Ma Lua — Creature Turnaround Sheet", "ja": "Ma Lua — クリーチャー三面図" },
+      "summary": {
+        "en": "Multi-arm stylized creature turnaround built for consistent silhouette and flame FX integration across action cuts.",
+        "ja": "アクションカットでの作画崩壊を防ぐ多腕クリーチャーの三面図。"
+      },
+      "role": { "en": "Character / Creature Design", "ja": "設定・デザイン" },
+      "tools": "Clip Studio Paint EX",
+      "spec": { "en": "3-View Turnaround", "ja": "三面図（色付き）" }
+    },
+    {
+      "id": "aoi-emotion",
+      "category": "genga",
+      "type": "image",
+      "year": "2025",
+      "thumb": "assets/img/works/aoi-emotion-thumb.webp",
+      "src": "assets/img/works/aoi-emotion.webp",
+      "title": { "en": "Aoi — Expression Sheet (Settei)", "ja": "葵（アオイ）— 表情設定シート" },
+      "summary": {
+        "en": "Three-angle character expression reference designed to keep facial proportions on-model during acting cuts.",
+        "ja": "芝居カットで顔のバランスを保つための3角度表情設定シート。"
+      },
+      "role": { "en": "Character Design", "ja": "キャラクター設定" },
+      "tools": "Clip Studio Paint EX",
+      "spec": { "en": "16:9 · Expression Sheet", "ja": "16:9 · 表情集" }
+    },
+    {
+      "id": "shinkai-douga",
+      "category": "douga-paint",
+      "type": "video",
+      "year": "2025",
+      "thumb": "assets/img/works/shinkai-poster.webp",
+      "poster": "assets/img/works/shinkai-poster.webp",
+      "src": "assets/video/shinkai-cut-1.mp4",
+      "title": { "en": "Wind-Swept Head Turn — 26f Douga & Comp", "ja": "振り向きカット — 動画26枚・撮影完パケ" },
+      "summary": {
+        "en": "26-drawing clean-up and in-between sequence carried from closed Iro-toresu line art to sunset Satsuei lighting and bokeh.",
+        "ja": "色トレス動画26枚から、夕景の撮影ライティング・ボケ処理まで仕上げたカット。"
+      },
+      "role": { "en": "Douga / Paint / Comp", "ja": "動画・仕上げ・撮影" },
+      "tools": "CSP EX · After Effects",
+      "spec": { "en": "24fps · 26 Drawings", "ja": "24fps · 全26枚" }
+    },
+    {
+      "id": "c170-comp",
+      "category": "douga-paint",
+      "type": "video",
+      "year": "2026",
+      "thumb": "assets/img/works/c170-poster.webp",
+      "poster": "assets/img/works/c170-poster.webp",
+      "src": "assets/video/c170-comp.mp4",
+      "title": { "en": "Sino Linh — Cut 170 Final Comp", "ja": "Sino Linh — カット170 撮影完パケ" },
+      "summary": {
+        "en": "Atmospheric rain compositing pass combining cel shadows, soft edge blending, depth-of-field background blur, and subtle grain.",
+        "ja": "雨粒・被写界深度・馴染み処理を施した撮影コンポジット完成カット。"
+      },
+      "role": { "en": "Satsuei / Compositing", "ja": "撮影・コンポジット" },
+      "tools": "After Effects",
+      "spec": { "en": "24fps · Rain Atmosphere", "ja": "24fps · 雨エフェクト撮影" }
+    },
+    {
+      "id": "c059-comp",
+      "category": "douga-paint",
+      "type": "video",
+      "year": "2026",
+      "thumb": "assets/img/works/c059-poster.webp",
+      "poster": "assets/img/works/c059-poster.webp",
+      "src": "assets/video/c059-comp.mp4",
+      "title": { "en": "Sino Linh — Cut 59 Textured Comp", "ja": "Sino Linh — カット59 質感撮影" },
+      "summary": {
+        "en": "Character close-up composited with forest sunlight, subtle para/shadow falloff, and textured cel integration.",
+        "ja": "森の木漏れ日・質感テクスチャを合成したアップカットの撮影処理。"
+      },
+      "role": { "en": "Satsuei / Compositing", "ja": "撮影・コンポジット" },
+      "tools": "After Effects",
+      "spec": { "en": "24fps · Textured Cel", "ja": "24fps · テクスチャ合成" }
+    },
+    {
+      "id": "c120-shiage",
+      "category": "douga-paint",
+      "type": "video",
+      "year": "2026",
+      "thumb": "assets/img/works/c120-poster.webp",
+      "poster": "assets/img/works/c120-poster.webp",
+      "src": "assets/video/c120-shiage.mp4",
+      "title": { "en": "Sino Linh — Cut 120 Shiage (Paint)", "ja": "Sino Linh — カット120 仕上げ彩色" },
+      "summary": {
+        "en": "Dynamic two-character pursuit cut painted strictly on-model with separated shadow layers and effect masks.",
+        "ja": "影色分け・エフェクトマスク指定を厳守した2キャラ追いかけカットの仕上げ。"
+      },
+      "role": { "en": "Digital Paint (Shiage)", "ja": "仕上げ (Paint)" },
+      "tools": "CSP EX · RETAS PaintMan",
+      "spec": { "en": "24fps · Multi-Cel Paint", "ja": "24fps · 複数セル仕上げ" }
+    },
+    {
+      "id": "c135-sh-video",
+      "category": "douga-paint",
+      "type": "video",
+      "year": "2026",
+      "thumb": "assets/img/works/c135-paint-thumb.webp",
+      "poster": "assets/img/works/c135-paint.webp",
+      "src": "assets/video/c135-sh.mp4",
+      "title": { "en": "Sino Linh — Cut 135 Painted Cel Check", "ja": "Sino Linh — カット135 仕上げチェック動画" },
+      "summary": {
+        "en": "Chroma-backed finished cel preview verifying line continuity, shadow stability, and zero paint flicker across frames.",
+        "ja": "線の一貫性・影色の安定・塗り漏れなしを確認した仕上げプレビュー動画。"
+      },
+      "role": { "en": "Douga / Shiage QC", "ja": "動画・仕上げチェック" },
+      "tools": "CSP EX · RETAS PaintMan",
+      "spec": { "en": "24fps · Paint QC", "ja": "24fps · 仕上げ検収" }
+    },
+    {
+      "id": "gsr-poster",
+      "category": "douga-paint",
+      "type": "image",
+      "year": "2025",
+      "thumb": "assets/img/gsr-poster-600.webp",
+      "src": "assets/img/gsr-poster-1000.webp",
+      "title": { "en": "GET_SET RUN — Key Visual Poster", "ja": "GET_SET RUN — キービジュアル" },
+      "summary": {
+        "en": "Official poster artwork for the student sports anime short film produced by Shiguma Dakkusu (FPT University).",
+        "ja": "FPT大学 Shiguma Dakkusu 制作の短編スポーツアニメ公式キービジュアル。"
+      },
+      "role": { "en": "Director / Key Visual", "ja": "監督・キービジュアル" },
+      "tools": "CSP EX · After Effects",
+      "spec": { "en": "Key Visual · 2025", "ja": "ポスター・2025" }
+    },
+    {
+      "id": "tool-pipeline-app",
+      "category": "tools",
+      "type": "tool",
+      "year": "2026",
+      "badge": "ELECTRON · REACT · TS",
+      "snippet": "anime-studio-2d-pipeline/\n├─ Hybrid CSP EX + RETAS PaintMan 6.6\n├─ Live X-Sheet & Cel Layer Dock\n├─ PSD / CLIP I/O + Pixel Engine\n└─ Built with Electron 34 + Vite + Zustand",
+      "title": { "en": "Anime Studio 2D Pipeline App", "ja": "Anime Studio 2D パイプラインアプリ" },
+      "summary": {
+        "en": "Custom desktop workstation bridging Clip Studio Paint EX and RETAS PaintMan 6.6 workflows with an integrated X-sheet dock and cel manager.",
+        "ja": "CSP EXとRETAS PaintMan 6.6の工程を統合する独自デスクトップツール（タイムシート＆セル管理）。"
+      },
+      "role": { "en": "Pipeline Developer", "ja": "ツール開発" },
+      "tools": "Electron · React · TypeScript · Vite",
+      "spec": { "en": "Desktop App · 2D Studio Workflow", "ja": "デスクトップアプリ・作画支援" }
+    },
+    {
+      "id": "tool-tga-qc",
+      "category": "tools",
+      "type": "tool",
+      "year": "2026",
+      "badge": "PYTHON · RETAS TGA",
+      "snippet": "binarize_douga_1bit.py\n├─ Strict 5-color 1-bit enforcement\n│  (0,0,0 | R | G | B | 255,255,255)\n├─ <3px dust despeckle + RLE=False TGA\npalette_lock_qc.py\n└─ Euclid palette snap + >35% leak report",
+      "title": { "en": "1-Bit Douga TGA & Auto-Shiage QC", "ja": "2値化動画TGA & 仕上げ色漏れQCツール" },
+      "summary": {
+        "en": "Automated Python utilities that binarize Douga linework to strict 5-color uncompressed 24-bit TGA for RETAS PaintMan 6.6 and flag >35% color leaks.",
+        "ja": "RETAS PaintMan 6.6向けに動画線を厳格5色・非圧縮TGAへ変換し、色漏れ(>35%)を自動検知するスクリプト。"
+      },
+      "role": { "en": "Pipeline Automation", "ja": "工程自動化" },
+      "tools": "Python · OpenCV · RETAS PaintMan 6.6",
+      "spec": { "en": "CLI · 24-bit Uncompressed TGA", "ja": "CLI · 24bit 非圧縮TGA" }
+    },
+    {
+      "id": "tool-ahk-turbo",
+      "category": "tools",
+      "type": "tool",
+      "year": "2026",
+      "badge": "AUTOHOTKEY v2",
+      "snippet": "shiage_turbo.ahk & csp_douga_yubipara.ahk\n├─ PaintMan.exe: gap check & turbo fill\n├─ CLIPStudioPaint.exe: 4-color Irosen cycle\n├─ 3-sheet Yubi-para paper flipping\n└─ 1-click Kage-nuri & Nigen prep macros",
+      "title": { "en": "CSP EX & PaintMan AHK v2 Turbo Suite", "ja": "CSP EX / PaintMan 高速化マクロ (AHK v2)" },
+      "summary": {
+        "en": "Keyboard/mouse macros accelerating gap checks, 4-color Irosen rotation, and 3-sheet Yubi-para flipping inside PaintMan and Clip Studio Paint EX.",
+        "ja": "PaintManの塗り残し検査・色トレス4色切替・指パラ3枚めくりを高速化するAutoHotkey v2マクロ集。"
+      },
+      "role": { "en": "Workflow Optimization", "ja": "作業効率化" },
+      "tools": "AutoHotkey v2 · CSP EX · PaintMan",
+      "spec": { "en": "Windows Hotkeys · Studio Macros", "ja": "Windows ショートカット集" }
+    }
+  ],
+  "credits": [
+    {
+      "project": "GET_SET RUN",
+      "role": {
+        "en": "Director · Key Animation (Genga) · Key Visual",
+        "ja": "監督・原画・キービジュアル"
+      },
+      "year": "2025",
+      "studio": "Shiguma Dakkusu (FPT University)"
+    }
+  ]
+}

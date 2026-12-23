@@ -1,93 +1,470 @@
-<!doctype html>
-<html lang="en" data-theme="daylight">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>RiSH (Trần Tấn Phát) — 2D Anime Animator &amp; Compositor (原画・動画・撮影)</title>
-    <meta
-      name="description"
-      content="Interactive 2D Anime Production Desk portfolio of RiSH (Trần Tấn Phát) — Key Animation (Genga), Layout (LO), Clean-up (Douga), Digital Paint (Shiage), and After Effects Compositing (Satsuei)."
-    />
-    <meta name="author" content="Trần Tấn Phát (RiSH)" />
-    <meta name="theme-color" content="#F4F2EC" />
-    <link rel="canonical" href="https://rishachi.github.io/" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Phat Tran (RiSH) — Layout / Genga / Douga &amp; Shiage | 2D Anime Portfolio</title>
+  <meta name="description" content="Portfolio of Phat Tran (RiSH), a 2D anime artist covering Layout (LO), Key Animation (Genga), In-between (Douga), and Digital Paint (Shiage) with Clip Studio Paint EX, RETAS PaintMan, and After Effects.">
+  <meta name="author" content="Phat Tran (RiSH)">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="canonical" href="https://rishachi.github.io/">
 
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="RiSH — 2D Anime Production Desk" />
-    <meta property="og:title" content="RiSH (Trần Tấn Phát) — 2D Anime Animator &amp; Compositor" />
-    <meta
-      property="og:description"
-      content="Dynamic action timing, layout staging, douga/shiage discipline, and After Effects compositing. Interactive light-table portfolio."
-    />
-    <meta property="og:url" content="https://rishachi.github.io/" />
-    <meta property="og:image" content="https://rishachi.github.io/assets/img/og-card.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Ri_Shachi" />
-    <meta name="twitter:title" content="RiSH (Trần Tấn Phát) — 2D Anime Animator &amp; Compositor" />
-    <meta
-      name="twitter:description"
-      content="Interactive light-table &amp; X-Sheet portfolio for animation directors and studio production desks."
-    />
-    <meta name="twitter:image" content="https://rishachi.github.io/assets/img/og-card.jpg" />
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Phat Tran (RiSH) — Anime Portfolio">
+  <meta property="og:title" content="Phat Tran (RiSH) — Layout / Genga / Douga &amp; Shiage">
+  <meta property="og:description" content="2D anime production cuts, interactive 4-stage pipeline breakdown, X-sheets, and studio workflow tools. Available for freelance / remote work.">
+  <meta property="og:url" content="https://rishachi.github.io/">
+  <meta property="og:image" content="https://rishachi.github.io/assets/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Ri_Shachi">
+  <meta name="twitter:title" content="Phat Tran (RiSH) — Layout / Genga / Douga &amp; Shiage">
+  <meta name="twitter:description" content="2D anime production cuts, interactive 4-stage pipeline breakdown, X-sheets, and studio workflow tools.">
+  <meta name="twitter:image" content="https://rishachi.github.io/assets/img/og-card.jpg">
 
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
 
-    <!-- Fonts: Syne (ASCII accents), Space Grotesk (Vietnamese-safe display), JetBrains Mono, Noto Sans JP -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
-    />
+  <!-- Fonts: Archivo (Latin) + Noto Sans JP (Japanese) + JetBrains Mono (Specs/Timecode) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 
-    <script>
-      (function () {
-        try {
-          var savedTheme = localStorage.getItem('rish:theme');
-          var theme = savedTheme === 'lightbox' ? 'lightbox' : 'daylight';
-          document.documentElement.setAttribute('data-theme', theme);
-          var savedLang = localStorage.getItem('rish:lang');
-          if (savedLang === 'ja' || savedLang === 'vi' || savedLang === 'en') {
-            document.documentElement.lang = savedLang;
-          } else {
-            document.documentElement.lang = 'en';
-          }
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'daylight');
-          document.documentElement.lang = 'en';
-        }
-      })();
-    </script>
+  <!-- Preload LCP showreel poster -->
+  <link rel="preload" as="image" href="assets/img/golden-hour-poster.webp" fetchpriority="high">
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Trần Tấn Phát",
-        "alternateName": ["RiSH", "Phat Tran", "@Ri_Shachi"],
-        "jobTitle": "2D Anime Animator & Compositor (原画・動画・撮影)",
-        "url": "https://rishachi.github.io/",
-        "image": "https://rishachi.github.io/assets/img/og-card.jpg",
-        "email": "mailto:rikun113@gmail.com",
-        "knowsLanguage": ["vi", "en", "ja"],
-        "address": { "@type": "PostalAddress", "addressCountry": "VN" },
-        "sameAs": [
-          "https://keyframe-staff-list.com/person/400619",
-          "https://github.com/rishachi",
-          "https://x.com/Ri_Shachi",
-          "https://www.pixiv.net/en/users/26900996",
-          "https://www.linkedin.com/in/phat-tran-720141184/",
-          "https://www.youtube.com/watch?v=dxZP3VsqWcM"
-        ]
+  <link rel="stylesheet" href="assets/css/style.css?v=4.1">
+
+  <script>
+    try {
+      var savedLang = localStorage.getItem('rish:lang');
+      if (savedLang === 'ja' || savedLang === 'en') {
+        document.documentElement.lang = savedLang;
       }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    } catch (e) {}
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Phat Tran",
+    "alternateName": ["RiSH", "Trần Tấn Phát"],
+    "jobTitle": "2D Animator — Layout / Genga / Douga & Shiage",
+    "url": "https://rishachi.github.io/",
+    "email": "mailto:rikun113@gmail.com",
+    "image": "https://rishachi.github.io/assets/img/og-card.jpg",
+    "knowsLanguage": ["en", "vi", "ja"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN" },
+    "sameAs": [
+      "https://x.com/Ri_Shachi",
+      "https://www.pixiv.net/en/users/26900996",
+      "https://keyframe-staff-list.com/person/400619"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#hero" aria-label="RiSH Portfolio Home">
+        <span class="brand__stamp" aria-hidden="true">八</span>
+        <span class="brand__text">RiSH</span>
+        <span class="brand__tag" aria-hidden="true">24FPS</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#hero" data-i18n="nav.reel">Showreel</a>
+        <a href="#breakdown" data-i18n="nav.breakdown">Breakdown</a>
+        <a href="#works" data-i18n="nav.works">Works</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="header.status">Available for Freelance / Remote</span>
+        </span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-lang-btn="ja" aria-pressed="false" lang="ja">JP</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ BLOCK 1: HERO & INSTANT 24FPS SHOWREEL ============ -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <p class="hero__kicker" data-i18n="hero.kicker">2D Anime Production · Vietnam (UTC+7)</p>
+            <h1 class="hero__name">
+              <span data-i18n="hero.name">Phat Tran</span>
+              <span class="alias" data-i18n="hero.alias">RiSH</span>
+            </h1>
+            <p class="hero__role">
+              <span data-i18n="hero.role">Layout / Genga / Douga &amp; Shiage</span>
+              <span class="hero__role-sub" data-i18n="hero.roleSub">レイアウト・原画・動画仕上げ</span>
+            </p>
+          </div>
+
+          <div class="hero-right">
+            <p class="hero__summary" data-i18n="hero.summary">
+              End-to-end 2D anime cuts built on disciplined timing sheets (X-sheet), clean closed linework, and production-ready Clip Studio Paint EX &amp; RETAS PaintMan workflows. Ready for paid trials, remote per-cut / per-drawing work, and Tokyo studio collaborations.
+            </p>
+
+            <div class="hero__meta-row" aria-label="Core pipeline tools">
+              <span class="chip chip--accent">CSP EX</span>
+              <span class="chip">RETAS PaintMan</span>
+              <span class="chip">After Effects</span>
+              <span class="chip">Blender 3D LO</span>
+              <a class="chip chip--cyan" href="https://x.com/Ri_Shachi" target="_blank" rel="noopener">X: @Ri_Shachi ↗</a>
+            </div>
+
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#breakdown" data-i18n="hero.ctaBreakdown">Inspect Breakdown</a>
+              <a class="btn btn--ghost" href="#contact" data-i18n="hero.ctaContact">Direct Contact</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lightweight 24fps Showreel Deck -->
+        <div class="reel-deck" data-reel-deck>
+          <div class="reel-deck__top">
+            <span class="reel-deck__label">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <span data-i18n="player.title">24fps Showreel Deck</span>
+            </span>
+            <div class="reel-clips" role="group" aria-label="Showreel clips" data-reel-clips></div>
+          </div>
+
+          <div class="reel-viewport" data-reel-viewport>
+            <video
+              id="reel-video"
+              width="1280"
+              height="536"
+              poster="assets/img/golden-hour-poster.webp"
+              preload="metadata"
+              playsinline
+              muted
+              loop
+            >
+              <source src="assets/video/golden-hour-reel.webm" type="video/webm">
+              <source src="assets/video/golden-hour-reel.mp4" type="video/mp4">
+            </video>
+            <span class="reg-mark reg-mark--tl" aria-hidden="true"></span>
+            <span class="reg-mark reg-mark--tr" aria-hidden="true"></span>
+            <span class="reg-mark reg-mark--bl" aria-hidden="true"></span>
+            <span class="reg-mark reg-mark--br" aria-hidden="true"></span>
+          </div>
+
+          <div class="reel-controls" role="toolbar" aria-label="Showreel playback controls">
+            <div class="transport">
+              <button class="ctrl-btn" type="button" data-reel-prev aria-label="Previous frame (1/24s)" title="Prev Frame [,]">
+                <span aria-hidden="true">‹</span>
+                <span class="ctrl-btn__text" data-i18n="player.prevFrame">Prev Frame</span>
+              </button>
+              <button class="ctrl-btn ctrl-btn--play" type="button" data-reel-play aria-pressed="false" aria-label="Play">
+                <span data-reel-play-label>▶</span>
+              </button>
+              <button class="ctrl-btn" type="button" data-reel-next aria-label="Next frame (1/24s)" title="Next Frame [.]">
+                <span class="ctrl-btn__text" data-i18n="player.nextFrame">Next Frame</span>
+                <span aria-hidden="true">›</span>
+              </button>
+            </div>
+
+            <div class="timeline-box">
+              <input class="scrub" type="range" min="1" max="84" step="1" value="1" data-reel-scrub aria-label="Frame scrubber">
+              <div class="timecode-row">
+                <span class="timecode-xsheet" data-reel-xsheet>00 + 01k</span>
+                <span data-reel-frames>F 001 / 084 · 24fps</span>
+              </div>
+            </div>
+
+            <div class="reel-extras">
+              <button class="ctrl-btn ctrl-btn--toggle" type="button" data-reel-speed aria-pressed="false" title="Toggle 0.5x slow motion">1.0x</button>
+              <button class="ctrl-btn ctrl-btn--toggle" type="button" data-reel-mute aria-pressed="true">
+                <span data-reel-mute-label data-i18n="player.unmute">Unmute</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="reel-deck__foot">
+            <span data-i18n="player.hint">Shortcuts: Space (Play/Pause) · , / . (Step 1/24s)</span>
+            <a class="reel-deck__yt" href="https://www.youtube.com/watch?v=dxZP3VsqWcM" target="_blank" rel="noopener">
+              <span data-i18n="player.youtubeFallback">Full Reel on YouTube</span> ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BLOCK 2: INTERACTIVE BREAKDOWN VIEWER ============ -->
+    <section class="section" id="breakdown" aria-labelledby="breakdown-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__meta">
+            <p class="eyebrow" data-i18n="breakdown.eyebrow">02 · Interactive Pipeline Viewer</p>
+            <h2 class="section-title" id="breakdown-title" data-i18n="breakdown.title">Cut Breakdown Viewer</h2>
+            <p class="section-desc" data-i18n="breakdown.desc">
+              Compare any two production stages directly on the same frame. Drag the divider with mouse or touch, or use left/right arrow keys.
+            </p>
+          </div>
+        </header>
+
+        <div class="breakdown-shell" data-breakdown>
+          <div class="breakdown-cuts" role="tablist" aria-label="Select cut">
+            <span class="breakdown-cuts__label" data-i18n="breakdown.cutLabel">Select Cut</span>
+            <div class="stage-pills" data-breakdown-cuts></div>
+          </div>
+
+          <div class="stage-selectors">
+            <div class="stage-group">
+              <span class="stage-group__title">
+                <span class="dot-a" aria-hidden="true"></span>
+                <span data-i18n="breakdown.layerA">Before (Left)</span>
+              </span>
+              <div class="stage-pills" role="group" aria-label="Left stage" data-stage-a-group></div>
+            </div>
+
+            <div class="stage-group">
+              <span class="stage-group__title">
+                <span class="dot-b" aria-hidden="true"></span>
+                <span data-i18n="breakdown.layerB">After (Right)</span>
+              </span>
+              <div class="stage-pills" role="group" aria-label="Right stage" data-stage-b-group></div>
+            </div>
+          </div>
+
+          <div class="compare-stage" data-compare-stage style="--split: 50%;">
+            <div class="compare-layer compare-layer--b">
+              <img data-compare-img-b alt="" width="1400" height="788" loading="lazy" decoding="async">
+            </div>
+            <div class="compare-layer compare-layer--a">
+              <img data-compare-img-a alt="" width="1400" height="788" loading="lazy" decoding="async">
+            </div>
+
+            <div class="compare-handle" aria-hidden="false">
+              <div
+                class="compare-knob"
+                role="slider"
+                tabindex="0"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="50"
+                aria-label="Before and after stage comparison slider"
+                data-i18n-attr="aria-label:breakdown.sliderAria"
+                data-compare-knob
+              >⇆</div>
+            </div>
+
+            <span class="compare-badge compare-badge--a" data-compare-badge-a>Layout (LO)</span>
+            <span class="compare-badge compare-badge--b" data-compare-badge-b>Comp (撮影)</span>
+          </div>
+
+          <dl class="breakdown-specs">
+            <div class="spec-cell">
+              <dt data-i18n="breakdown.specFps">Frame Rate</dt>
+              <dd data-bd-fps>—</dd>
+            </div>
+            <div class="spec-cell">
+              <dt data-i18n="breakdown.specCels">Cel Layers</dt>
+              <dd data-bd-cels>—</dd>
+            </div>
+            <div class="spec-cell">
+              <dt data-i18n="breakdown.specDuration">Duration</dt>
+              <dd data-bd-duration>—</dd>
+            </div>
+            <div class="spec-cell">
+              <dt data-i18n="breakdown.specTools">Tools</dt>
+              <dd data-bd-tools>—</dd>
+            </div>
+          </dl>
+
+          <div class="breakdown-note">
+            <strong data-i18n="breakdown.specNote">Camera / Timing Notes</strong>
+            <span data-bd-note>—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BLOCK 3: SELECTED WORKS & PIPELINE TOOLS ============ -->
+    <section class="section works-section" id="works" aria-labelledby="works-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__meta">
+            <p class="eyebrow" data-i18n="works.eyebrow">03 · Archive &amp; Automation</p>
+            <h2 class="section-title" id="works-title" data-i18n="works.title">Selected Works &amp; Pipeline Tools</h2>
+            <p class="section-desc" data-i18n="works.desc">
+              Filtered by production role — Layout &amp; X-Sheets, Key Animation (Genga / Settei), Douga &amp; Digital Paint, and custom studio workflow tools built to keep cuts clean and on schedule.
+            </p>
+          </div>
+        </header>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter works by role" data-filter-bar>
+          <button class="filter-btn" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="works.filter.all">All</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="layout" data-i18n="works.filter.layout">Layout</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="genga" data-i18n="works.filter.genga">Genga</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="douga-paint" data-i18n="works.filter.douga-paint">Douga / Paint</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="tools" data-i18n="works.filter.tools">Workflow Tools</button>
+        </div>
+
+        <div class="works-grid" data-works-grid></div>
+      </div>
+    </section>
+
+    <!-- ============ BLOCK 4: CONTACT & QUICK SPEC ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__meta">
+            <p class="eyebrow" data-i18n="contact.eyebrow">04 · Contact &amp; Quick Spec</p>
+            <h2 class="section-title" id="contact-title" data-i18n="contact.title">Ready for Remote Cuts &amp; Studio Inquiries</h2>
+            <p class="section-desc" data-i18n="contact.desc">
+              Direct channels for Production Assistants (Seisaku Shinkou), directors, and indie teams. Paid trials and per-cut / per-drawing quotes available immediately.
+            </p>
+          </div>
+        </header>
+
+        <div class="contact-grid">
+          <div class="panel">
+            <h3 class="panel__title" data-i18n="contact.emailLabel">Direct Email</h3>
+            <div class="email-box">
+              <a class="email-link" href="mailto:rikun113@gmail.com" data-meta-email>rikun113@gmail.com</a>
+              <button class="btn btn--primary" type="button" data-copy-email data-i18n="contact.copyEmail">Copy Email</button>
+            </div>
+
+            <div class="contact-links">
+              <a class="contact-tile" href="https://x.com/Ri_Shachi" target="_blank" rel="noopener" data-meta-x>
+                <small data-i18n="contact.xLabel">X (Direct DM)</small>
+                <strong>@Ri_Shachi ↗</strong>
+              </a>
+              <a class="contact-tile" href="https://www.pixiv.net/en/users/26900996" target="_blank" rel="noopener" data-meta-pixiv>
+                <small data-i18n="contact.pixivLabel">Pixiv Archive</small>
+                <strong>pixiv/26900996 ↗</strong>
+              </a>
+            </div>
+
+            <div class="tz-bar" aria-label="Working time zones">
+              <div class="tz-grid">
+                <div class="tz-item">
+                  <small data-i18n="contact.tzIct">Ho Chi Minh (ICT · UTC+7)</small>
+                  <time data-clock-ict>--:--</time>
+                </div>
+                <div class="tz-item">
+                  <small data-i18n="contact.tzJst">Tokyo (JST · UTC+9)</small>
+                  <time data-clock-jst>--:--</time>
+                </div>
+              </div>
+              <p class="tz-overlap" data-i18n="contact.tzOverlap">2h offset — full Tokyo business-hours overlap</p>
+            </div>
+
+            <div class="cv-row" data-cv-slot>
+              <button class="btn btn--ghost" type="button" data-print-cv data-i18n="contact.cvPrint">Print / Save Spec Sheet (PDF)</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel__title" data-i18n="spec.heading">Production Quick Spec</h3>
+            <dl class="spec-list">
+              <div>
+                <dt data-i18n="spec.roleKey">Roles</dt>
+                <dd data-i18n="spec.roleVal">Layout (LO) · 1st/2nd Genga (原画/二原) · Douga (動画) · Shiage (仕上げ) · Comp (撮影)</dd>
+              </div>
+              <div>
+                <dt data-i18n="spec.pipelineKey">Software</dt>
+                <dd data-i18n="spec.pipelineVal">Clip Studio Paint EX · RETAS PaintMan 6.6 · After Effects · Blender (3D LO)</dd>
+              </div>
+              <div>
+                <dt data-i18n="spec.workKey">Availability</dt>
+                <dd data-i18n="spec.workVal">Freelance / Remote · Paid trial · Per-cut or per-drawing quote</dd>
+              </div>
+              <div>
+                <dt data-i18n="spec.langKey">Languages</dt>
+                <dd data-i18n="spec.langVal">English (Fluent) · Vietnamese (Native) · Japanese (Intermediate, targeting JLPT N2)</dd>
+              </div>
+              <div>
+                <dt data-i18n="spec.baseKey">Location</dt>
+                <dd data-i18n="spec.baseVal">Ho Chi Minh City, Vietnam (UTC+7)</dd>
+              </div>
+            </dl>
+
+            <div class="credits-wrap">
+              <h4 class="panel__title" data-i18n="credits.heading">Production Credits</h4>
+              <table class="credits-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="credits.colProject">Project</th>
+                    <th scope="col" data-i18n="credits.colRole">Role</th>
+                    <th scope="col" data-i18n="credits.colYear">Year</th>
+                    <th scope="col" data-i18n="credits.colStudio">Studio / Team</th>
+                  </tr>
+                </thead>
+                <tbody data-credits-body></tbody>
+              </table>
+              <p class="credits-note" data-i18n="credits.ndaNote">
+                Commercial TV / theatrical anime credits: disclosed upon request under NDA.
+              </p>
+              <a class="credits-link" href="https://keyframe-staff-list.com/person/400619" target="_blank" rel="noopener" data-i18n="credits.verifyLink">
+                Verify on KeyFrame Staff List (ID: 400619) ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.copy">© 2026 Phat Tran (RiSH). Built as a static studio desk for GitHub Pages.</span>
+      <a href="#hero" data-i18n="footer.top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ NATIVE LIGHTBOX <dialog> (Modern Web Guidance compliant) ============ -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lb-title" data-lightbox>
+    <div class="lightbox__head">
+      <h2 class="lightbox__title" id="lb-title" data-lb-title>Work Title</h2>
+      <div class="lightbox__controls">
+        <button class="ctrl-btn" type="button" data-lb-prev aria-label="Previous work">← <span class="ctrl-btn__text" data-i18n="lb.prev">Previous</span></button>
+        <button class="ctrl-btn" type="button" data-lb-next aria-label="Next work"><span class="ctrl-btn__text" data-i18n="lb.next">Next</span> →</button>
+        <button class="ctrl-btn btn--primary" type="button" data-lb-close autofocus data-i18n="lb.close">Close</button>
+      </div>
+    </div>
+
+    <div class="lightbox__body">
+      <div class="lightbox__stage" data-lb-stage></div>
+      <div class="lightbox__info">
+        <p class="lightbox__desc" data-lb-desc></p>
+        <dl class="lightbox__specs">
+          <div>
+            <dt data-i18n="lb.roleLabel">Role</dt>
+            <dd data-lb-role>—</dd>
+          </div>
+          <div>
+            <dt data-i18n="lb.toolsLabel">Tools</dt>
+            <dd data-lb-tools>—</dd>
+          </div>
+          <div>
+            <dt data-i18n="lb.specLabel">Spec</dt>
+            <dd data-lb-spec>—</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script type="module" src="assets/js/app.js?v=4.0"></script>
+</body>
 </html>
