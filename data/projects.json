@@ -228,22 +228,23 @@
       "spec": { "en": "24fps · Action Cut", "ja": "24fps · アクション作画" }
     },
     {
-      "id": "c185a-sakkan",
+      "id": "c185a-genga",
       "category": "genga",
-      "type": "image",
+      "type": "video",
       "year": "2026",
-      "thumb": "assets/img/works/c185a-sakkan-sheet-thumb.webp",
+      "thumb": "assets/img/works/c185a-poster.webp",
       "thumbFit": "contain",
-      "thumbBg": "#0f1115",
-      "src": "assets/img/works/c185a-sakkan-sheet.webp",
-      "title": { "en": "Sino Linh — Cut 185a Keyframe Sheet (H1–H7 + Shock)", "ja": "Sino Linh — カット185a 原画タイミングシート" },
+      "thumbBg": "#ffffff",
+      "poster": "assets/img/works/c185a-poster.webp",
+      "src": "assets/video/c185a-genga.mp4",
+      "title": { "en": "Sino Linh — Cut 185a Action Fist Genga", "ja": "Sino Linh — カット185a アクション原画" },
       "summary": {
-        "en": "8-panel static keyframe breakdown showing anticipation (Tame), corkscrew hip-punch smear, F10 negative-flash shock frame, and overshoot — built for fast Sakkan review.",
-        "ja": "溜め(タメ)・捻りスミア・F10閃光インパクト・オーバーシュートまでを1枚で検収できる8コマ原画シート。"
+        "en": "Hand-drawn foreshortened fist punch key animation (C185a_GE_TANPHAT) with green FX speed lines and shadow separation ready for douga and paint.",
+        "ja": "強いパースと緑色のエフェクト線・影分け指定を入れた手描きインパクト原画カット（C185a_GE_TANPHAT）。"
       },
-      "role": { "en": "Key Animation / Sakkan Study", "ja": "原画・作監チェックシート" },
+      "role": { "en": "Key Animation (Genga)", "ja": "原画 (Genga)" },
       "tools": "Clip Studio Paint EX",
-      "spec": { "en": "8-Panel Keyframe Breakdown", "ja": "8コマ原画・衝撃フレーム分解" }
+      "spec": { "en": "24fps · Hand-Drawn Impact Cut", "ja": "24fps · 手描きアクション作画" }
     },
     {
       "id": "c288-genga",

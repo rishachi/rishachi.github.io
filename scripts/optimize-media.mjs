@@ -303,6 +303,7 @@ async function ingestPortfolio() {
   console.log('\n--- Sino Linh Curated Video Cuts ---');
   const videoJobs = [
     { src: path.join(CREATIVE_WORK, 'sino linh', '278', '278.mp4'), base: 'c278-genga', poster: 'c278-poster.webp', crf: 25, makeWebm: true, posterSec: 0.5 },
+    { src: path.join(CREATIVE_WORK, 'sino linh', '185a', 'C185a_GE_TANPHAT_PHT0.mp4'), base: 'c185a-genga', poster: 'c185a-poster.webp', crf: 25, makeWebm: false, posterSec: 0.28 },
     { src: path.join(CREATIVE_WORK, 'sino linh', '288', '288.mp4'), base: 'c288-genga', poster: 'c288-poster.webp', crf: 25, makeWebm: false, posterSec: 0.4 },
     { src: path.join(CREATIVE_WORK, 'sino linh', '224', '224 lo.mp4'), base: 'c224-lo', poster: 'c224-poster.webp', crf: 25, makeWebm: false, posterSec: 0.6 },
     { src: path.join(CREATIVE_WORK, 'sino linh', '140', 'sh140.mp4'), base: 'c140-shiage', poster: 'c140-poster.webp', crf: 25, makeWebm: false, posterSec: 0.5 },
@@ -323,11 +324,10 @@ async function ingestPortfolio() {
     }
   }
 
-  // 5) Curated Still Art, X-Sheets, Genga & Keyframe Sheets (WebP + thumbs)
-  console.log('\n--- Curated Stills, X-Sheets & Sakkan Sheets ---');
+  // 5) Curated Still Art, X-Sheets & Genga (WebP + thumbs)
+  console.log('\n--- Curated Stills & X-Sheets ---');
   const imageJobs = [
     [path.join(CREATIVE_WORK, 'sino linh', 'cut 129', '_qa', 'psd_composite.png'), 'c129-2gen-sheet.webp'],
-    [path.join(CREATIVE_WORK, 'sino linh', '185a', 'Sakkan_Fix_Demo', 'c185a_sakkan_hip_punch_sheet.jpg'), 'c185a-sakkan-sheet.webp'],
     [path.join(CREATIVE_WORK, 'B&T_TS.png'), 'xsheet-blink-talk.webp'],
     [path.join(CREATIVE_WORK, '14e.jpg'), 'gsr-c14e-genga.webp'],
     [path.join(CREATIVE_WORK, 'Project251', 'douga tga', '14e', '14e_0000.png'), 'gsr-c14e-paint.webp'],

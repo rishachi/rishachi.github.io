@@ -192,7 +192,7 @@ This document lists all new and updated Japanese strings introduced in the `port
 | `c278-genga` | `カット278 — アクション原画` / `Sino Linh — カット278 二人アクション原画` | Cut 278 — Two-Character Action Genga | Verified `TANPHAT` cut; added to Hero Showreel Deck & Genga tab |
 | `c224-lo` | `Sino Linh — カット224 マルチセルLO` | Cut 224 Multi-Cel Layout (LO) | Verified `TANPHAT` layout with `C① / A① / AB②` & Tsume |
 | `c288-genga` | `Sino Linh — カット288 原画＆3コマツメ指示` | Cut 288 Genga & 3-Koma Timing Chart | Verified `TANPHAT` cut with hand-drawn `1..9` Tsume |
-| `c185a-sakkan` | `Sino Linh — カット185a 原画タイミングシート` | Cut 185a Keyframe Sheet (H1–H7 + Shock) | Static 8-panel keyframe review sheet |
+| `c185a-genga` | `Sino Linh — カット185a アクション原画` | Cut 185a Action Fist Genga (hand-drawn) | Replaced AI-generated sheet with genuine `C185a_GE_TANPHAT_PHT0.mp4` |
 | `c140-shiage` | `Sino Linh — カット140 動画・仕上げ彩色` | Cut 140 Douga & Digital Paint | Verified `TANPHAT` Douga & Shiage |
 | `sinolinh-c135` | `チーム制作のLOを基に担当した第二原画・影指定（C135_GE_TanPhat）の工程比較。` | 2nd Key / Genga with Kage-nuri built over team production layout | Transparent authorship disclosure |
 | `foreshortening-ink` | `パース・高コントラスト影設計習作` | Foreshortening & High-Contrast Ink Study | Trigger-aligned dessin & contrast piece |
