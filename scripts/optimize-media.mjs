@@ -153,11 +153,14 @@ async function encodeVideo(inputVideo, outBasePath, {
   posterOut = null,
   posterSec = null,
   stripAudio = false,
+  cropFilter = null,
 } = {}) {
   const ffmpegBin = await resolveFfmpeg();
   await ensureDir(path.dirname(outBasePath));
   const info = getMediaInfo(ffmpegBin, inputVideo);
-  const scaleFilter = `scale=-2:'min(${maxHeight},ih)'`;
+  const scaleFilter = cropFilter
+    ? `${cropFilter},scale=-2:'min(${maxHeight},ih)'`
+    : `scale=-2:'min(${maxHeight},ih)'`;
   const includeAudio = info.hasAudio && !stripAudio;
 
   // 1) MP4 (H.264, 24fps, faststart)
@@ -271,8 +274,9 @@ async function ingestPortfolio() {
     console.warn(`[WARN] Missing ${goldenHourSrc}`);
   }
 
-  // 2) Existing Shinkai cut: compact MP4 + WebM
-  const shinkaiSrc = path.join(outVid, 'shinkai-cut-1.mp4');
+  // 2) Shinkai wind-turn cut: compact MP4 + WebM (cropped from 1920x1080 source to remove black bars)
+  const shinkaiMaster = path.join(CREATIVE_WORK, 'SHINKAI_MAIN_CUT_1.mp4');
+  const shinkaiSrc = (await fileExists(shinkaiMaster)) ? shinkaiMaster : path.join(outVid, 'shinkai-cut-1.mp4');
   if (await fileExists(shinkaiSrc)) {
     const tmpShinkai = path.join(outVid, 'shinkai-cut-1-opt');
     await encodeVideo(shinkaiSrc, tmpShinkai, {
@@ -282,62 +286,51 @@ async function ingestPortfolio() {
       makeWebm: true,
       posterOut: path.join(outImg, 'works', 'shinkai-poster.webp'),
       posterSec: 1.2,
+      cropFilter: shinkaiSrc === shinkaiMaster ? 'crop=1920:816:0:132' : null,
     });
-    await fs.rename(`${tmpShinkai}.mp4`, shinkaiSrc);
+    await fs.rename(`${tmpShinkai}.mp4`, path.join(outVid, 'shinkai-cut-1.mp4'));
     await fs.rename(`${tmpShinkai}.webm`, path.join(outVid, 'shinkai-cut-1.webm'));
   }
 
-  // 3) Sino Linh Cut 135 (Breakdown candidate + Video)
-  console.log('\n--- Cut 135 (Checking Alignment Dimensions) ---');
+  // 3) Sino Linh Cut 135 (Pixel-aligned LO -> 2nd Key Genga breakdown pair)
+  console.log('\n--- Cut 135 (LO + Genga breakdown pair) ---');
   const c135Lo = path.join(CREATIVE_WORK, 'sino linh', '135', 'C135_LO_Thuong_PHT0.mp4');
   const c135Ge = path.join(CREATIVE_WORK, 'sino linh', '135', '2GEN_CELS', 'A_cel_Shaded_GE_1080p', 'A1.png');
-  const c135Do = path.join(CREATIVE_WORK, 'sino linh', '135', '2GEN_CELS', 'A_cel_Line_&_Iro_Only', 'A1.png');
-  const c135Sh = path.join(CREATIVE_WORK, 'sino linh', '135', 'C135_SH_PREVIEW.mp4');
   if (await fileExists(c135Lo)) await extractFrameWebp(c135Lo, path.join(outWorks, 'c135-lo.webp'), { timeSec: 0.04, maxWidth: 1600, quality: 82 });
-  if (await fileExists(c135Ge)) await convertImageToWebp(c135Ge, path.join(outWorks, 'c135-genga.webp'), { maxWidth: 1600, quality: 82, makeThumb: false });
-  if (await fileExists(c135Do)) await convertImageToWebp(c135Do, path.join(outWorks, 'c135-douga.webp'), { maxWidth: 1600, quality: 82, makeThumb: false });
-  if (await fileExists(c135Sh)) {
-    await extractFrameWebp(c135Sh, path.join(outWorks, 'c135-paint.webp'), { timeSec: 0.04, maxWidth: 1600, quality: 84, makeThumb: true });
-    await encodeVideo(c135Sh, path.join(outVid, 'c135-sh'), { maxHeight: 720, crf: 25, makeWebm: false });
-  }
+  if (await fileExists(c135Ge)) await convertImageToWebp(c135Ge, path.join(outWorks, 'c135-genga.webp'), { maxWidth: 1600, quality: 84, makeThumb: false });
 
-  // 4) Sino Linh Videos & Settei
-  console.log('\n--- Sino Linh Cuts & Settei ---');
+  // 4) Curated TANPHAT-authored Sino Linh videos
+  console.log('\n--- Sino Linh Curated Video Cuts ---');
   const videoJobs = [
-    [path.join(CREATIVE_WORK, 'sino linh', '185a', 'C185a_GE_TANPHAT_PHT0.mp4'), 'c185a-genga', 'c185a-poster.webp'],
-    [path.join(CREATIVE_WORK, 'sino linh', '185a', 'C185a_LO_TANPHAT_PHT0.mp4'), 'c185a-lo', 'c185a-lo-poster.webp'],
-    [path.join(CREATIVE_WORK, 'sino linh', '@comp', '170', 'C170_COMP_FINAL.mp4'), 'c170-comp', 'c170-poster.webp'],
-    [path.join(CREATIVE_WORK, 'sino linh', '@comp', 'cut 59_textured.mp4'), 'c059-comp', 'c059-poster.webp'],
-    [path.join(CREATIVE_WORK, 'sino linh', 'C120_DO_kimAnh_PHT0_V2', 'sh.mp4'), 'c120-shiage', 'c120-poster.webp'],
+    { src: path.join(CREATIVE_WORK, 'sino linh', '278', '278.mp4'), base: 'c278-genga', poster: 'c278-poster.webp', crf: 25, makeWebm: true, posterSec: 0.5 },
+    { src: path.join(CREATIVE_WORK, 'sino linh', '288', '288.mp4'), base: 'c288-genga', poster: 'c288-poster.webp', crf: 25, makeWebm: false, posterSec: 0.4 },
+    { src: path.join(CREATIVE_WORK, 'sino linh', '224', '224 lo.mp4'), base: 'c224-lo', poster: 'c224-poster.webp', crf: 25, makeWebm: false, posterSec: 0.6 },
+    { src: path.join(CREATIVE_WORK, 'sino linh', '140', 'sh140.mp4'), base: 'c140-shiage', poster: 'c140-poster.webp', crf: 25, makeWebm: false, posterSec: 0.5 },
+    { src: path.join(CREATIVE_WORK, 'sino linh', '@comp', '170', 'C170_COMP_FINAL.mp4'), base: 'c170-comp', poster: 'c170-poster.webp', crf: 26, makeWebm: false, posterSec: 0.5 },
+    { src: path.join(CREATIVE_WORK, 'sino linh', '@comp', 'cut 59_textured.mp4'), base: 'c059-comp', poster: 'c059-poster.webp', crf: 26, makeWebm: false, posterSec: 0.5 },
   ];
-  for (const [src, base, posterName] of videoJobs) {
-    if (await fileExists(src)) {
-      await encodeVideo(src, path.join(outVid, base), {
+  for (const job of videoJobs) {
+    if (await fileExists(job.src)) {
+      await encodeVideo(job.src, path.join(outVid, job.base), {
         maxHeight: 720,
-        crf: 26,
-        makeWebm: false,
-        posterOut: path.join(outWorks, posterName),
-        posterSec: 0.5,
+        crf: job.crf,
+        makeWebm: job.makeWebm,
+        posterOut: path.join(outWorks, job.poster),
+        posterSec: job.posterSec,
       });
     } else {
-      console.warn(`[WARN] Missing ${src}`);
+      console.warn(`[WARN] Missing ${job.src}`);
     }
   }
 
-  // 5) Curated Still Art, X-Sheets, Genga & Settei (WebP + thumbs)
-  console.log('\n--- Stills, X-Sheets, Genga & Settei ---');
+  // 5) Curated Still Art, X-Sheets, Genga & Keyframe Sheets (WebP + thumbs)
+  console.log('\n--- Curated Stills, X-Sheets & Sakkan Sheets ---');
   const imageJobs = [
     [path.join(CREATIVE_WORK, 'sino linh', 'cut 129', '_qa', 'psd_composite.png'), 'c129-2gen-sheet.webp'],
-    [path.join(CREATIVE_WORK, 'sino linh', 'GIA AN_GE.jpg'), 'gia-an-settei.webp'],
-    [path.join(CREATIVE_WORK, 'sino linh', 'Ma Lửa_Full.png'), 'ma-lua-turnaround.webp'],
+    [path.join(CREATIVE_WORK, 'sino linh', '185a', 'Sakkan_Fix_Demo', 'c185a_sakkan_hip_punch_sheet.jpg'), 'c185a-sakkan-sheet.webp'],
     [path.join(CREATIVE_WORK, 'B&T_TS.png'), 'xsheet-blink-talk.webp'],
-    [path.join(CREATIVE_WORK, 'walkcycle ts.png'), 'xsheet-walkcycle.webp'],
     [path.join(CREATIVE_WORK, '14e.jpg'), 'gsr-c14e-genga.webp'],
     [path.join(CREATIVE_WORK, 'Project251', 'douga tga', '14e', '14e_0000.png'), 'gsr-c14e-paint.webp'],
-    [path.join(CREATIVE_WORK, 'Project251', 'design', 'aoi emotionsheet.jpg'), 'aoi-emotion.webp'],
-    [path.join(CREATIVE_WORK, 'Project251', 'design', 'trainersketch.jpg'), 'mizuki-sketch.webp'],
-    [path.join(CREATIVE_WORK, 'Project251', 'design', 'trainerline.jpg'), 'mizuki-line.webp'],
-    [path.join(CREATIVE_WORK, 'Project251', 'design', 'Mizuki Hayate.jpg'), 'mizuki-paint.webp'],
   ];
   for (const [src, name] of imageJobs) {
     if (await fileExists(src)) {

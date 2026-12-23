@@ -554,15 +554,20 @@ function renderWorks() {
     } else {
       const badgeClass = item.type === 'video' ? 'work-card__type work-card__type--video' : 'work-card__type';
       const badgeLabel = item.type === 'video' ? t('works.videoBadge') : t('works.imageBadge');
+      const styleParts = [];
+      if (item.thumbPos) styleParts.push(`object-position: ${escapeAttr(item.thumbPos)}`);
+      if (item.thumbFit) styleParts.push(`object-fit: ${escapeAttr(item.thumbFit)}`);
+      if (item.thumbBg) styleParts.push(`background: ${escapeAttr(item.thumbBg)}`);
+      const imgStyle = styleParts.length ? ` style="${styleParts.join('; ')};"` : '';
       mediaHtml = `
-        <div class="work-card__media">
+        <div class="work-card__media"${item.thumbBg ? ` style="background: ${escapeAttr(item.thumbBg)};"` : ''}>
           <img
             src="${escapeAttr(item.thumb)}"
             alt="${escapeAttr(localized(item.title))}"
             width="800"
             height="500"
             loading="lazy"
-            decoding="async"
+            decoding="async"${imgStyle}
           >
           <span class="${badgeClass}">${escapeHtml(badgeLabel)}</span>
         </div>

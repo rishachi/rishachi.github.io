@@ -154,13 +154,13 @@ async function run() {
       badgeB: document.querySelector('[data-compare-badge-b]')?.textContent.trim(),
     }));
     console.log('[4. BREAKDOWN VIEWER]', bdState);
-    if (bdState.cutsCount !== 4 || bdState.splitVal !== '42') {
+    if (bdState.cutsCount !== 3 || bdState.splitVal !== '42') {
       throw new Error(`Breakdown check failed: ${JSON.stringify(bdState)}`);
     }
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-breakdown-jp.png') });
 
     // 4B. Verify Cut 135 Genga opaque white background (no disappearing lines)
-    await page.click('[data-breakdown-cuts] button:nth-child(3)'); // Sino Linh — Cut 135
+    await page.click('[data-breakdown-cuts] button:nth-child(2)'); // Sino Linh — Cut 135
     await new Promise((r) => setTimeout(r, 300));
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-breakdown-c135-jp.png') });
     await page.click('[data-breakdown-cuts] button:nth-child(1)');
@@ -179,9 +179,12 @@ async function run() {
       filterCounts[cat] = await page.$$eval('[data-works-grid] .work-card', (els) => els.length);
     }
     console.log('[5. WORKS FILTER COUNTS]', filterCounts);
-    if (filterCounts.all !== 18 || filterCounts.tools !== 3 || filterCounts.layout !== 4) {
+    if (filterCounts.all !== 16 || filterCounts.layout !== 3 || filterCounts.genga !== 5 || filterCounts['douga-paint'] !== 5 || filterCounts.tools !== 3) {
       throw new Error(`Unexpected filter counts: ${JSON.stringify(filterCounts)}`);
     }
+    await page.click('[data-filter="genga"]');
+    await new Promise((r) => setTimeout(r, 300));
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-works-curated.png') });
     await page.click('[data-filter="douga-paint"]');
     await new Promise((r) => setTimeout(r, 150));
     await page.click('[data-work-id="c170-comp"]');
