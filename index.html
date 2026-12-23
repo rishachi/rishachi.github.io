@@ -35,7 +35,7 @@
   <!-- Preload LCP showreel poster -->
   <link rel="preload" as="image" href="assets/img/golden-hour-poster.webp" fetchpriority="high">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=4.1">
+  <link rel="stylesheet" href="assets/css/style.css?v=4.2">
 
   <script>
     try {
@@ -243,30 +243,32 @@
             </div>
           </div>
 
-          <div class="compare-stage" data-compare-stage style="--split: 50%;">
-            <div class="compare-layer compare-layer--b">
-              <img data-compare-img-b alt="" width="1400" height="788" loading="lazy" decoding="async">
-            </div>
-            <div class="compare-layer compare-layer--a">
-              <img data-compare-img-a alt="" width="1400" height="788" loading="lazy" decoding="async">
-            </div>
+          <div class="compare-frame">
+            <div class="compare-stage" data-compare-stage style="--split: 50%; --cut-ratio: 1400 / 933; --cut-ratio-num: 1.5005;">
+              <div class="compare-layer compare-layer--b">
+                <img data-compare-img-b alt="" width="1400" height="933" loading="lazy" decoding="async">
+              </div>
+              <div class="compare-layer compare-layer--a">
+                <img data-compare-img-a alt="" width="1400" height="933" loading="lazy" decoding="async">
+              </div>
 
-            <div class="compare-handle" aria-hidden="false">
-              <div
-                class="compare-knob"
-                role="slider"
-                tabindex="0"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="50"
-                aria-label="Before and after stage comparison slider"
-                data-i18n-attr="aria-label:breakdown.sliderAria"
-                data-compare-knob
-              >⇆</div>
-            </div>
+              <div class="compare-handle" aria-hidden="false">
+                <div
+                  class="compare-knob"
+                  role="slider"
+                  tabindex="0"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="50"
+                  aria-label="Before and after stage comparison slider"
+                  data-i18n-attr="aria-label:breakdown.sliderAria"
+                  data-compare-knob
+                >⇆</div>
+              </div>
 
-            <span class="compare-badge compare-badge--a" data-compare-badge-a>Layout (LO)</span>
-            <span class="compare-badge compare-badge--b" data-compare-badge-b>Comp (撮影)</span>
+              <span class="compare-badge compare-badge--a" data-compare-badge-a>Layout (LO)</span>
+              <span class="compare-badge compare-badge--b" data-compare-badge-b>Comp (撮影)</span>
+            </div>
           </div>
 
           <dl class="breakdown-specs">
@@ -465,6 +467,6 @@
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-  <script type="module" src="assets/js/app.js?v=4.0"></script>
+  <script type="module" src="assets/js/app.js?v=4.2"></script>
 </body>
 </html>

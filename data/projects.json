@@ -26,13 +26,13 @@
       },
       {
         "id": "shinkai-turn",
-        "label": { "en": "Wind Turn (26f)", "ja": "振り向きカット (26枚)" },
+        "label": { "en": "Wind Turn (26 Drawings · 3.5s)", "ja": "振り向きカット (26枚動画・3.5秒)" },
         "mp4": "assets/video/shinkai-cut-1.mp4",
         "webm": "assets/video/shinkai-cut-1.webm",
         "poster": "assets/img/works/shinkai-poster.webp",
         "width": 1280,
-        "height": 720,
-        "aspectRatio": "16 / 9",
+        "height": 544,
+        "aspectRatio": "1280 / 544",
         "fps": 24
       },
       {
@@ -51,6 +51,8 @@
     {
       "id": "gsr-cut-008",
       "enabled": true,
+      "width": 1400,
+      "height": 933,
       "title": { "en": "GET_SET RUN — Cut 008", "ja": "GET_SET RUN — カット008" },
       "stages": {
         "lo": { "src": "assets/img/process-1-1400.webp" },
@@ -62,7 +64,7 @@
         "fps": "24fps (2s & 3s)",
         "cels": { "en": "A/B Cel Layers + BG", "ja": "A/Bセル構成 + 背景" },
         "duration": "06 + 00k",
-        "tools": "CSP EX · RETAS PaintMan · After Effects"
+        "tools": "CSP EX · PaintMan · AE"
       },
       "notes": {
         "en": "Sprint impact cut showing line-of-action rough layout, clean shadow/highlight pencil guides, flat sai-shiki cel paint, and final Satsuei bloom + directional motion blur.",
@@ -72,6 +74,8 @@
     {
       "id": "mizuki-settei",
       "enabled": true,
+      "width": 1600,
+      "height": 738,
       "title": { "en": "Mizuki Hayate — Settei", "ja": "水樹ハヤテ — キャラ設定画" },
       "stages": {
         "lo": { "src": "assets/img/works/mizuki-sketch.webp" },
@@ -92,6 +96,8 @@
     {
       "id": "sinolinh-c135",
       "enabled": true,
+      "width": 1600,
+      "height": 900,
       "title": { "en": "Sino Linh — Cut 135", "ja": "Sino Linh — カット135" },
       "stages": {
         "lo": { "src": "assets/img/works/c135-lo.webp" },
@@ -111,6 +117,8 @@
     {
       "id": "gsr-c14e",
       "enabled": true,
+      "width": 1600,
+      "height": 1137,
       "title": { "en": "GET_SET RUN — Cut 14e", "ja": "GET_SET RUN — カット14e" },
       "stages": {
         "genga": { "src": "assets/img/works/gsr-c14e-genga.webp" },

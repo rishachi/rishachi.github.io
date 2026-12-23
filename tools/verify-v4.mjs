@@ -63,7 +63,8 @@ async function run() {
       throw new Error('Hero / Showreel check failed.');
     }
 
-    // 2. 24fps Frame stepping & Mute toggle
+    // 2. 24fps Frame stepping, Mute toggle, Speed persistence & Zero-Jump Clip Switching
+    const hBefore = await page.$eval('[data-reel-viewport]', (el) => el.getBoundingClientRect().height);
     await page.click('[data-reel-next]');
     await page.click('[data-reel-next]');
     await page.keyboard.press('Period');
@@ -80,10 +81,44 @@ async function run() {
       time: Number(document.getElementById('reel-video')?.currentTime.toFixed(5)),
     }));
     await page.click('[data-reel-mute]');
+    await page.click('[data-reel-speed]'); // 1.0x -> 0.5x
+    await page.click('[data-reel-clips] button:nth-child(2)'); // Wind Turn (cropped scope)
+    await new Promise((r) => setTimeout(r, 200));
+    const hAfterWind = await page.$eval('[data-reel-viewport]', (el) => el.getBoundingClientRect().height);
+    await page.click('[data-reel-clips] button:nth-child(3)'); // C185a GE (16:9)
+    await new Promise((r) => setTimeout(r, 200));
+    const hAfterC185 = await page.$eval('[data-reel-viewport]', (el) => el.getBoundingClientRect().height);
+    const speedWhileSwitched = await page.evaluate(() => ({
+      btnText: document.querySelector('[data-reel-speed]')?.textContent.trim(),
+      rate: document.getElementById('reel-video')?.playbackRate,
+    }));
+    await page.click('[data-reel-speed]'); // 1 single click -> MUST go back to 1.0x!
+    const speedAfterOneClick = await page.evaluate(() => ({
+      btnText: document.querySelector('[data-reel-speed]')?.textContent.trim(),
+      rate: document.getElementById('reel-video')?.playbackRate,
+    }));
+    await page.click('[data-reel-clips] button:nth-child(1)'); // Back to Golden Hour
+    await new Promise((r) => setTimeout(r, 150));
     const mutedAfterClick = await page.evaluate(() => document.getElementById('reel-video')?.muted);
-    console.log('[2. 24FPS STEPPING & MUTE]', { afterNext, afterPrev, mutedAfterClick });
-    if (afterNext.xsheet !== '00 + 04k' || afterPrev.xsheet !== '00 + 03k' || mutedAfterClick !== false) {
-      throw new Error(`24fps step or mute toggle failed: ${JSON.stringify({ afterNext, afterPrev, mutedAfterClick })}`);
+    console.log('[2. 24FPS, MUTE, SPEED & ZERO-JUMP]', {
+      afterNext,
+      afterPrev,
+      mutedAfterClick,
+      heights: { golden: hBefore, wind: hAfterWind, c185: hAfterC185 },
+      speedWhileSwitched,
+      speedAfterOneClick,
+    });
+    if (
+      afterNext.xsheet !== '00 + 04k' ||
+      afterPrev.xsheet !== '00 + 03k' ||
+      mutedAfterClick !== false ||
+      Math.abs(hBefore - hAfterWind) > 0.5 ||
+      Math.abs(hBefore - hAfterC185) > 0.5 ||
+      speedWhileSwitched.btnText !== '0.5x' ||
+      speedAfterOneClick.btnText !== '1.0x' ||
+      speedAfterOneClick.rate !== 1
+    ) {
+      throw new Error('24fps step, mute, zero-jump height, or speed sync check failed.');
     }
 
     // 3. Language switch EN -> JP + persistence on reload
@@ -123,6 +158,13 @@ async function run() {
       throw new Error(`Breakdown check failed: ${JSON.stringify(bdState)}`);
     }
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-breakdown-jp.png') });
+
+    // 4B. Verify Cut 135 Genga opaque white background (no disappearing lines)
+    await page.click('[data-breakdown-cuts] button:nth-child(3)'); // Sino Linh — Cut 135
+    await new Promise((r) => setTimeout(r, 300));
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-breakdown-c135-jp.png') });
+    await page.click('[data-breakdown-cuts] button:nth-child(1)');
+    await new Promise((r) => setTimeout(r, 150));
 
     // Switch back to EN for Works/Contact captures
     await page.click('[data-lang-btn="en"]');
@@ -174,14 +216,23 @@ async function run() {
     }
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-contact-en.png') });
 
-    // 7. Mobile 375x812 Zero-Overflow Check
-    await page.setViewport({ width: 375, height: 812, deviceScaleFactor: 1 });
+    // 7. Mobile 390x844 Zero-Overflow + JP Credits stacked card check + EN screenshot
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    await page.click('[data-lang-btn="ja"]');
     await page.evaluate(() => window.scrollTo(0, 0));
     await new Promise((r) => setTimeout(r, 250));
-    const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    console.log('[7. MOBILE 375x812 OVERFLOW]', mobileOverflow);
-    if (mobileOverflow) throw new Error('Mobile horizontal overflow detected!');
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-mobile-375.png') });
+    const mobileOverflowJa = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-mobile-390-jp-hero.png') });
+    await page.evaluate(() => document.getElementById('contact').scrollIntoView({ behavior: 'instant', block: 'end' }));
+    await new Promise((r) => setTimeout(r, 250));
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-mobile-390-jp-contact.png') });
+    await page.click('[data-lang-btn="en"]');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await new Promise((r) => setTimeout(r, 200));
+    const mobileOverflowEn = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    console.log('[7. MOBILE 390x844 OVERFLOW]', { ja: mobileOverflowJa, en: mobileOverflowEn });
+    if (mobileOverflowJa || mobileOverflowEn) throw new Error('Mobile horizontal overflow detected!');
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-mobile-390-en-hero.png') });
 
     // 8. Console & Network Check
     console.log('[8. ERRORS]', { consoleErrors, failedRequests });

@@ -87,27 +87,35 @@ async function fileExists(p) {
   }
 }
 
-async function convertImageToWebp(inputPath, outPath, { maxWidth = 1600, quality = 82, makeThumb = true } = {}) {
+async function convertImageToWebp(inputPath, outPath, { maxWidth = 1600, quality = 82, makeThumb = true, keepAlpha = false } = {}) {
   await ensureDir(path.dirname(outPath));
+  sharp.cache(false);
   const meta = await sharp(inputPath).metadata();
-  const fullBuf = await sharp(inputPath)
-    .rotate()
-    .resize({ width: maxWidth, withoutEnlargement: true })
+  const buildPipeline = (w) => {
+    let pipe = sharp(inputPath).rotate();
+    if (!keepAlpha && meta.hasAlpha) {
+      pipe = pipe.flatten({ background: '#ffffff' });
+    }
+    return pipe.resize({ width: w, withoutEnlargement: true });
+  };
+  const fullBuf = await buildPipeline(maxWidth)
     .webp({ quality, effort: 5 })
     .toBuffer();
-  await fs.writeFile(outPath, fullBuf);
+  const tmpFull = `${outPath}.tmp`;
+  await fs.writeFile(tmpFull, fullBuf);
+  await fs.rename(tmpFull, outPath);
   const outMeta = await sharp(fullBuf).metadata();
 
   let thumbInfo = null;
   if (makeThumb) {
     const ext = path.extname(outPath);
     const thumbPath = outPath.slice(0, -ext.length) + '-thumb.webp';
-    const thumbBuf = await sharp(inputPath)
-      .rotate()
-      .resize({ width: 800, withoutEnlargement: true })
+    const thumbBuf = await buildPipeline(800)
       .webp({ quality: 78, effort: 5 })
       .toBuffer();
-    await fs.writeFile(thumbPath, thumbBuf);
+    const tmpThumb = `${thumbPath}.tmp`;
+    await fs.writeFile(tmpThumb, thumbBuf);
+    await fs.rename(tmpThumb, thumbPath);
     thumbInfo = { path: thumbPath, bytes: thumbBuf.length };
   }
 

@@ -19,6 +19,7 @@ const state = {
   i18n: null,
   data: null,
   activeClipIdx: 0,
+  reelSpeed: 1.0,
   activeCutId: null,
   stageA: 'lo',
   stageB: 'comp',
@@ -204,6 +205,13 @@ function stepReelFrame(delta) {
   updateReelReadout();
 }
 
+function syncReelSpeedUI() {
+  if (!reelSpeedBtn) return;
+  const isSlow = state.reelSpeed < 0.9;
+  reelSpeedBtn.textContent = isSlow ? '0.5x' : '1.0x';
+  reelSpeedBtn.setAttribute('aria-pressed', String(isSlow));
+}
+
 function selectReelClip(index) {
   const clips = state.data?.showreel?.clips || [];
   const clip = clips[index];
@@ -211,9 +219,6 @@ function selectReelClip(index) {
   state.activeClipIdx = index;
 
   reelVideo.pause();
-  if (reelViewport && clip.aspectRatio) {
-    reelViewport.style.setProperty('--reel-ratio', clip.aspectRatio);
-  }
   if (clip.width && clip.height) {
     reelVideo.width = clip.width;
     reelVideo.height = clip.height;
@@ -234,7 +239,9 @@ function selectReelClip(index) {
     reelVideo.appendChild(sMp4);
   }
   reelVideo.load();
+  reelVideo.playbackRate = state.reelSpeed;
   reelVideo.currentTime = 0;
+  syncReelSpeedUI();
   syncReelPlayState();
   updateReelReadout();
   renderReelClips();
@@ -258,7 +265,11 @@ function initShowreel() {
   if (!reelVideo) return;
 
   reelVideo.addEventListener('click', toggleReelPlay);
-  reelVideo.addEventListener('loadedmetadata', updateReelReadout);
+  reelVideo.addEventListener('loadedmetadata', () => {
+    reelVideo.playbackRate = state.reelSpeed;
+    syncReelSpeedUI();
+    updateReelReadout();
+  });
   reelVideo.addEventListener('timeupdate', updateReelReadout);
   reelVideo.addEventListener('seeked', updateReelReadout);
   reelVideo.addEventListener('play', syncReelPlayState);
@@ -281,10 +292,9 @@ function initShowreel() {
   });
 
   reelSpeedBtn?.addEventListener('click', () => {
-    const isSlow = reelVideo.playbackRate < 0.9;
-    reelVideo.playbackRate = isSlow ? 1.0 : 0.5;
-    reelSpeedBtn.textContent = isSlow ? '1.0x' : '0.5x';
-    reelSpeedBtn.setAttribute('aria-pressed', String(!isSlow));
+    state.reelSpeed = state.reelSpeed < 0.9 ? 1.0 : 0.5;
+    reelVideo.playbackRate = state.reelSpeed;
+    syncReelSpeedUI();
   });
 
   reelMuteBtn?.addEventListener('click', () => {
@@ -406,14 +416,26 @@ function renderBreakdown() {
   buildStageButtons(bdStageAEl, 'a');
   buildStageButtons(bdStageBEl, 'b');
 
+  // Hug the active cut's exact intrinsic aspect ratio so there are zero pillarboxes
+  const cw = Number(cut.width) || 1400;
+  const ch = Number(cut.height) || 933;
+  if (compareStage) {
+    compareStage.style.setProperty('--cut-ratio', `${cw} / ${ch}`);
+    compareStage.style.setProperty('--cut-ratio-num', (cw / ch).toFixed(4));
+  }
+
   // Update images & badges
   const stageA = cut.stages?.[state.stageA];
   const stageB = cut.stages?.[state.stageB];
   if (stageA && compareImgA) {
+    compareImgA.width = cw;
+    compareImgA.height = ch;
     compareImgA.src = stageA.src;
     compareImgA.alt = `${localized(cut.title)} — ${t(`breakdown.stage.${state.stageA}`)}`;
   }
   if (stageB && compareImgB) {
+    compareImgB.width = cw;
+    compareImgB.height = ch;
     compareImgB.src = stageB.src;
     compareImgB.alt = `${localized(cut.title)} — ${t(`breakdown.stage.${state.stageB}`)}`;
   }
@@ -687,10 +709,10 @@ function renderCredits() {
   for (const row of state.data.credits) {
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td><strong>${escapeHtml(row.project)}</strong></td>
-      <td>${escapeHtml(localized(row.role))}</td>
-      <td>${escapeHtml(row.year)}</td>
-      <td>${escapeHtml(row.studio)}</td>
+      <td data-label="${escapeAttr(t('credits.colProject'))}"><strong>${escapeHtml(row.project)}</strong></td>
+      <td data-label="${escapeAttr(t('credits.colRole'))}">${escapeHtml(localized(row.role))}</td>
+      <td data-label="${escapeAttr(t('credits.colYear'))}">${escapeHtml(row.year)}</td>
+      <td data-label="${escapeAttr(t('credits.colStudio'))}">${escapeHtml(row.studio)}</td>
     `;
     tbody.appendChild(tr);
   }
