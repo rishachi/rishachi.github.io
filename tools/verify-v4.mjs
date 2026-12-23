@@ -179,7 +179,7 @@ async function run() {
       filterCounts[cat] = await page.$$eval('[data-works-grid] .work-card', (els) => els.length);
     }
     console.log('[5. WORKS FILTER COUNTS]', filterCounts);
-    if (filterCounts.all !== 16 || filterCounts.layout !== 3 || filterCounts.genga !== 5 || filterCounts['douga-paint'] !== 5 || filterCounts.tools !== 3) {
+    if (filterCounts.all !== 18 || filterCounts.layout !== 4 || filterCounts.genga !== 6 || filterCounts['douga-paint'] !== 5 || filterCounts.tools !== 3) {
       throw new Error(`Unexpected filter counts: ${JSON.stringify(filterCounts)}`);
     }
     await page.click('[data-filter="genga"]');

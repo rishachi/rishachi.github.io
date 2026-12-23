@@ -178,6 +178,25 @@
       "spec": { "en": "24fps · Multi-Cel + Tsume Chart", "ja": "24fps · 複数セル＆ツメ指示" }
     },
     {
+      "id": "c223-lo",
+      "category": "layout",
+      "type": "video",
+      "year": "2026",
+      "thumb": "assets/img/works/c223-poster.webp",
+      "thumbFit": "contain",
+      "thumbBg": "#ffffff",
+      "poster": "assets/img/works/c223-poster.webp",
+      "src": "assets/video/c223-lo.mp4",
+      "title": { "en": "Sino Linh — Cut 223 Boss Layout & Douga", "ja": "Sino Linh — カット223 ボス構図レイアウト" },
+      "summary": {
+        "en": "Symmetrical low-angle confrontation layout (C223_LO_TANPHAT) staging a towering four-armed boss opening its eyes over two foreground characters. Douga clean-up credited to teammate HOANGNHI (C223_DO_HOANGNHI).",
+        "ja": "巨大な4本腕ボスの開眼と手前の2キャラを対比させた煽り構図レイアウト（C223_LO_TANPHAT）。動画クリンナップはチームメンバーのHOANGNHI（C223_DO_HOANGNHI）が担当。"
+      },
+      "role": { "en": "Layout (LO) · Collab Cut", "ja": "レイアウト (LO) · 共同制作" },
+      "tools": "Clip Studio Paint EX",
+      "spec": { "en": "24fps · LO: TANPHAT / DO: HOANGNHI", "ja": "24fps · LO: TANPHAT / 動画: HOANGNHI" }
+    },
+    {
       "id": "c129-sheet",
       "category": "layout",
       "type": "image",
@@ -262,6 +281,24 @@
       "role": { "en": "Layout / Key Animation", "ja": "レイアウト・原画" },
       "tools": "Clip Studio Paint EX",
       "spec": { "en": "24fps (3s) · Tsume 1–9", "ja": "24fps (3コマ打ち) · ツメ1〜9" }
+    },
+    {
+      "id": "oc-red-pencil",
+      "category": "genga",
+      "type": "image",
+      "year": "2024",
+      "thumb": "assets/img/works/oc-red-pencil-thumb.webp",
+      "thumbFit": "contain",
+      "thumbBg": "#ffffff",
+      "src": "assets/img/works/oc-red-pencil.webp",
+      "title": { "en": "Original Character — Red-Pencil Design Sheet", "ja": "オリジナルキャラクター — 赤鉛筆ラフ設定" },
+      "summary": {
+        "en": "Hand-drawn red-pencil character study featuring a full-body silhouette in casual hoodie plus angry and side-profile expression busts — focused on proportion, hair flow, and clean line confidence.",
+        "ja": "パーカー姿の全身シルエットと怒り顔・横顔の表情バストアップを描いた手描き赤鉛筆キャラクター習作（頭身バランス・髪の流れ・線の勢い重視）。"
+      },
+      "role": { "en": "Character Sketch / Dessin", "ja": "キャラクターラフ・デッサン" },
+      "tools": "Red Pencil Sketch",
+      "spec": { "en": "1500×2000 · Full Body + 2 Busts", "ja": "1500×2000 · 全身＋表情2点" }
     },
     {
       "id": "aoi-turnaround",
