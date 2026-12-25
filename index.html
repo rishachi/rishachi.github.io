@@ -35,7 +35,7 @@
   <!-- Preload LCP showreel poster -->
   <link rel="preload" as="image" href="assets/img/golden-hour-poster.webp" fetchpriority="high">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=5.2">
+  <link rel="stylesheet" href="assets/css/style.css?v=5.3">
 
   <script>
     try {
@@ -86,10 +86,7 @@
       </nav>
 
       <div class="header-actions">
-        <span class="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span data-i18n="header.status">Available for Freelance / Remote</span>
-        </span>
+        <a class="header-status" href="#contact" data-i18n="header.status">Available for Freelance / Remote</a>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" data-lang-btn="en" aria-pressed="true" lang="en">EN</button>
           <button type="button" data-lang-btn="ja" aria-pressed="false" lang="ja">JP</button>
@@ -175,7 +172,7 @@
 
             <div class="reel-extras">
               <button class="ctrl-btn ctrl-btn--toggle" type="button" data-reel-speed aria-pressed="false" title="Toggle 0.5x slow motion">1.0x</button>
-              <button class="ctrl-btn ctrl-btn--toggle" type="button" data-reel-mute aria-pressed="true">
+              <button class="ctrl-btn" type="button" data-reel-mute aria-pressed="true">
                 <span data-reel-mute-label data-i18n="player.unmute">Unmute</span>
               </button>
             </div>
@@ -347,7 +344,7 @@
             <dl class="spec-list">
               <div>
                 <dt data-i18n="spec.roleKey">Roles</dt>
-                <dd data-i18n="spec.roleVal">Layout (LO), 1st/2nd Genga (原画/二原), Douga (動画), Shiage (仕上げ), Comp (撮影)</dd>
+                <dd data-i18n="spec.roleVal">Layout (LO), 1st/2nd Genga, Douga, Shiage, Comp</dd>
               </div>
               <div>
                 <dt data-i18n="spec.pipelineKey">Software</dt>
@@ -398,7 +395,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span data-i18n="footer.copy">© 2026 Phat Tran (RiSH)</span>
-      <a href="#hero" data-i18n="footer.top">Back to top ↑</a>
+      <a href="#hero" data-i18n="footer.top">Back to top</a>
     </div>
   </footer>
 
@@ -437,6 +434,6 @@
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-  <script type="module" src="assets/js/app.js?v=5.2"></script>
+  <script type="module" src="assets/js/app.js?v=5.3"></script>
 </body>
 </html>

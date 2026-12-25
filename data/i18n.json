@@ -73,7 +73,7 @@
 
     "spec.heading": "Quick Spec",
     "spec.roleKey": "Roles",
-    "spec.roleVal": "Layout (LO), 1st/2nd Genga (原画/二原), Douga (動画), Shiage (仕上げ), Comp (撮影)",
+    "spec.roleVal": "Layout (LO), 1st/2nd Genga, Douga, Shiage, Comp",
     "spec.pipelineKey": "Software",
     "spec.pipelineVal": "Clip Studio Paint EX, RETAS PaintMan 6.6, After Effects, Blender (3D LO)",
     "spec.workKey": "Availability",

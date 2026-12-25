@@ -42,7 +42,7 @@ async function run() {
     await new Promise((r) => setTimeout(r, 400));
 
     // 1. Desktop EN Hero screenshot + Showreel check
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v7-hero-en.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v8-hero-en.png') });
     const heroChecks = await page.evaluate(() => {
       const video = document.getElementById('reel-video');
       const role = document.querySelector('[data-i18n="hero.role"]')?.textContent.trim();
@@ -142,6 +142,14 @@ async function run() {
     await new Promise((r) => setTimeout(r, 300));
     await page.click('[data-stage-a-group] button:nth-child(2)'); // Genga
     await page.click('[data-stage-b-group] button:nth-child(4)'); // Comp
+    await page.hover('[data-stage-b-group] button:nth-child(4)');
+    await new Promise((r) => setTimeout(r, 150));
+    const stagePillBHover = await page.evaluate(() => {
+      const btn = document.querySelector('[data-stage-b-group] button[aria-pressed="true"]');
+      if (!btn) return null;
+      const s = getComputedStyle(btn);
+      return { color: s.color, borderColor: s.borderColor, backgroundColor: s.backgroundColor };
+    });
     const knob = await page.$('[data-compare-knob]');
     await knob.focus();
     await page.keyboard.press('ArrowLeft');
@@ -153,11 +161,17 @@ async function run() {
       badgeA: document.querySelector('[data-compare-badge-a]')?.textContent.trim(),
       badgeB: document.querySelector('[data-compare-badge-b]')?.textContent.trim(),
     }));
-    console.log('[4. BREAKDOWN VIEWER]', bdState);
-    if (bdState.cutsCount !== 3 || bdState.splitVal !== '42') {
-      throw new Error(`Breakdown check failed: ${JSON.stringify(bdState)}`);
+    console.log('[4. BREAKDOWN VIEWER]', { ...bdState, stagePillBHover });
+    if (
+      bdState.cutsCount !== 3 ||
+      bdState.splitVal !== '42' ||
+      !stagePillBHover ||
+      stagePillBHover.color !== 'rgb(186, 230, 253)' ||
+      stagePillBHover.borderColor !== 'rgb(56, 189, 248)'
+    ) {
+      throw new Error(`Breakdown check failed: ${JSON.stringify({ ...bdState, stagePillBHover })}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v7-breakdown-jp.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v8-breakdown-jp.png') });
 
     // 4B. Verify Cut 135 Genga opaque white background (no disappearing lines)
     await page.click('[data-breakdown-cuts] button:nth-child(2)'); // Sino Linh — Cut 135
@@ -207,7 +221,7 @@ async function run() {
     await page.click('[data-filter="genga"]');
     await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'genga');
     await new Promise((r) => setTimeout(r, 300));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v7-works-genga.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v8-works-genga.png') });
     await page.click('[data-filter="douga-paint"]');
     await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'douga-paint');
     await new Promise((r) => setTimeout(r, 300));
@@ -248,7 +262,7 @@ async function run() {
     ) {
       throw new Error(`Contact/clock check failed: ${JSON.stringify(contactState)}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v7-contact-en.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v8-contact-en.png') });
 
     // 7. Design Kit, Atmospheric Glass, ARIA, Keyboard Tablist, Unslop & WCAG Contrast Audit
     // Also test clicking the .email-box row background (full-row clickable rule #8)
@@ -332,8 +346,14 @@ async function run() {
       const machineFontIsMono = getComputedStyle(document.querySelector('.timecode-xsheet')).fontFamily.includes('JetBrains Mono')
         && getComputedStyle(document.querySelector('.email-link')).fontFamily.includes('JetBrains Mono');
 
+      const emojiCount = (document.body.innerText.match(/\p{Emoji_Presentation}/gu) || []).length;
+      const headerStatusEl = document.querySelector('.header-status');
+
       const deslop = {
         eyebrowCount: document.querySelectorAll('.eyebrow, .hero__kicker, .rec-dot, .reg-mark, .section-desc').length,
+        fakeLiveDotCount: document.querySelectorAll('.status-dot, .status-pill').length,
+        headerStatusHref: headerStatusEl?.getAttribute('href') || null,
+        emojiCount,
         worksBusy: document.querySelector('[data-works-grid]')?.getAttribute('aria-busy'),
         skeletonCount: document.querySelectorAll('.works-skeleton').length,
         videoBadgeCount: document.querySelectorAll('[data-works-grid] .work-card__type').length,
@@ -363,6 +383,8 @@ async function run() {
           activeFilter: contrastRatio('.filter-btn[aria-selected="true"]'),
           heroSummary: contrastRatio('.hero__summary'),
           cardDesc: contrastRatio('.work-card__desc'),
+          headerStatus: contrastRatio('.header-status'),
+          stagePillB: contrastRatio('.stage-pill--b[aria-pressed="true"]'),
         },
       };
     });
@@ -407,6 +429,9 @@ async function run() {
       designAudit.smallTargets.length > 0 ||
       !emailRowToast ||
       designAudit.deslop.eyebrowCount !== 0 ||
+      designAudit.deslop.fakeLiveDotCount !== 0 ||
+      designAudit.deslop.headerStatusHref !== '#contact' ||
+      designAudit.deslop.emojiCount !== 0 ||
       designAudit.deslop.worksBusy !== 'false' ||
       designAudit.deslop.skeletonCount !== 0 ||
       designAudit.deslop.videoBadgeCount !== 9 ||
@@ -432,14 +457,14 @@ async function run() {
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-mobile-390-jp-hero.png') });
     await page.evaluate(() => document.getElementById('contact').scrollIntoView({ behavior: 'instant', block: 'end' }));
     await new Promise((r) => setTimeout(r, 250));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v7-mobile-390-jp-contact.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v8-mobile-390-jp-contact.png') });
     await page.click('[data-lang-btn="en"]');
     await page.evaluate(() => window.scrollTo(0, 0));
     await new Promise((r) => setTimeout(r, 200));
     const mobileOverflowEn = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     console.log('[8. MOBILE 390x844 OVERFLOW]', { ja: mobileOverflowJa, en: mobileOverflowEn });
     if (mobileOverflowJa || mobileOverflowEn) throw new Error('Mobile horizontal overflow detected!');
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v7-mobile-390-en-hero.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v8-mobile-390-en-hero.png') });
 
     // 9. Console & Network Check
     console.log('[9. ERRORS]', { consoleErrors, failedRequests });

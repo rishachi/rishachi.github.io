@@ -33,7 +33,6 @@ colors:
   accent-fill: "#d6361b"
   accent-fill-hover: "#e34226"
   cyan: "#38bdf8"
-  ok: "#22c55e"
 
   stage-dark: "#07080b"
   paper-white: "#ffffff"
@@ -128,4 +127,4 @@ motion:
 - **Target Sizes (WCAG 2.5.8):** `min-block-size: 32px` (buttons `36px`) desktop, `44px` on `@media (pointer: coarse)`.
 - **ARIA & Keyboard Integrity:** Proper `role="tablist"` ownership with arrow/Home/End navigation, dynamic `lang` on bilingual subtitle, semantic table `<caption>`, `<main tabindex="-1">`, and high-contrast `:focus-visible`.
 - **Content Integrity:** Strictly genuine hand-drawn artwork and verified credits only.
-- **Deslop UI Discipline:** Plain literal copy, one fact per page, badges only for exceptions (`▶ 24fps` on playable videos and header availability pill), single unified loading skeleton, full-row clickable actions, URL-synced tabs/filters, zero nested modals, zero zombie code.
+- **Deslop UI Discipline:** Plain literal copy, one fact per page, zero fake live dots, zero decorative status pills, zero purple gradients, zero emoji icons, zero made-up numbers, neutral non-interactive headings (cyan reserved for interactive links & machine timecode), exception-only badge (`▶ 24fps` on playable videos), single unified loading skeleton, full-row clickable actions, URL-synced tabs/filters, zero nested modals, zero zombie code.

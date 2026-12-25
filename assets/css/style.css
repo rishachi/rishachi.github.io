@@ -1,5 +1,5 @@
 /* ============================================================================
-   Phat Tran (RiSH) — Quiet Studio Glass (deslop-ui v5.2)
+   Phat Tran (RiSH) — Quiet Studio Glass (deslop-ui v5.3)
    Grounded in DESIGN.md — Japanese 2D Anime Production Desk
    Static GitHub Pages build — Zero frameworks, zero build step.
    ============================================================================ */
@@ -26,8 +26,6 @@
   --accent-fill-hover: #e34226;
   --cyan: #38bdf8;
   --cyan-soft: rgba(56, 189, 248, 0.14);
-  --ok: #22c55e;
-  --ok-soft: rgba(34, 197, 94, 0.12);
 
   --in-oklab: ;
 
@@ -84,7 +82,7 @@ html[lang="ja"] .lightbox__desc {
 }
 
 html[lang="ja"] .site-nav a,
-html[lang="ja"] .status-pill,
+html[lang="ja"] .header-status,
 html[lang="ja"] .btn,
 html[lang="ja"] .cut-tab,
 html[lang="ja"] .stage-pill,
@@ -313,26 +311,20 @@ a {
   flex-shrink: 0;
 }
 
-.status-pill {
+.header-status {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.36rem 0.72rem;
-  border-radius: 999px;
-  border: 1px solid rgba(34, 197, 94, 0.32);
-  background: var(--ok-soft);
-  color: #bbf7d0;
-  font-size: 0.76rem;
+  min-block-size: 32px;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.78rem;
   font-weight: 500;
+  color: var(--ink-muted);
   white-space: nowrap;
+  transition: color 0.16s;
 }
 
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ok);
-  flex-shrink: 0;
+.header-status:hover {
+  color: var(--ink);
 }
 
 .lang-switch {
@@ -358,7 +350,7 @@ a {
   white-space: nowrap;
 }
 
-.lang-switch button:hover {
+.lang-switch button:not([aria-pressed="true"]):hover {
   color: var(--ink);
 }
 
@@ -459,13 +451,12 @@ a {
 }
 
 .hero__name .alias {
-  color: var(--accent);
-  font-weight: 700;
+  color: var(--ink-muted);
+  font-weight: 600;
   font-size: 0.56em;
-  vertical-align: middle;
+  vertical-align: baseline;
   margin-left: 0.35rem;
-  letter-spacing: 0.02em;
-  font-family: var(--f-mono);
+  letter-spacing: -0.01em;
 }
 
 .hero__role {
@@ -569,7 +560,7 @@ a {
   white-space: nowrap;
 }
 
-.clip-pill:hover {
+.clip-pill:not([aria-pressed="true"]):hover {
   color: var(--ink);
   background: rgba(255, 255, 255, 0.1);
 }
@@ -797,7 +788,7 @@ a {
   transition: background-color 0.15s, color 0.15s;
 }
 
-.cut-tab:hover {
+.cut-tab:not([aria-selected="true"]):hover {
   color: var(--ink);
   background: rgba(255, 255, 255, 0.1);
 }
@@ -849,7 +840,7 @@ a {
   transition: background-color 0.14s, color 0.14s;
 }
 
-.stage-pill:hover:not(:disabled) {
+.stage-pill:not([aria-pressed="true"]):hover:not(:disabled) {
   color: var(--ink);
   background: rgba(255, 255, 255, 0.1);
 }
@@ -865,8 +856,9 @@ a {
 }
 
 .stage-pill--b[aria-pressed="true"] {
-  background: var(--cyan);
-  color: #06131c;
+  background: var(--cyan-soft);
+  border-color: var(--cyan);
+  color: #bae6fd;
 }
 
 /* Comparison Canvas — Artwork Fidelity Rule: 100% opaque, hugs active cut ratio */
@@ -1020,7 +1012,7 @@ a {
 .breakdown-note strong {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--cyan);
+  color: var(--ink);
   flex-shrink: 0;
 }
 
@@ -1064,7 +1056,7 @@ a {
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 
-.filter-btn:hover {
+.filter-btn:not([aria-selected="true"]):hover {
   color: var(--ink);
   border-color: var(--border-strong);
 }
@@ -1152,7 +1144,7 @@ a {
   gap: 0.5rem;
   font-size: 0.76rem;
   font-weight: 500;
-  color: var(--cyan);
+  color: var(--ink-muted);
 }
 
 .work-card__year {
@@ -1423,9 +1415,9 @@ dialog:modal {
 
 .col-title {
   margin: 0 0 0.85rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--cyan);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .email-box {
@@ -1529,7 +1521,7 @@ dialog:modal {
 .tz-overlap {
   margin: 0;
   font-size: 0.8rem;
-  color: #bbf7d0;
+  color: var(--ink-muted);
 }
 
 @container (max-width: 420px) {
@@ -1687,7 +1679,7 @@ dialog:modal {
   .works-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .status-pill {
+  .header-status {
     display: none;
   }
 }
