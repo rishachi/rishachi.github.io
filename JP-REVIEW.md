@@ -241,3 +241,19 @@ This document lists all new and updated Japanese strings introduced in the `port
 | `contact.cvPrint` | `経歴シートを印刷 (PDF)` | Print spec sheet (PDF) | Concise action label |
 | `contact.tzOverlap` | `時差2時間、東京の営業時間帯と連携可` | 2h offset, full Tokyo business-hours overlap | Replaced `·` with comma |
 | `spec.*Val` / `projects.json` | Replaced `·` separators with `、` / commas | Natural comma-separated lists | Aligned with `deslop-ui` text rules |
+
+---
+
+### 16. Editorial Monograph — Dual Theme & Light Table Controls (2026-12-25)
+- **Location**: `data/i18n.json` (`ja` locale)
+
+| Key | Japanese Text | English Meaning | Notes |
+| :--- | :--- | :--- | :--- |
+| `header.themePaper` | `用紙` | Paper | Switch to Genga paper light-table theme |
+| `header.themeDark` | `暗室` | Dark | Switch back to cinema darkroom theme |
+| `header.themeAria` | `背景テーマを切替` | Switch color theme | Accessible label for theme toggle |
+| `breakdown.modeWipe` | `分割比較` | Split Wipe | Standard horizontal wipe slider mode |
+| `breakdown.modeOnion` | `透過 (トレース台)` | Light Table | Translucent onion-skin overlay mode inspired by anime trace desks |
+| `breakdown.flip` | `指パラ切替` | Flip A/B | Rapidly flips top/bottom stages like finger-flipping paper (`yubi-para`) |
+| `breakdown.opacityLabel` | `透過率` | Layer Opacity | Opacity range label for Light Table mode |
+| `breakdown.opacityAria` | `上レイヤーの透過率` | Top layer opacity | Accessible label for onion-skin range slider |
