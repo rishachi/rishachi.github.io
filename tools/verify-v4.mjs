@@ -42,7 +42,7 @@ async function run() {
     await new Promise((r) => setTimeout(r, 400));
 
     // 1. Desktop EN Hero screenshot + Showreel check
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-hero-en.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v5-hero-en.png') });
     const heroChecks = await page.evaluate(() => {
       const video = document.getElementById('reel-video');
       const role = document.querySelector('[data-i18n="hero.role"]')?.textContent.trim();
@@ -157,7 +157,7 @@ async function run() {
     if (bdState.cutsCount !== 3 || bdState.splitVal !== '42') {
       throw new Error(`Breakdown check failed: ${JSON.stringify(bdState)}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-breakdown-jp.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v5-breakdown-jp.png') });
 
     // 4B. Verify Cut 135 Genga opaque white background (no disappearing lines)
     await page.click('[data-breakdown-cuts] button:nth-child(2)'); // Sino Linh — Cut 135
@@ -168,6 +168,7 @@ async function run() {
 
     // Switch back to EN for Works/Contact captures
     await page.click('[data-lang-btn="en"]');
+    await page.waitForFunction(() => document.documentElement.lang === 'en');
     await new Promise((r) => setTimeout(r, 150));
 
     // 5. Selected Works filter + <dialog> Lightbox (image & video)
@@ -176,6 +177,20 @@ async function run() {
     const filterCounts = {};
     for (const cat of ['all', 'layout', 'genga', 'douga-paint']) {
       await page.click(`[data-filter="${cat}"]`);
+      try {
+        await page.waitForFunction(
+          (c) => document.querySelector('[data-works-grid]')?.dataset.activeFilter === c,
+          { timeout: 5000 },
+          cat
+        );
+      } catch (err) {
+        const dbg = await page.evaluate((c) => ({
+          activeFilter: document.querySelector('[data-works-grid]')?.dataset.activeFilter,
+          btnRect: document.querySelector(`[data-filter="${c}"]`)?.getBoundingClientRect().toJSON(),
+        }), cat).catch(() => ({}));
+        throw new Error(`Filter wait failed for "${cat}": ${err.message} | consoleErrors=${JSON.stringify(consoleErrors)} | dbg=${JSON.stringify(dbg)}`);
+      }
+      await new Promise((r) => setTimeout(r, 240));
       filterCounts[cat] = await page.$$eval('[data-works-grid] .work-card', (els) => els.length);
     }
     const toolsTabCount = await page.$$eval('[data-filter="tools"]', (els) => els.length);
@@ -190,11 +205,13 @@ async function run() {
       throw new Error(`Unexpected filter counts: ${JSON.stringify({ ...filterCounts, toolsTabCount })}`);
     }
     await page.click('[data-filter="genga"]');
+    await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'genga');
     await new Promise((r) => setTimeout(r, 300));
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-works-curated.png') });
     await page.click('[data-filter="douga-paint"]');
+    await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'douga-paint');
     await new Promise((r) => setTimeout(r, 300));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-works-douga.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v5-works-douga.png') });
     await page.click('[data-work-id="c170-comp"]');
     await new Promise((r) => setTimeout(r, 350));
     const lbOpen = await page.evaluate(() => {
@@ -205,7 +222,7 @@ async function run() {
     if (!lbOpen.open || !lbOpen.hasVideo) throw new Error('Lightbox video did not open/load.');
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-works-lightbox.png') });
     await page.keyboard.press('Escape');
-    await new Promise((r) => setTimeout(r, 150));
+    await page.waitForFunction(() => !document.getElementById('lightbox')?.open, { timeout: 2500 });
     const lbClosed = await page.evaluate(() => !document.getElementById('lightbox')?.open);
     if (!lbClosed) throw new Error('Lightbox did not close on Escape.');
 
@@ -220,33 +237,158 @@ async function run() {
       toastVisible: document.querySelector('[data-toast]')?.classList.contains('is-visible'),
       toastText: document.querySelector('[data-toast]')?.textContent.trim(),
       creditsRows: document.querySelectorAll('[data-credits-body] tr').length,
+      contactPanelOpacity: getComputedStyle(document.querySelector('#contact .panel')).opacity,
     }));
     console.log('[6. CONTACT & CLOCKS]', contactState);
-    if (!contactState.toastVisible || !/^\d{2}:\d{2}$/.test(contactState.ict) || !/^\d{2}:\d{2}$/.test(contactState.jst)) {
+    if (
+      !contactState.toastVisible ||
+      !/^\d{2}:\d{2}$/.test(contactState.ict) ||
+      !/^\d{2}:\d{2}$/.test(contactState.jst) ||
+      contactState.contactPanelOpacity !== '1'
+    ) {
       throw new Error(`Contact/clock check failed: ${JSON.stringify(contactState)}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-contact-en.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v5-contact-en.png') });
 
-    // 7. Mobile 390x844 Zero-Overflow + JP Credits stacked card check + EN screenshot
-    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    // 7. Design Kit, Atmospheric Glass, ARIA, Keyboard Tablist & WCAG Contrast Audit
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await new Promise((r) => setTimeout(r, 150));
+    const designAudit = await page.evaluate(() => {
+      const parseRgba = (str) => {
+        const m = str.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
+        if (!m) return { r: 0, g: 0, b: 0, a: 1 };
+        return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) };
+      };
+      const blendOver = (fg, bg) => ({
+        r: fg.r * fg.a + bg.r * (1 - fg.a),
+        g: fg.g * fg.a + bg.g * (1 - fg.a),
+        b: fg.b * fg.a + bg.b * (1 - fg.a),
+        a: 1,
+      });
+      const effectiveBg = (el) => {
+        const layers = [];
+        let cur = el;
+        while (cur && cur.nodeType === 1) {
+          const c = parseRgba(getComputedStyle(cur).backgroundColor);
+          if (c.a > 0) layers.push(c);
+          if (c.a >= 0.999) break;
+          cur = cur.parentElement;
+        }
+        let base = { r: 10, g: 13, b: 20, a: 1 };
+        for (let i = layers.length - 1; i >= 0; i--) {
+          base = blendOver(layers[i], base);
+        }
+        return base;
+      };
+      const relLum = ({ r, g, b }) => {
+        const ch = (v) => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b);
+      };
+      const contrastRatio = (sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return null;
+        const fg = parseRgba(getComputedStyle(el).color);
+        const bg = effectiveBg(el);
+        const l1 = Math.max(relLum(fg), relLum(bg));
+        const l2 = Math.min(relLum(fg), relLum(bg));
+        return Number(((l1 + 0.05) / (l2 + 0.05)).toFixed(2));
+      };
+
+      const badTabs = [...document.querySelectorAll('[role="tab"]')].filter(
+        (el) => el.parentElement?.getAttribute('role') !== 'tablist'
+      ).length;
+      const smallTargets = [...document.querySelectorAll('a, button, input[type="range"], [role="slider"]')]
+        .filter((el) => {
+          const r = el.getBoundingClientRect();
+          const style = getComputedStyle(el);
+          return r.width > 0 && r.height > 0 && style.visibility !== 'hidden' && !el.classList.contains('skip-link');
+        })
+        .filter((el) => el.getBoundingClientRect().height < 24)
+        .map((el) => ({ tag: el.tagName, text: el.textContent.trim().slice(0, 24), h: el.getBoundingClientRect().height }));
+
+      const hasScrollProgress = Boolean(document.querySelector('.scroll-progress'));
+      const headerBlur = getComputedStyle(document.querySelector('.site-header')).backdropFilter;
+      const panelBlur = getComputedStyle(document.querySelector('#contact .panel')).backdropFilter;
+      const cardBlur = getComputedStyle(document.querySelector('.work-card')).backdropFilter;
+      const artworkStageBg = getComputedStyle(document.querySelector('.reel-viewport')).backgroundColor;
+      const artworkStageBlur = getComputedStyle(document.querySelector('.reel-viewport')).backdropFilter;
+
+      return {
+        hasScrollProgress,
+        headerBlur,
+        panelBlur,
+        cardBlur,
+        artworkStageBg,
+        artworkStageBlur,
+        badTabs,
+        hasCreditsCaption: Boolean(document.querySelector('.credits-table caption')),
+        mainTabindex: document.getElementById('main')?.getAttribute('tabindex'),
+        roleSubLangEn: document.querySelector('[data-i18n="hero.roleSub"]')?.getAttribute('lang'),
+        smallTargets,
+        contrast: {
+          btnPrimary: contrastRatio('.btn--primary'),
+          activeFilter: contrastRatio('.filter-btn[aria-selected="true"]'),
+          sectionDesc: contrastRatio('.section-desc'),
+          cardDesc: contrastRatio('.work-card__desc'),
+        },
+      };
+    });
+
+    // Keyboard tablist ArrowRight test on Works filter bar
+    await page.evaluate(() => document.getElementById('works').scrollIntoView({ behavior: 'instant' }));
+    await page.click('[data-filter="all"]');
+    await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'all');
+    await page.$eval('[data-filter="all"]', (el) => el.focus());
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'layout');
+    const filterAfterArrowRight = await page.$eval('[data-works-grid]', (el) => el.dataset.activeFilter);
+
+    // Check roleSub lang flips to 'en' when switching to JP
     await page.click('[data-lang-btn="ja"]');
+    await new Promise((r) => setTimeout(r, 150));
+    const roleSubLangJa = await page.$eval('[data-i18n="hero.roleSub"]', (el) => el.getAttribute('lang'));
+
+    console.log('[7. DESIGN KIT & A11Y AUDIT]', { ...designAudit, filterAfterArrowRight, roleSubLangJa });
+    if (
+      !designAudit.hasScrollProgress ||
+      !String(designAudit.headerBlur).includes('blur(') ||
+      !String(designAudit.panelBlur).includes('blur(') ||
+      !String(designAudit.cardBlur).includes('blur(') ||
+      designAudit.artworkStageBlur !== 'none' ||
+      designAudit.badTabs !== 0 ||
+      !designAudit.hasCreditsCaption ||
+      designAudit.mainTabindex !== '-1' ||
+      designAudit.roleSubLangEn !== 'ja' ||
+      roleSubLangJa !== 'en' ||
+      designAudit.smallTargets.length > 0 ||
+      filterAfterArrowRight !== 'layout' ||
+      Object.values(designAudit.contrast).some((v) => v === null || v < 4.5)
+    ) {
+      throw new Error(`Design Kit / A11y audit failed: ${JSON.stringify({ ...designAudit, filterAfterArrowRight, roleSubLangJa })}`);
+    }
+
+    // 8. Mobile 390x844 Zero-Overflow + JP Credits stacked card check + EN screenshot
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
     await page.evaluate(() => window.scrollTo(0, 0));
     await new Promise((r) => setTimeout(r, 250));
     const mobileOverflowJa = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-mobile-390-jp-hero.png') });
     await page.evaluate(() => document.getElementById('contact').scrollIntoView({ behavior: 'instant', block: 'end' }));
     await new Promise((r) => setTimeout(r, 250));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-mobile-390-jp-contact.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v5-mobile-390-jp-contact.png') });
     await page.click('[data-lang-btn="en"]');
     await page.evaluate(() => window.scrollTo(0, 0));
     await new Promise((r) => setTimeout(r, 200));
     const mobileOverflowEn = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    console.log('[7. MOBILE 390x844 OVERFLOW]', { ja: mobileOverflowJa, en: mobileOverflowEn });
+    console.log('[8. MOBILE 390x844 OVERFLOW]', { ja: mobileOverflowJa, en: mobileOverflowEn });
     if (mobileOverflowJa || mobileOverflowEn) throw new Error('Mobile horizontal overflow detected!');
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-mobile-390-en-hero.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v5-mobile-390-en-hero.png') });
 
-    // 8. Console & Network Check
-    console.log('[8. ERRORS]', { consoleErrors, failedRequests });
+    // 9. Console & Network Check
+    console.log('[9. ERRORS]', { consoleErrors, failedRequests });
     if (consoleErrors.length || failedRequests.length) {
       throw new Error(`Console/network errors detected: ${JSON.stringify({ consoleErrors, failedRequests })}`);
     }
