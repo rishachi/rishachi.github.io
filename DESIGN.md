@@ -144,3 +144,16 @@ motion:
   - Skip link targets `<main id="main" tabindex="-1">`.
   - High-visibility `:focus-visible` ring (`2px solid var(--cyan)`, `outline-offset: 3px`) with `forced-colors: active` support.
 - **Content Integrity:** Strictly genuine hand-drawn artwork and verified credits only — zero AI-generated sheets, zero fabricated credits, zero exposed placeholders.
+
+### Anti-Slop Rules (`@gkurttech` Part 1)
+Lock these 10 craft guardrails on every future edit (paired with a strict `4 / 8 / 16 / 24px` spacing rhythm):
+1. **No colored left borders:** Never put decorative colored accent bars/dashes beside eyebrows, cards, or list rows.
+2. **Delete extra text:** If tabs, headings, or visuals already explain a section, omit the redundant sub-paragraph.
+3. **Never nest modals:** Keep at most one top-layer `<dialog>` open at a time (no dialog launched from inside another dialog).
+4. **Write plain copy:** Short, concrete studio language — zero hype or filler buzzwords.
+5. **Critique it, then delete more:** Strip chrome that repeats nearby labels (e.g., redundant `24FPS` header tag, hero tool chip boxes).
+6. **Badges are for exceptions:** Only flag playable `▶ 24fps` video cuts (and the single availability status pill); leave static images completely unobstructed.
+7. **No layout shift:** Reserve intrinsic dimensions (`aspect-ratio`, `width`/`height`, `min-block-size`) for media, async tab bars, and grids.
+8. **Make the full row clickable:** External credit links and row actions (`.credits-link`, `.email-box`) span the full interactive row.
+9. **Study real apps:** Prefer subtle solid hairlines over decorative dashed borders or nested cards-inside-cards.
+10. **Use one skeleton:** Show a single unified surface skeleton while async data loads (`aria-busy="true"`), never noisy per-field shimmers.

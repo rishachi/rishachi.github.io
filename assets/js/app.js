@@ -629,6 +629,7 @@ function getCategoryLabel(cat) {
 
 function renderWorks() {
   if (!worksGrid || !state.data?.works) return;
+  worksGrid.setAttribute('aria-busy', 'false');
   worksGrid.dataset.activeFilter = state.activeFilter;
   const filtered = state.activeFilter === 'all'
     ? state.data.works
@@ -660,8 +661,9 @@ function renderWorks() {
         </div>
       `;
     } else {
-      const badgeClass = item.type === 'video' ? 'work-card__type work-card__type--video' : 'work-card__type';
-      const badgeLabel = item.type === 'video' ? t('works.videoBadge') : t('works.imageBadge');
+      const badgeHtml = item.type === 'video'
+        ? `<span class="work-card__type work-card__type--video">${escapeHtml(t('works.videoBadge'))}</span>`
+        : '';
       const styleParts = [];
       if (item.thumbPos) styleParts.push(`object-position: ${escapeAttr(item.thumbPos)}`);
       if (item.thumbFit) styleParts.push(`object-fit: ${escapeAttr(item.thumbFit)}`);
@@ -677,7 +679,7 @@ function renderWorks() {
             loading="lazy"
             decoding="async"${imgStyle}
           >
-          <span class="${badgeClass}">${escapeHtml(badgeLabel)}</span>
+          ${badgeHtml}
         </div>
       `;
     }
@@ -908,8 +910,7 @@ function initClocksAndCopy() {
   update();
   setInterval(update, 10000);
 
-  const copyBtn = document.querySelector('[data-copy-email]');
-  copyBtn?.addEventListener('click', async () => {
+  const copyEmail = async () => {
     const email = state.data?.meta?.email || 'rikun113@gmail.com';
     try {
       await navigator.clipboard.writeText(email);
@@ -922,6 +923,15 @@ function initClocksAndCopy() {
       ta.remove();
     }
     showToast(t('contact.copiedToast'));
+  };
+
+  const copyBtn = document.querySelector('[data-copy-email]');
+  copyBtn?.addEventListener('click', copyEmail);
+
+  const emailBox = document.querySelector('.email-box');
+  emailBox?.addEventListener('click', (e) => {
+    if (e.target.closest('a') || e.target.closest('button')) return;
+    copyEmail();
   });
 }
 

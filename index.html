@@ -35,7 +35,7 @@
   <!-- Preload LCP showreel poster -->
   <link rel="preload" as="image" href="assets/img/golden-hour-poster.webp" fetchpriority="high">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=5.0">
+  <link rel="stylesheet" href="assets/css/style.css?v=5.1">
 
   <script>
     try {
@@ -76,7 +76,6 @@
       <a class="brand" href="#hero" aria-label="RiSH Portfolio Home">
         <span class="brand__stamp" aria-hidden="true">八</span>
         <span class="brand__text">RiSH</span>
-        <span class="brand__tag" aria-hidden="true">24FPS</span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -118,20 +117,17 @@
 
           <div class="hero-right">
             <p class="hero__summary" data-i18n="hero.summary">
-              End-to-end 2D anime cuts built on disciplined timing sheets (X-sheet), clean closed linework, and production-ready Clip Studio Paint EX &amp; RETAS PaintMan workflows. Ready for paid trials, remote per-cut / per-drawing work, and Tokyo studio collaborations.
+              Layout, Genga, Douga, and Paint in CSP EX &amp; RETAS PaintMan. Open for paid trials and remote cuts.
             </p>
 
-            <div class="hero__meta-row" aria-label="Core pipeline tools">
-              <span class="chip chip--accent">CSP EX</span>
-              <span class="chip">RETAS PaintMan</span>
-              <span class="chip">After Effects</span>
-              <span class="chip">Blender 3D LO</span>
-              <a class="chip chip--cyan" href="https://x.com/Ri_Shachi" target="_blank" rel="noopener">X: @Ri_Shachi ↗</a>
-            </div>
+            <p class="hero__tools-line" aria-label="Core pipeline tools">
+              <span>CSP EX · RETAS PaintMan · After Effects · Blender</span>
+              <a class="hero__x-link" href="https://x.com/Ri_Shachi" target="_blank" rel="noopener">X @Ri_Shachi ↗</a>
+            </p>
 
             <div class="hero__cta">
-              <a class="btn btn--primary" href="#breakdown" data-i18n="hero.ctaBreakdown">Inspect Breakdown</a>
-              <a class="btn btn--ghost" href="#contact" data-i18n="hero.ctaContact">Direct Contact</a>
+              <a class="btn btn--primary" href="#breakdown" data-i18n="hero.ctaBreakdown">View Breakdown</a>
+              <a class="btn btn--ghost" href="#contact" data-i18n="hero.ctaContact">Contact</a>
             </div>
           </div>
         </div>
@@ -141,7 +137,7 @@
           <div class="reel-deck__top">
             <span class="reel-deck__label">
               <span class="rec-dot" aria-hidden="true"></span>
-              <span data-i18n="player.title">24fps Showreel Deck</span>
+              <span data-i18n="player.title">Showreel · 24fps</span>
             </span>
             <div class="reel-clips" role="group" aria-label="Showreel clips" data-reel-clips></div>
           </div>
@@ -198,7 +194,7 @@
           </div>
 
           <div class="reel-deck__foot">
-            <span data-i18n="player.hint">Shortcuts: Space (Play/Pause) · , / . (Step 1/24s)</span>
+            <span data-i18n="player.hint">Space play · , / . step frame</span>
             <a class="reel-deck__yt" href="https://www.youtube.com/watch?v=dxZP3VsqWcM" target="_blank" rel="noopener">
               <span data-i18n="player.youtubeFallback">Full Reel on YouTube</span> ↗
             </a>
@@ -212,10 +208,10 @@
       <div class="container">
         <header class="section-head">
           <div class="section-head__meta">
-            <p class="eyebrow" data-i18n="breakdown.eyebrow">02 · Interactive Pipeline Viewer</p>
-            <h2 class="section-title" id="breakdown-title" data-i18n="breakdown.title">Cut Breakdown Viewer</h2>
+            <p class="eyebrow" data-i18n="breakdown.eyebrow">02 · Breakdown</p>
+            <h2 class="section-title" id="breakdown-title" data-i18n="breakdown.title">Cut Breakdown</h2>
             <p class="section-desc" data-i18n="breakdown.desc">
-              Compare any two production stages directly on the same frame. Drag the divider with mouse or touch, or use left/right arrow keys.
+              Drag to compare any two production stages.
             </p>
           </div>
         </header>
@@ -304,11 +300,8 @@
       <div class="container">
         <header class="section-head">
           <div class="section-head__meta">
-            <p class="eyebrow" data-i18n="works.eyebrow">03 · Production Archive</p>
+            <p class="eyebrow" data-i18n="works.eyebrow">03 · Works</p>
             <h2 class="section-title" id="works-title" data-i18n="works.title">Selected Works</h2>
-            <p class="section-desc" data-i18n="works.desc">
-              Filtered by production role — Layout &amp; X-Sheets, Key Animation (Genga / Settei), and Douga, Digital Paint &amp; Satsuei.
-            </p>
           </div>
         </header>
 
@@ -319,7 +312,9 @@
           <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="douga-paint" data-i18n="works.filter.douga-paint">Douga / Paint</button>
         </div>
 
-        <div class="works-grid" data-works-grid></div>
+        <div class="works-grid" data-works-grid aria-busy="true">
+          <div class="works-skeleton" aria-hidden="true"></div>
+        </div>
       </div>
     </section>
 
@@ -328,10 +323,10 @@
       <div class="container">
         <header class="section-head">
           <div class="section-head__meta">
-            <p class="eyebrow" data-i18n="contact.eyebrow">04 · Contact &amp; Quick Spec</p>
-            <h2 class="section-title" id="contact-title" data-i18n="contact.title">Ready for Remote Cuts &amp; Studio Inquiries</h2>
+            <p class="eyebrow" data-i18n="contact.eyebrow">04 · Contact</p>
+            <h2 class="section-title" id="contact-title" data-i18n="contact.title">Get in touch</h2>
             <p class="section-desc" data-i18n="contact.desc">
-              Direct channels for Production Assistants (Seisaku Shinkou), directors, and indie teams. Paid trials and per-cut / per-drawing quotes available immediately.
+              Direct channels for studios and indie teams.
             </p>
           </div>
         </header>
@@ -375,7 +370,7 @@
           </div>
 
           <div class="panel">
-            <h3 class="panel__title" data-i18n="spec.heading">Production Quick Spec</h3>
+            <h3 class="panel__title" data-i18n="spec.heading">Quick Spec</h3>
             <dl class="spec-list">
               <div>
                 <dt data-i18n="spec.roleKey">Roles</dt>
@@ -400,9 +395,9 @@
             </dl>
 
             <div class="credits-wrap">
-              <h4 class="panel__title" data-i18n="credits.heading">Production Credits</h4>
+              <h4 class="panel__title" data-i18n="credits.heading">Credits</h4>
               <table class="credits-table">
-                <caption class="sr-only" data-i18n="credits.heading">Production Credits</caption>
+                <caption class="sr-only" data-i18n="credits.heading">Credits</caption>
                 <thead>
                   <tr>
                     <th scope="col" data-i18n="credits.colProject">Project</th>
@@ -416,8 +411,9 @@
               <p class="credits-note" data-i18n="credits.ndaNote">
                 Commercial TV / theatrical anime credits: disclosed upon request under NDA.
               </p>
-              <a class="credits-link" href="https://keyframe-staff-list.com/person/400619" target="_blank" rel="noopener" data-i18n="credits.verifyLink">
-                Verify on KeyFrame Staff List (ID: 400619) ↗
+              <a class="credits-link" href="https://keyframe-staff-list.com/person/400619" target="_blank" rel="noopener">
+                <span data-i18n="credits.verifyLink">Verify on KeyFrame Staff List (ID: 400619)</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
@@ -428,7 +424,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span data-i18n="footer.copy">© 2026 Phat Tran (RiSH). Built as a static studio desk for GitHub Pages.</span>
+      <span data-i18n="footer.copy">© 2026 Phat Tran (RiSH)</span>
       <a href="#hero" data-i18n="footer.top">Back to top ↑</a>
     </div>
   </footer>
@@ -468,6 +464,6 @@
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-  <script type="module" src="assets/js/app.js?v=5.0"></script>
+  <script type="module" src="assets/js/app.js?v=5.1"></script>
 </body>
 </html>

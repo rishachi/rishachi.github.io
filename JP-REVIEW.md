@@ -211,3 +211,19 @@ This document lists all new and updated Japanese strings introduced in the `port
 | `works.title` | `選定作品` | Selected Works | Removed `・パイプラインツール` |
 | `works.desc` | `レイアウト・タイムシート、原画・設定画、動画・仕上げ・撮影の工程別に選定カットを分類しています。` | Filtered by production role — Layout & X-Sheets, Key Animation (Genga / Settei), and Douga, Digital Paint & Satsuei. | Removed pipeline tools clause |
 | `c059-comp` | `Sino Linh — カット59 撮影完パケ（木漏れ日）` / `森の木漏れ日・笠越しのリムライト・被写界深度ボケ・質感テクスチャを合成したアップカットの撮影完パケ。` / `24fps · 撮影完パケ` | Final Satsuei close-up composited with dappled forest sunlight (komorebi), warm hat-brim rim lighting, soft depth-of-field bokeh, and textured cel integration. | Replaced `cut 59_textured.mp4` with `final 59.mp4` |
+
+---
+
+### 14. UI Unslop Copy Refinement (2026-12-25)
+- **Location**: `data/i18n.json` (`ja`)
+
+| Key | Japanese Text | English Meaning | Notes |
+| :--- | :--- | :--- | :--- |
+| `hero.summary` | `CSP EX・RETAS PaintManでLO・原画・動画・仕上げに対応。有償トライアルやリモート単発カットのご相談が可能です。` | Layout, Genga, Douga, and Paint in CSP EX & RETAS PaintMan. Open for paid trials and remote cuts. | Tightened to plain studio phrasing |
+| `hero.ctaContact` | `連絡先` | Contact | Shorter primary nav/CTA label |
+| `player.title` | `ショーリール · 24fps` | Showreel · 24fps | Concise player title |
+| `player.hint` | `Space 再生 · , / . コマ送り` | Space play · , / . step frame | Compact shortcut hint |
+| `breakdown.eyebrow` / `title` / `desc` | `02 · 工程比較` / `カット工程比較` / `スライダーで2工程を比較できます。` | 02 · Breakdown / Cut Breakdown / Drag to compare any two production stages. | Plain copy without filler |
+| `works.eyebrow` / `openHint` / `videoBadge` | `03 · 作品` / `開く` / `▶ 24fps` | 03 · Works / Open / ▶ 24fps | Removed redundant `works.desc` & `works.imageBadge` |
+| `contact.eyebrow` / `title` / `desc` | `04 · 連絡先` / `お問い合わせ` / `スタジオ・制作進行・チーム様からの直接のご連絡はこちら。` | 04 · Contact / Get in touch / Direct channels for studios and indie teams. | Concise direct inquiry copy |
+| `spec.heading` / `credits.heading` / `footer.copy` | `制作スペック` / `クレジット` / `© 2026 Phat Tran (RiSH)` | Quick Spec / Credits / © 2026 Phat Tran (RiSH) | Removed unnecessary adjectives & footer fluff |
