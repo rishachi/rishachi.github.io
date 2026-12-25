@@ -307,9 +307,11 @@ async function ingestPortfolio() {
     { src: path.join(CREATIVE_WORK, 'sino linh', '288', '288.mp4'), base: 'c288-genga', poster: 'c288-poster.webp', crf: 25, makeWebm: false, posterSec: 0.4 },
     { src: path.join(CREATIVE_WORK, 'sino linh', '224', '224 lo.mp4'), base: 'c224-lo', poster: 'c224-poster.webp', crf: 25, makeWebm: false, posterSec: 0.6 },
     { src: path.join(CREATIVE_WORK, 'sino linh', '223', '223.mp4'), base: 'c223-lo', poster: 'c223-poster.webp', crf: 25, makeWebm: false, posterSec: 1.0 },
+    { src: path.join(CREATIVE_WORK, 'sino linh', '289', 'C289_LO_TANPHAT_PHT0.gif'), base: 'c289-lo', poster: 'c289-poster.webp', crf: 20, makeWebm: false, posterSec: 0.04 },
     { src: path.join(CREATIVE_WORK, 'sino linh', '140', 'sh140.mp4'), base: 'c140-shiage', poster: 'c140-poster.webp', crf: 25, makeWebm: false, posterSec: 0.5 },
     { src: path.join(CREATIVE_WORK, 'sino linh', '@comp', '170', 'C170_COMP_FINAL.mp4'), base: 'c170-comp', poster: 'c170-poster.webp', crf: 26, makeWebm: false, posterSec: 0.5 },
     { src: path.join(CREATIVE_WORK, 'sino linh', '@comp', 'final 59.mp4'), base: 'c059-comp', poster: 'c059-poster.webp', crf: 25, makeWebm: false, posterSec: 1.0 },
+    { src: path.join(CREATIVE_WORK, 'sino linh', '@comp', '230', 'Cut 230', 'Cut 230.mp4'), base: 'c230-comp', poster: 'c230-poster.webp', crf: 25, makeWebm: false, posterSec: 0.7 },
   ];
   for (const job of videoJobs) {
     if (await fileExists(job.src)) {

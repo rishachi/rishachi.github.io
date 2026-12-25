@@ -1,5 +1,5 @@
 /* ============================================================================
-   Phat Tran (RiSH) — Tokyo Anime Monograph & Production Desk (v6.0)
+   Phat Tran (RiSH) — Tokyo Anime Monograph & Production Desk (v6.1)
    Dual Theme: Cinema Dark (#09090b) & Genga Paper Light Table (#f4f0e6)
    Static GitHub Pages build — Zero frameworks, zero build step.
    ============================================================================ */
@@ -1298,32 +1298,40 @@ a {
 
 /* Zero-orphan 12-column asymmetric feature spreads on desktop */
 @media (min-width: 960px) {
-  .works-grid[data-active-filter="all"] .work-card:nth-child(4),
-  .works-grid[data-active-filter="all"] .work-card:nth-child(10),
-  .works-grid[data-active-filter="all"] .work-card:nth-child(11),
-  .works-grid[data-active-filter="all"] .work-card:nth-child(13),
-  .works-grid[data-active-filter="douga-paint"] .work-card:nth-child(1) {
+  .works-grid[data-active-filter="all"] .work-card:nth-child(1),
+  .works-grid[data-active-filter="all"] .work-card:nth-child(3),
+  .works-grid[data-active-filter="all"] .work-card:nth-child(5),
+  .works-grid[data-active-filter="all"] .work-card:nth-child(14),
+  .works-grid[data-active-filter="all"] .work-card:nth-child(15),
+  .works-grid[data-active-filter="layout"] .work-card:nth-child(1),
+  .works-grid[data-active-filter="layout"] .work-card:nth-child(3) {
     grid-column: span 7;
   }
 
-  .works-grid[data-active-filter="all"] .work-card:nth-child(5),
-  .works-grid[data-active-filter="all"] .work-card:nth-child(9),
-  .works-grid[data-active-filter="all"] .work-card:nth-child(12),
-  .works-grid[data-active-filter="all"] .work-card:nth-child(14),
-  .works-grid[data-active-filter="douga-paint"] .work-card:nth-child(2) {
+  .works-grid[data-active-filter="all"] .work-card:nth-child(2),
+  .works-grid[data-active-filter="all"] .work-card:nth-child(4),
+  .works-grid[data-active-filter="all"] .work-card:nth-child(6),
+  .works-grid[data-active-filter="all"] .work-card:nth-child(13),
+  .works-grid[data-active-filter="all"] .work-card:nth-child(16),
+  .works-grid[data-active-filter="layout"] .work-card:nth-child(2),
+  .works-grid[data-active-filter="layout"] .work-card:nth-child(4) {
     grid-column: span 5;
   }
 
+  .works-grid[data-active-filter="all"] .work-card:nth-child(1) .work-card__media,
+  .works-grid[data-active-filter="all"] .work-card:nth-child(2) .work-card__media,
+  .works-grid[data-active-filter="all"] .work-card:nth-child(3) .work-card__media,
   .works-grid[data-active-filter="all"] .work-card:nth-child(4) .work-card__media,
   .works-grid[data-active-filter="all"] .work-card:nth-child(5) .work-card__media,
-  .works-grid[data-active-filter="all"] .work-card:nth-child(9) .work-card__media,
-  .works-grid[data-active-filter="all"] .work-card:nth-child(10) .work-card__media,
-  .works-grid[data-active-filter="all"] .work-card:nth-child(11) .work-card__media,
-  .works-grid[data-active-filter="all"] .work-card:nth-child(12) .work-card__media,
+  .works-grid[data-active-filter="all"] .work-card:nth-child(6) .work-card__media,
   .works-grid[data-active-filter="all"] .work-card:nth-child(13) .work-card__media,
   .works-grid[data-active-filter="all"] .work-card:nth-child(14) .work-card__media,
-  .works-grid[data-active-filter="douga-paint"] .work-card:nth-child(1) .work-card__media,
-  .works-grid[data-active-filter="douga-paint"] .work-card:nth-child(2) .work-card__media {
+  .works-grid[data-active-filter="all"] .work-card:nth-child(15) .work-card__media,
+  .works-grid[data-active-filter="all"] .work-card:nth-child(16) .work-card__media,
+  .works-grid[data-active-filter="layout"] .work-card:nth-child(1) .work-card__media,
+  .works-grid[data-active-filter="layout"] .work-card:nth-child(2) .work-card__media,
+  .works-grid[data-active-filter="layout"] .work-card:nth-child(3) .work-card__media,
+  .works-grid[data-active-filter="layout"] .work-card:nth-child(4) .work-card__media {
     aspect-ratio: auto;
     height: clamp(250px, 25vw, 350px);
   }

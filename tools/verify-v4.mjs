@@ -308,15 +308,29 @@ async function run() {
       await new Promise((r) => setTimeout(r, 220));
       filterCounts[cat] = await page.$$eval('[data-works-grid] .work-card', (els) => els.length);
     }
+    await page.click('[data-filter="layout"]');
+    await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'layout');
+    await new Promise((r) => setTimeout(r, 300));
+    const hasC289 = await page.evaluate(() => Boolean(document.querySelector('[data-work-id="c289-lo"]')));
+    if (!hasC289) throw new Error('Cut 289 (c289-lo) missing in layout tab.');
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v10-works-layout-c289.png') });
+
+    await page.click('[data-filter="douga-paint"]');
+    await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'douga-paint');
+    await new Promise((r) => setTimeout(r, 300));
+    const hasC230 = await page.evaluate(() => Boolean(document.querySelector('[data-work-id="c230-comp"]')));
+    if (!hasC230) throw new Error('Cut 230 (c230-comp) missing in douga-paint tab.');
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v10-works-douga-c230.png') });
+
     await page.click('[data-filter="all"]');
     await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'all');
     await new Promise((r) => setTimeout(r, 250));
 
     const asymmetricWidths = await page.evaluate(() => {
-      const c1 = document.querySelector('[data-work-id="c224-lo"]')?.getBoundingClientRect().width || 0;
-      const c4 = document.querySelector('[data-work-id="c278-genga"]')?.getBoundingClientRect().width || 0;
-      const c5 = document.querySelector('[data-work-id="c185a-genga"]')?.getBoundingClientRect().width || 0;
-      return { span4: Math.round(c1), span7: Math.round(c4), span5: Math.round(c5) };
+      const c7 = document.querySelector('[data-work-id="c288-genga"]')?.getBoundingClientRect().width || 0;
+      const c5 = document.querySelector('[data-work-id="c278-genga"]')?.getBoundingClientRect().width || 0;
+      const c6 = document.querySelector('[data-work-id="c185a-genga"]')?.getBoundingClientRect().width || 0;
+      return { span4: Math.round(c7), span7: Math.round(c5), span5: Math.round(c6) };
     });
 
     // Hover video card -> preview video attaches, then mouse off -> cleans up
@@ -333,10 +347,10 @@ async function run() {
 
     console.log('[5. WORKS ASYMMETRIC & HOVER-TO-PLAY]', { filterCounts, asymmetricWidths, previewActive, previewAfterLeave });
     if (
-      filterCounts.all !== 14 ||
-      filterCounts.layout !== 3 ||
+      filterCounts.all !== 16 ||
+      filterCounts.layout !== 4 ||
       filterCounts.genga !== 6 ||
-      filterCounts['douga-paint'] !== 5 ||
+      filterCounts['douga-paint'] !== 6 ||
       !(asymmetricWidths.span7 > asymmetricWidths.span4 && asymmetricWidths.span4 < asymmetricWidths.span5) ||
       previewActive < 1 ||
       previewAfterLeave !== 0

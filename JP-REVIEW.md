@@ -257,3 +257,25 @@ This document lists all new and updated Japanese strings introduced in the `port
 | `breakdown.flip` | `指パラ切替` | Flip A/B | Rapidly flips top/bottom stages like finger-flipping paper (`yubi-para`) |
 | `breakdown.opacityLabel` | `透過率` | Layer Opacity | Opacity range label for Light Table mode |
 | `breakdown.opacityAria` | `上レイヤーの透過率` | Top layer opacity | Accessible label for onion-skin range slider |
+
+---
+
+### 17. Add Sino Linh Cut 230 Satsuei Comp (2026-12-25)
+- **Location**: `data/projects.json` (`works`)
+
+| ID | Japanese Text | English Meaning | Notes |
+| :--- | :--- | :--- | :--- |
+| `c230-comp` | `Sino Linh — カット230 撮影完パケ（多層森林・雨）` | Sino Linh — Cut 230 Multi-Plane Storm Comp | Final After Effects multi-plane Satsuei render (`2026-12-25`) |
+| `c230-comp.summary` | `遠景の曇天・中景の松林・前景の草むらによる多層パララックス、雨エフェクト、被写界深度ボケ、空気遠近のライティングを合成した対峙カットの撮影完パケ。` | Multi-plane Satsuei compositing pass combining distant storm sky, midground pine forest, foreground grass parallax, rain, depth-of-field blur, and atmospheric lighting on the demon confrontation cut. | Accurate to actual AE layers (`BG_xa`, `cay_trung_canh`, `co_tien_canh`) |
+| `c230-comp.spec` | `24fps、多層撮影完パケ` | 24fps, Multi-Plane Satsuei Comp | No middots |
+
+---
+
+### 18. Add Sino Linh Cut 289 Layout & Kage-nuri Timing (2026-12-25)
+- **Location**: `data/projects.json` (`works`)
+
+| ID | Japanese Text | English Meaning | Notes |
+| :--- | :--- | :--- | :--- |
+| `c289-lo` | `Sino Linh — カット289 レイアウト＆影指定ツメ` | Sino Linh — Cut 289 Layout & Kage-nuri Timing | `C289_LO_TANPHAT_PHT0.gif` (`2026-12-18`) |
+| `c289-lo.summary` | `丸原画A①・中割り指示A△5/A△12・10〜14のツメ指示・色分け影指定（影塗り）まで組み込んだアップカットのレイアウト（C289_LO_TANPHAT）。` | Close-up character layout and breakdown sequence (C289_LO_TANPHAT) featuring circled key A①, triangle breakdowns A△5/A△12, a 10–14 Tsume chart, and full color-coded Kage-nuri shadow separation. | Accurate to verified frames (`A①`, `A△5`, `A△12`, `10–14`) |
+| `c289-lo.spec` | `24fps、ツメ10〜14＆影指定` | 24fps, Tsume 10–14 + Kage-nuri | No middots |

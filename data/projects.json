@@ -197,6 +197,25 @@
       "spec": { "en": "24fps, LO: TANPHAT / DO: HOANGNHI", "ja": "24fps、LO: TANPHAT / 動画: HOANGNHI" }
     },
     {
+      "id": "c289-lo",
+      "category": "layout",
+      "type": "video",
+      "year": "2026",
+      "thumb": "assets/img/works/c289-poster.webp",
+      "thumbFit": "contain",
+      "thumbBg": "#ffffff",
+      "poster": "assets/img/works/c289-poster.webp",
+      "src": "assets/video/c289-lo.mp4",
+      "title": { "en": "Sino Linh — Cut 289 Layout & Kage-nuri Timing", "ja": "Sino Linh — カット289 レイアウト＆影指定ツメ" },
+      "summary": {
+        "en": "Close-up character layout and breakdown sequence (C289_LO_TANPHAT) featuring circled key A①, triangle breakdowns A△5/A△12, a 10–14 Tsume chart, and full color-coded Kage-nuri shadow separation.",
+        "ja": "丸原画A①・中割り指示A△5/A△12・10〜14のツメ指示・色分け影指定（影塗り）まで組み込んだアップカットのレイアウト（C289_LO_TANPHAT）。"
+      },
+      "role": { "en": "Layout (LO) / Kage-nuri", "ja": "レイアウト (LO)・影指定" },
+      "tools": "Clip Studio Paint EX",
+      "spec": { "en": "24fps, Tsume 10–14 + Kage-nuri", "ja": "24fps、ツメ10〜14＆影指定" }
+    },
+    {
       "id": "xsheet-blink-talk",
       "category": "layout",
       "type": "image",
@@ -384,6 +403,23 @@
       "role": { "en": "Satsuei / Compositing", "ja": "撮影・コンポジット" },
       "tools": "After Effects",
       "spec": { "en": "24fps, Final Satsuei Comp", "ja": "24fps、撮影完パケ" }
+    },
+    {
+      "id": "c230-comp",
+      "category": "douga-paint",
+      "type": "video",
+      "year": "2026",
+      "thumb": "assets/img/works/c230-poster.webp",
+      "poster": "assets/img/works/c230-poster.webp",
+      "src": "assets/video/c230-comp.mp4",
+      "title": { "en": "Sino Linh — Cut 230 Multi-Plane Storm Comp", "ja": "Sino Linh — カット230 撮影完パケ（多層森林・雨）" },
+      "summary": {
+        "en": "Multi-plane Satsuei compositing pass combining distant storm sky, midground pine forest, foreground grass parallax, rain, depth-of-field blur, and atmospheric lighting on the demon confrontation cut.",
+        "ja": "遠景の曇天・中景の松林・前景の草むらによる多層パララックス、雨エフェクト、被写界深度ボケ、空気遠近のライティングを合成した対峙カットの撮影完パケ。"
+      },
+      "role": { "en": "Satsuei / Compositing", "ja": "撮影・コンポジット" },
+      "tools": "After Effects",
+      "spec": { "en": "24fps, Multi-Plane Satsuei Comp", "ja": "24fps、多層撮影完パケ" }
     },
     {
       "id": "gsr-poster",
