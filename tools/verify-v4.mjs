@@ -42,7 +42,7 @@ async function run() {
     await new Promise((r) => setTimeout(r, 400));
 
     // 1. Desktop EN Hero screenshot + Showreel check
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v6-hero-en.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v7-hero-en.png') });
     const heroChecks = await page.evaluate(() => {
       const video = document.getElementById('reel-video');
       const role = document.querySelector('[data-i18n="hero.role"]')?.textContent.trim();
@@ -157,7 +157,7 @@ async function run() {
     if (bdState.cutsCount !== 3 || bdState.splitVal !== '42') {
       throw new Error(`Breakdown check failed: ${JSON.stringify(bdState)}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v6-breakdown-jp.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v7-breakdown-jp.png') });
 
     // 4B. Verify Cut 135 Genga opaque white background (no disappearing lines)
     await page.click('[data-breakdown-cuts] button:nth-child(2)'); // Sino Linh — Cut 135
@@ -207,7 +207,7 @@ async function run() {
     await page.click('[data-filter="genga"]');
     await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'genga');
     await new Promise((r) => setTimeout(r, 300));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v6-works-genga.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v7-works-genga.png') });
     await page.click('[data-filter="douga-paint"]');
     await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'douga-paint');
     await new Promise((r) => setTimeout(r, 300));
@@ -237,7 +237,7 @@ async function run() {
       toastVisible: document.querySelector('[data-toast]')?.classList.contains('is-visible'),
       toastText: document.querySelector('[data-toast]')?.textContent.trim(),
       creditsRows: document.querySelectorAll('[data-credits-body] tr').length,
-      contactPanelOpacity: getComputedStyle(document.querySelector('#contact .panel')).opacity,
+      contactPanelOpacity: getComputedStyle(document.querySelector('#contact .contact-col')).opacity,
     }));
     console.log('[6. CONTACT & CLOCKS]', contactState);
     if (
@@ -248,7 +248,7 @@ async function run() {
     ) {
       throw new Error(`Contact/clock check failed: ${JSON.stringify(contactState)}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v6-contact-en.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v7-contact-en.png') });
 
     // 7. Design Kit, Atmospheric Glass, ARIA, Keyboard Tablist, Unslop & WCAG Contrast Audit
     // Also test clicking the .email-box row background (full-row clickable rule #8)
@@ -320,25 +320,35 @@ async function run() {
 
       const hasScrollProgress = Boolean(document.querySelector('.scroll-progress'));
       const headerBlur = getComputedStyle(document.querySelector('.site-header')).backdropFilter;
-      const panelBlur = getComputedStyle(document.querySelector('#contact .panel')).backdropFilter;
+      const deckBlur = getComputedStyle(document.querySelector('.reel-deck')).backdropFilter;
       const cardBlur = getComputedStyle(document.querySelector('.work-card')).backdropFilter;
       const artworkStageBg = getComputedStyle(document.querySelector('.reel-viewport')).backgroundColor;
       const artworkStageBlur = getComputedStyle(document.querySelector('.reel-viewport')).backdropFilter;
 
-      const unslop = {
+      const uppercaseCount = [...document.querySelectorAll('.col-title, .filter-btn, .cut-tab, .credits-table th, .work-card__meta, .reel-deck__label, .stage-group__title')]
+        .filter((el) => getComputedStyle(el).textTransform === 'uppercase').length;
+      const uiFontIsBody = !getComputedStyle(document.querySelector('.filter-btn')).fontFamily.includes('JetBrains Mono')
+        && !getComputedStyle(document.querySelector('.cut-tab')).fontFamily.includes('JetBrains Mono');
+      const machineFontIsMono = getComputedStyle(document.querySelector('.timecode-xsheet')).fontFamily.includes('JetBrains Mono')
+        && getComputedStyle(document.querySelector('.email-link')).fontFamily.includes('JetBrains Mono');
+
+      const deslop = {
+        eyebrowCount: document.querySelectorAll('.eyebrow, .hero__kicker, .rec-dot, .reg-mark, .section-desc').length,
         worksBusy: document.querySelector('[data-works-grid]')?.getAttribute('aria-busy'),
         skeletonCount: document.querySelectorAll('.works-skeleton').length,
         videoBadgeCount: document.querySelectorAll('[data-works-grid] .work-card__type').length,
         brandTagCount: document.querySelectorAll('.brand__tag').length,
         chipCount: document.querySelectorAll('.chip').length,
         creditsLinkWidth: Math.round(document.querySelector('.credits-link')?.getBoundingClientRect().width || 0),
-        eyebrowDashCount: [...document.querySelectorAll('.eyebrow')].filter((el) => getComputedStyle(el, '::before').content !== 'none').length,
+        uppercaseCount,
+        uiFontIsBody,
+        machineFontIsMono,
       };
 
       return {
         hasScrollProgress,
         headerBlur,
-        panelBlur,
+        deckBlur,
         cardBlur,
         artworkStageBg,
         artworkStageBlur,
@@ -347,17 +357,28 @@ async function run() {
         mainTabindex: document.getElementById('main')?.getAttribute('tabindex'),
         roleSubLangEn: document.querySelector('[data-i18n="hero.roleSub"]')?.getAttribute('lang'),
         smallTargets,
-        unslop,
+        deslop,
         contrast: {
           btnPrimary: contrastRatio('.btn--primary'),
           activeFilter: contrastRatio('.filter-btn[aria-selected="true"]'),
-          sectionDesc: contrastRatio('.section-desc'),
+          heroSummary: contrastRatio('.hero__summary'),
           cardDesc: contrastRatio('.work-card__desc'),
         },
       };
     });
 
-    // Keyboard tablist ArrowRight test on Works filter bar
+    // URL state sync test (?filter=genga persists across reload)
+    await page.click('[data-filter="genga"]');
+    await page.waitForFunction(() => location.search.includes('filter=genga'));
+    await page.reload({ waitUntil: 'networkidle2' });
+    await page.waitForSelector('[data-works-grid] .work-card');
+    const urlPersisted = await page.evaluate(() => ({
+      search: location.search,
+      activeFilter: document.querySelector('[data-works-grid]')?.dataset.activeFilter,
+      cards: document.querySelectorAll('[data-works-grid] .work-card').length,
+    }));
+
+    // Reset filter to all before ArrowRight test
     await page.evaluate(() => document.getElementById('works').scrollIntoView({ behavior: 'instant' }));
     await page.click('[data-filter="all"]');
     await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'all');
@@ -371,11 +392,11 @@ async function run() {
     await new Promise((r) => setTimeout(r, 150));
     const roleSubLangJa = await page.$eval('[data-i18n="hero.roleSub"]', (el) => el.getAttribute('lang'));
 
-    console.log('[7. DESIGN KIT, UNSLOP & A11Y AUDIT]', { ...designAudit, emailRowToast, filterAfterArrowRight, roleSubLangJa });
+    console.log('[7. DESLOP-UI, DESIGN KIT & A11Y AUDIT]', { ...designAudit, emailRowToast, urlPersisted, filterAfterArrowRight, roleSubLangJa });
     if (
       !designAudit.hasScrollProgress ||
       !String(designAudit.headerBlur).includes('blur(') ||
-      !String(designAudit.panelBlur).includes('blur(') ||
+      !String(designAudit.deckBlur).includes('blur(') ||
       !String(designAudit.cardBlur).includes('blur(') ||
       designAudit.artworkStageBlur !== 'none' ||
       designAudit.badTabs !== 0 ||
@@ -385,17 +406,22 @@ async function run() {
       roleSubLangJa !== 'en' ||
       designAudit.smallTargets.length > 0 ||
       !emailRowToast ||
-      designAudit.unslop.worksBusy !== 'false' ||
-      designAudit.unslop.skeletonCount !== 0 ||
-      designAudit.unslop.videoBadgeCount !== 9 ||
-      designAudit.unslop.brandTagCount !== 0 ||
-      designAudit.unslop.chipCount !== 0 ||
-      designAudit.unslop.creditsLinkWidth < 260 ||
-      designAudit.unslop.eyebrowDashCount !== 0 ||
+      designAudit.deslop.eyebrowCount !== 0 ||
+      designAudit.deslop.worksBusy !== 'false' ||
+      designAudit.deslop.skeletonCount !== 0 ||
+      designAudit.deslop.videoBadgeCount !== 9 ||
+      designAudit.deslop.brandTagCount !== 0 ||
+      designAudit.deslop.chipCount !== 0 ||
+      designAudit.deslop.creditsLinkWidth < 260 ||
+      designAudit.deslop.uppercaseCount !== 0 ||
+      !designAudit.deslop.uiFontIsBody ||
+      !designAudit.deslop.machineFontIsMono ||
+      urlPersisted.activeFilter !== 'genga' ||
+      urlPersisted.cards !== 6 ||
       filterAfterArrowRight !== 'layout' ||
       Object.values(designAudit.contrast).some((v) => v === null || v < 4.5)
     ) {
-      throw new Error(`Design Kit / Unslop / A11y audit failed: ${JSON.stringify({ ...designAudit, emailRowToast, filterAfterArrowRight, roleSubLangJa })}`);
+      throw new Error(`Deslop-UI / Design Kit / A11y audit failed: ${JSON.stringify({ ...designAudit, emailRowToast, urlPersisted, filterAfterArrowRight, roleSubLangJa })}`);
     }
 
     // 8. Mobile 390x844 Zero-Overflow + JP Credits stacked card check + EN screenshot
@@ -406,14 +432,14 @@ async function run() {
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v4-mobile-390-jp-hero.png') });
     await page.evaluate(() => document.getElementById('contact').scrollIntoView({ behavior: 'instant', block: 'end' }));
     await new Promise((r) => setTimeout(r, 250));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v5-mobile-390-jp-contact.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v7-mobile-390-jp-contact.png') });
     await page.click('[data-lang-btn="en"]');
     await page.evaluate(() => window.scrollTo(0, 0));
     await new Promise((r) => setTimeout(r, 200));
     const mobileOverflowEn = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     console.log('[8. MOBILE 390x844 OVERFLOW]', { ja: mobileOverflowJa, en: mobileOverflowEn });
     if (mobileOverflowJa || mobileOverflowEn) throw new Error('Mobile horizontal overflow detected!');
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v6-mobile-390-en-hero.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v7-mobile-390-en-hero.png') });
 
     // 9. Console & Network Check
     console.log('[9. ERRORS]', { consoleErrors, failedRequests });

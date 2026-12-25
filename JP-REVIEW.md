@@ -227,3 +227,17 @@ This document lists all new and updated Japanese strings introduced in the `port
 | `works.eyebrow` / `openHint` / `videoBadge` | `03 · 作品` / `開く` / `▶ 24fps` | 03 · Works / Open / ▶ 24fps | Removed redundant `works.desc` & `works.imageBadge` |
 | `contact.eyebrow` / `title` / `desc` | `04 · 連絡先` / `お問い合わせ` / `スタジオ・制作進行・チーム様からの直接のご連絡はこちら。` | 04 · Contact / Get in touch / Direct channels for studios and indie teams. | Concise direct inquiry copy |
 | `spec.heading` / `credits.heading` / `footer.copy` | `制作スペック` / `クレジット` / `© 2026 Phat Tran (RiSH)` | Quick Spec / Credits / © 2026 Phat Tran (RiSH) | Removed unnecessary adjectives & footer fluff |
+
+---
+
+### 15. Deslop UI Pass (2026-12-25)
+- **Location**: `data/i18n.json` (`ja`), `data/projects.json`
+
+| Key / Field | Japanese Text | English Meaning | Notes |
+| :--- | :--- | :--- | :--- |
+| `hero.summary` | `Clip Studio Paint EX・RETAS PaintManで2D作画に対応。有償トライアル・リモート案件相談可。` | 2D anime cuts in Clip Studio Paint EX and RETAS PaintMan. Open for paid trials and remote work. | Removed repeated role terms |
+| `player.title` | `ショーリール` | Showreel | Removed redundant `· 24fps` suffix |
+| `player.hint` | `Spaceで再生、コンマ・ピリオドでコマ送り` | Space plays, comma and period step frames | Plain sentence, no middot separator |
+| `contact.cvPrint` | `経歴シートを印刷 (PDF)` | Print spec sheet (PDF) | Concise action label |
+| `contact.tzOverlap` | `時差2時間、東京の営業時間帯と連携可` | 2h offset, full Tokyo business-hours overlap | Replaced `·` with comma |
+| `spec.*Val` / `projects.json` | Replaced `·` separators with `、` / commas | Natural comma-separated lists | Aligned with `deslop-ui` text rules |

@@ -40,6 +40,45 @@ function localized(obj) {
   return obj[state.lang] ?? obj.en ?? '';
 }
 
+const VALID_FILTERS = ['all', 'layout', 'genga', 'douga-paint'];
+
+function syncUrlState() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (state.activeFilter && state.activeFilter !== 'all') {
+      params.set('filter', state.activeFilter);
+    } else {
+      params.delete('filter');
+    }
+    const activeCuts = (state.data?.breakdowns || []).filter((b) => b.enabled !== false);
+    const defaultCutId = activeCuts[0]?.id || null;
+    if (state.activeCutId && state.activeCutId !== defaultCutId) {
+      params.set('cut', state.activeCutId);
+    } else {
+      params.delete('cut');
+    }
+    const qs = params.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+    history.replaceState(null, '', nextUrl);
+  } catch {}
+}
+
+function hydrateUrlState() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const urlFilter = params.get('filter');
+    if (urlFilter && VALID_FILTERS.includes(urlFilter)) {
+      state.activeFilter = urlFilter;
+      filterButtons.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.filter === urlFilter)));
+    }
+    const urlCut = params.get('cut');
+    const activeCuts = (state.data?.breakdowns || []).filter((b) => b.enabled !== false);
+    if (urlCut && activeCuts.some((c) => c.id === urlCut)) {
+      state.activeCutId = urlCut;
+    }
+  } catch {}
+}
+
 function formatXSheet(sec, durationSec) {
   const safeCur = Math.max(0, Number(sec) || 0);
   const safeDur = Math.max(FRAME_SEC, Number(durationSec) || 1);
@@ -50,7 +89,7 @@ function formatXSheet(sec, durationSec) {
   const koma = (frameIdx % FPS) + 1;
   return {
     xsheet: `${String(wholeSec).padStart(2, '0')} + ${String(koma).padStart(2, '0')}k`,
-    frameText: `F ${String(currentFrame).padStart(3, '0')} / ${String(totalFrames).padStart(3, '0')} · 24fps`,
+    frameText: `F ${String(currentFrame).padStart(3, '0')} / ${String(totalFrames).padStart(3, '0')} (24fps)`,
     currentFrame,
     totalFrames,
   };
@@ -490,6 +529,7 @@ function renderBreakdown() {
       if (item.id === state.activeCutId) return;
       runViewTransition(compareStage, 'breakdown-stage', () => {
         state.activeCutId = item.id;
+        syncUrlState();
         const avail = STAGE_KEYS.filter((k) => Boolean(item.stages?.[k]));
         state.stageA = avail[0] || 'lo';
         state.stageB = avail[avail.length - 1] || 'comp';
@@ -651,45 +691,34 @@ function renderWorks() {
     btn.className = 'work-card';
     btn.dataset.workId = item.id;
 
-    let mediaHtml = '';
-    if (item.type === 'tool') {
-      mediaHtml = `
-        <div class="work-card__media work-card__media--tool">
-          <span class="tool-glyph">${escapeHtml(item.badge || 'PIPELINE')}</span>
-          <pre class="tool-terminal"><code>${escapeHtml(item.snippet || '')}</code></pre>
-          <span class="work-card__type work-card__type--tool">${escapeHtml(t('works.toolBadge'))}</span>
-        </div>
-      `;
-    } else {
-      const badgeHtml = item.type === 'video'
-        ? `<span class="work-card__type work-card__type--video">${escapeHtml(t('works.videoBadge'))}</span>`
-        : '';
-      const styleParts = [];
-      if (item.thumbPos) styleParts.push(`object-position: ${escapeAttr(item.thumbPos)}`);
-      if (item.thumbFit) styleParts.push(`object-fit: ${escapeAttr(item.thumbFit)}`);
-      if (item.thumbBg) styleParts.push(`background: ${escapeAttr(item.thumbBg)}`);
-      const imgStyle = styleParts.length ? ` style="${styleParts.join('; ')};"` : '';
-      mediaHtml = `
-        <div class="work-card__media"${item.thumbBg ? ` style="background: ${escapeAttr(item.thumbBg)};"` : ''}>
-          <img
-            src="${escapeAttr(item.thumb)}"
-            alt="${escapeAttr(localized(item.title))}"
-            width="800"
-            height="500"
-            loading="lazy"
-            decoding="async"${imgStyle}
-          >
-          ${badgeHtml}
-        </div>
-      `;
-    }
+    const badgeHtml = item.type === 'video'
+      ? `<span class="work-card__type work-card__type--video">${escapeHtml(t('works.videoBadge'))}</span>`
+      : '';
+    const styleParts = [];
+    if (item.thumbPos) styleParts.push(`object-position: ${escapeAttr(item.thumbPos)}`);
+    if (item.thumbFit) styleParts.push(`object-fit: ${escapeAttr(item.thumbFit)}`);
+    if (item.thumbBg) styleParts.push(`background: ${escapeAttr(item.thumbBg)}`);
+    const imgStyle = styleParts.length ? ` style="${styleParts.join('; ')};"` : '';
+    const mediaHtml = `
+      <div class="work-card__media"${item.thumbBg ? ` style="background: ${escapeAttr(item.thumbBg)};"` : ''}>
+        <img
+          src="${escapeAttr(item.thumb)}"
+          alt="${escapeAttr(localized(item.title))}"
+          width="800"
+          height="500"
+          loading="lazy"
+          decoding="async"${imgStyle}
+        >
+        ${badgeHtml}
+      </div>
+    `;
 
     btn.innerHTML = `
       ${mediaHtml}
       <div class="work-card__body">
         <div class="work-card__meta">
           <span>${escapeHtml(getCategoryLabel(item.category))}</span>
-          <span>${escapeHtml(item.year || '')}</span>
+          <span class="work-card__year">${escapeHtml(item.year || '')}</span>
         </div>
         <h3 class="work-card__title">${escapeHtml(localized(item.title))}</h3>
         <p class="work-card__desc">${escapeHtml(localized(item.summary))}</p>
@@ -733,13 +762,6 @@ function showLightboxItem(idx) {
     vid.src = item.src;
     lbStage.appendChild(vid);
     vid.play().catch(() => {});
-  } else if (item.type === 'tool') {
-    const box = document.createElement('div');
-    box.className = 'lightbox__tool-preview';
-    const pre = document.createElement('pre');
-    pre.textContent = item.snippet || '';
-    box.appendChild(pre);
-    lbStage.appendChild(box);
   } else {
     const img = document.createElement('img');
     img.src = item.src;
@@ -802,6 +824,7 @@ function initWorksAndLightbox() {
       if (nextFilter === state.activeFilter) return;
       runViewTransition(worksGrid, 'works-grid', () => {
         state.activeFilter = nextFilter;
+        syncUrlState();
         filterButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
         renderWorks();
       });
@@ -969,6 +992,7 @@ async function bootstrap() {
     }
     state.i18n = await i18nRes.json();
     state.data = await projRes.json();
+    hydrateUrlState();
 
     applyLanguage(state.lang);
   } catch (err) {
