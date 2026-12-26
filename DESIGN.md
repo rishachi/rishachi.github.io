@@ -91,4 +91,10 @@ typography:
 
 - **Container:** `1320px` max width, crisp architectural corners (`radius: 4px`, `radius-sm: 3px`).
 - **Elevation:** Flat solid surfaces (`var(--surface)`) for cards and decks; translucent blur reserved strictly for sticky header, lightbox dialog, and toast.
-- **Motion:** `cubic-bezier(0.22, 1, 0.36, 1)`, scroll progress bar (`scroll(root block)` + rAF fallback), `view()` reveals, same-document `startViewTransition()` on filter & cut swaps, `@starting-style` top-layer dialog transitions, and strict `prefers-reduced-motion` guardrails.
+- **Motion (v6.2 — inspired by `motion`, `ola`, and `anime.js`, zero external deps):**
+  - CSS `linear()` spring tokens (`--spring-snappy`, `--spring-gentle`) for tactile press feedback, sliding capsules, and arrow nudges.
+  - Lightweight `createSpring` damped Hooke's-law physics engine powering Breakdown wipe/onion interpolation and magnetic primary CTAs (`<= 4.5px`, fine pointer only).
+  - Shared-element `.pill-glide` sliding active capsules across language switch, reel clips, cut tabs, comparison modes, and works filters (preserved across re-renders & resizes via `ResizeObserver`).
+  - Scroll-spy `.nav-glide` indicator sliding underneath active navigation links via `IntersectionObserver`.
+  - Choreographed staggered entrance for Hero copy & Works cards (`.reel-deck` stays immediately visible for instant LCP) + pegbar flash/kick on `Flip A/B`.
+  - Strict `prefers-reduced-motion` safety across every spring, glide, preview, and entrance animation.

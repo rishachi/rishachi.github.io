@@ -104,6 +104,223 @@ function prefersReducedMotion() {
   return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
 }
 
+/* ---------- Ola-inspired Damped Spring Engine ---------- */
+function createSpring(initial, { stiffness = 300, damping = 26, precision = 0.05, onUpdate } = {}) {
+  let value = initial;
+  let target = initial;
+  let velocity = 0;
+  let rafId = 0;
+  let lastTs = 0;
+
+  const stop = () => {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    lastTs = 0;
+  };
+
+  const step = (ts) => {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 1 / 60;
+    lastTs = ts;
+    const force = -stiffness * (value - target);
+    const damper = -damping * velocity;
+    velocity += (force + damper) * dt;
+    value += velocity * dt;
+
+    if (Math.abs(target - value) < precision && Math.abs(velocity) < precision) {
+      value = target;
+      velocity = 0;
+      stop();
+      onUpdate?.(value);
+      return;
+    }
+    onUpdate?.(value);
+    rafId = requestAnimationFrame(step);
+  };
+
+  return {
+    get: () => value,
+    stop,
+    set(nextTarget, immediate = false) {
+      target = nextTarget;
+      if (immediate || prefersReducedMotion()) {
+        stop();
+        value = nextTarget;
+        velocity = 0;
+        onUpdate?.(value);
+        return;
+      }
+      if (!rafId) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(step);
+      }
+    },
+  };
+}
+
+/* ---------- Shared-Element Sliding Pill Controller ---------- */
+const pillGlides = [];
+
+function attachPillGlide(container, activeSelector) {
+  if (!container) return { sync() {} };
+  container.classList.add('pill-track', 'has-glide');
+  let glide = container.querySelector(':scope > .pill-glide');
+  if (!glide) {
+    glide = document.createElement('span');
+    glide.className = 'pill-glide';
+    glide.setAttribute('aria-hidden', 'true');
+    container.prepend(glide);
+  }
+
+  let hasPlaced = false;
+  const sync = (immediate = false) => {
+    if (!glide.isConnected) {
+      container.prepend(glide);
+      hasPlaced = false;
+    }
+    const active = container.querySelector(activeSelector);
+    if (!active || active.offsetWidth === 0) {
+      glide.classList.remove('is-ready');
+      return;
+    }
+    const x = active.offsetLeft;
+    const y = active.offsetTop;
+    const w = active.offsetWidth;
+    const h = active.offsetHeight;
+    if (immediate || !hasPlaced || prefersReducedMotion()) {
+      const prev = glide.style.transition;
+      glide.style.transition = 'none';
+      glide.style.width = `${w}px`;
+      glide.style.height = `${h}px`;
+      glide.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      void glide.offsetWidth;
+      glide.style.transition = prev;
+      hasPlaced = true;
+    } else {
+      glide.style.width = `${w}px`;
+      glide.style.height = `${h}px`;
+      glide.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    }
+    glide.classList.add('is-ready');
+  };
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => sync(true));
+    ro.observe(container);
+  }
+
+  const ctrl = { sync };
+  pillGlides.push(ctrl);
+  return ctrl;
+}
+
+function syncAllPillGlides(immediate = false) {
+  for (const g of pillGlides) g.sync(immediate);
+}
+
+/* ---------- Scroll-Spy Sliding Nav Indicator ---------- */
+let navGlideSync = () => {};
+
+function initNavScrollSpy() {
+  const nav = document.querySelector('.site-nav');
+  if (!nav) return;
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  if (!links.length) return;
+
+  const glide = document.createElement('span');
+  glide.className = 'nav-glide';
+  glide.setAttribute('aria-hidden', 'true');
+  nav.appendChild(glide);
+
+  let activeId = links[0].getAttribute('href').slice(1);
+  let hasPlaced = false;
+
+  const place = (immediate = false) => {
+    const activeLink = links.find((a) => a.getAttribute('href') === `#${activeId}`) || links[0];
+    links.forEach((a) => a.classList.toggle('is-active', a === activeLink));
+    if (!activeLink || activeLink.offsetWidth === 0) {
+      glide.classList.remove('is-ready');
+      return;
+    }
+    const padX = 10;
+    const x = activeLink.offsetLeft + padX;
+    const w = Math.max(12, activeLink.offsetWidth - padX * 2);
+    if (immediate || !hasPlaced || prefersReducedMotion()) {
+      const prev = glide.style.transition;
+      glide.style.transition = 'none';
+      glide.style.width = `${w}px`;
+      glide.style.transform = `translate3d(${x}px, 0, 0)`;
+      void glide.offsetWidth;
+      glide.style.transition = prev;
+      hasPlaced = true;
+    } else {
+      glide.style.width = `${w}px`;
+      glide.style.transform = `translate3d(${x}px, 0, 0)`;
+    }
+    glide.classList.add('is-ready');
+  };
+
+  navGlideSync = place;
+
+  const sections = links
+    .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+    .filter(Boolean);
+
+  if (typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length) {
+          activeId = visible[0].target.id;
+          place(false);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
+  window.addEventListener('scroll', () => {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    if (atBottom && sections.length) {
+      const lastId = sections[sections.length - 1].id;
+      if (activeId !== lastId) {
+        activeId = lastId;
+        place(false);
+      }
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', () => place(true), { passive: true });
+  requestAnimationFrame(() => place(true));
+}
+
+/* ---------- Magnetic Primary CTAs (Fine Pointer Only) ---------- */
+function initMagneticButtons() {
+  if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
+  if (prefersReducedMotion()) return;
+  document.querySelectorAll('.btn--primary').forEach((btn) => {
+    const sx = createSpring(0, { stiffness: 260, damping: 20, precision: 0.08, onUpdate: (v) => btn.style.setProperty('--mx', `${v.toFixed(2)}px`) });
+    const sy = createSpring(0, { stiffness: 260, damping: 20, precision: 0.08, onUpdate: (v) => btn.style.setProperty('--my', `${v.toFixed(2)}px`) });
+
+    btn.addEventListener('pointermove', (e) => {
+      if (prefersReducedMotion()) return;
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / Math.max(1, r.width / 2);
+      const dy = (e.clientY - (r.top + r.height / 2)) / Math.max(1, r.height / 2);
+      sx.set(Math.max(-4.5, Math.min(4.5, dx * 4.5)));
+      sy.set(Math.max(-3.5, Math.min(3.5, dy * 3.5)));
+    });
+    btn.addEventListener('pointerleave', () => {
+      sx.set(0);
+      sy.set(0);
+    });
+  });
+}
+
 let activeViewTransition = null;
 function runViewTransition(targetEl, vtName, updateFn) {
   if (!targetEl || !document.startViewTransition || prefersReducedMotion()) {
@@ -253,6 +470,10 @@ function applyLanguage(lang) {
   renderWorks();
   renderCredits();
   renderCvAction();
+  requestAnimationFrame(() => {
+    syncAllPillGlides(true);
+    navGlideSync(true);
+  });
 }
 
 function syncThemeUI() {
@@ -289,6 +510,8 @@ function initThemeSwitch() {
   });
 }
 
+let langGlide = null;
+
 function initLanguageSwitch() {
   let saved = null;
   try {
@@ -296,11 +519,15 @@ function initLanguageSwitch() {
   } catch {}
   state.lang = saved === 'ja' || saved === 'en' ? saved : 'en';
 
+  langGlide = attachPillGlide(document.querySelector('.lang-switch'), '[aria-pressed="true"]');
+
   document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
     btn.addEventListener('click', () => {
       applyLanguage(btn.dataset.langBtn);
+      langGlide.sync(false);
     });
   });
+  requestAnimationFrame(() => langGlide.sync(true));
 }
 
 /* ============================================================================
@@ -430,9 +657,14 @@ function selectReelClip(index) {
   renderReelClips();
 }
 
+let reelClipsGlide = null;
+
 function renderReelClips() {
   if (!reelClipsEl || !state.data?.showreel?.clips) return;
-  reelClipsEl.innerHTML = '';
+  if (!reelClipsGlide) {
+    reelClipsGlide = attachPillGlide(reelClipsEl, '[aria-pressed="true"]');
+  }
+  reelClipsEl.querySelectorAll('button').forEach((b) => b.remove());
   state.data.showreel.clips.forEach((clip, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -442,6 +674,7 @@ function renderReelClips() {
     btn.addEventListener('click', () => selectReelClip(idx));
     reelClipsEl.appendChild(btn);
   });
+  requestAnimationFrame(() => reelClipsGlide.sync(false));
 }
 
 function initShowreel() {
@@ -546,19 +779,36 @@ function getActiveCut() {
   return active.find((b) => b.id === state.activeCutId) || active[0] || null;
 }
 
-function setSplit(pct) {
+const bdCutsGlide = attachPillGlide(bdCutsEl, '[aria-selected="true"]');
+const bdModesGlide = attachPillGlide(document.querySelector('.breakdown-modes'), '[data-bd-mode][aria-pressed="true"]');
+
+const splitSpring = createSpring(50, {
+  stiffness: 320,
+  damping: 28,
+  precision: 0.08,
+  onUpdate: (v) => compareStage?.style.setProperty('--split', `${v.toFixed(3)}%`),
+});
+
+const onionSpring = createSpring(50, {
+  stiffness: 280,
+  damping: 26,
+  precision: 0.15,
+  onUpdate: (v) => compareStage?.style.setProperty('--onion-opacity', (v / 100).toFixed(3)),
+});
+
+function setSplit(pct, immediate = false) {
   const clamped = Math.max(2, Math.min(98, Number(pct) || 50));
   state.splitPct = clamped;
-  compareStage?.style.setProperty('--split', `${clamped}%`);
   compareKnob?.setAttribute('aria-valuenow', String(Math.round(clamped)));
+  splitSpring.set(clamped, immediate || prefersReducedMotion());
 }
 
-function syncBreakdownModeUI() {
+function syncBreakdownModeUI(immediate = false) {
   const isOnion = state.bdMode === 'onion';
   if (compareStage) {
     compareStage.dataset.mode = state.bdMode;
-    compareStage.style.setProperty('--onion-opacity', String(state.onionOpacity / 100));
   }
+  onionSpring.set(state.onionOpacity, immediate || prefersReducedMotion());
   bdModeButtons.forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.bdMode === state.bdMode));
   });
@@ -566,6 +816,7 @@ function syncBreakdownModeUI() {
   if (onionRange) onionRange.value = String(state.onionOpacity);
   if (onionVal) onionVal.textContent = `${state.onionOpacity}%`;
   if (bdFlipBtn) bdFlipBtn.classList.toggle('is-flipped', state.bdFlipped);
+  requestAnimationFrame(() => bdModesGlide.sync(immediate));
 }
 
 function flipBreakdownStages() {
@@ -576,6 +827,19 @@ function flipBreakdownStages() {
   state.bdFlipped = !state.bdFlipped;
   if (state.bdMode === 'onion' && state.onionOpacity < 95) {
     state.onionOpacity = 100;
+  }
+  if (!prefersReducedMotion()) {
+    const pegbar = document.querySelector('.pegbar');
+    if (pegbar) {
+      pegbar.classList.remove('is-flipping');
+      void pegbar.offsetWidth;
+      pegbar.classList.add('is-flipping');
+    }
+    if (bdFlipBtn) {
+      bdFlipBtn.classList.remove('is-kicking');
+      void bdFlipBtn.offsetWidth;
+      bdFlipBtn.classList.add('is-kicking');
+    }
   }
   renderBreakdown();
 }
@@ -599,8 +863,8 @@ function renderBreakdown() {
     state.stageB = availableKeys[availableKeys.length - 1];
   }
 
-  // Render Cut Tabs
-  bdCutsEl.innerHTML = '';
+  // Render Cut Tabs (keep .pill-glide intact across re-renders)
+  bdCutsEl.querySelectorAll('button').forEach((b) => b.remove());
   for (const item of activeCuts) {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -621,6 +885,7 @@ function renderBreakdown() {
     });
     bdCutsEl.appendChild(btn);
   }
+  requestAnimationFrame(() => bdCutsGlide.sync(false));
 
   // Render Stage A & B Selectors (pick ANY 2 stages)
   const buildStageButtons = (container, side) => {
@@ -871,6 +1136,10 @@ function renderWorks() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'work-card';
+    if (!prefersReducedMotion()) {
+      btn.classList.add('is-entering');
+      btn.style.setProperty('--i', String(idx));
+    }
     btn.dataset.workId = item.id;
 
     const badgeHtml = item.type === 'video'
@@ -906,7 +1175,7 @@ function renderWorks() {
         <p class="work-card__desc">${escapeHtml(localized(item.summary))}</p>
         <div class="work-card__foot">
           <span>${escapeHtml(localized(item.role))}</span>
-          <span>${escapeHtml(t('works.openHint'))} ↗</span>
+          <span>${escapeHtml(t('works.openHint'))} <span class="link-arrow" aria-hidden="true">↗</span></span>
         </div>
       </div>
     `;
@@ -1075,8 +1344,11 @@ async function closeLightbox() {
   lightbox.close();
 }
 
+let filterGlide = null;
+
 function initWorksAndLightbox() {
   const filterBar = document.querySelector('[data-filter-bar]');
+  filterGlide = attachPillGlide(filterBar, '[aria-selected="true"]');
   enableTablistKeyboard(filterBar, '[role="tab"]');
   enableTablistKeyboard(bdCutsEl, '[role="tab"]');
 
@@ -1084,14 +1356,16 @@ function initWorksAndLightbox() {
     btn.addEventListener('click', () => {
       const nextFilter = btn.dataset.filter || 'all';
       if (nextFilter === state.activeFilter) return;
+      filterButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      filterGlide.sync(false);
       runViewTransition(worksGrid, 'works-grid', () => {
         state.activeFilter = nextFilter;
         syncUrlState();
-        filterButtons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
         renderWorks();
       });
     });
   });
+  requestAnimationFrame(() => filterGlide.sync(true));
 
   lbClose?.addEventListener('click', () => closeLightbox());
   lbPrev?.addEventListener('click', () => showLightboxItem(state.lightboxIdx - 1));
@@ -1260,6 +1534,8 @@ async function bootstrap() {
   initWorksAndLightbox();
   initClocksAndCopy();
   initScrollProgressFallback();
+  initNavScrollSpy();
+  initMagneticButtons();
 
   try {
     const [i18nRes, projRes] = await Promise.all([

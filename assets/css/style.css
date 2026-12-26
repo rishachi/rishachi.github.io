@@ -1,5 +1,5 @@
 /* ============================================================================
-   Phat Tran (RiSH) — Tokyo Anime Monograph & Production Desk (v6.1)
+   Phat Tran (RiSH) — Tokyo Anime Monograph & Production Desk (v6.2)
    Dual Theme: Cinema Dark (#09090b) & Genga Paper Light Table (#f4f0e6)
    Static GitHub Pages build — Zero frameworks, zero build step.
    ============================================================================ */
@@ -55,6 +55,8 @@
   --radius: 4px;
   --radius-sm: 3px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-snappy: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --spring-gentle: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001);
 
   --shadow-glass: 0 1px 2px rgba(0, 0, 0, 0.42), 0 16px 38px -18px rgba(0, 0, 0, 0.56);
 
@@ -367,12 +369,15 @@ a {
 }
 
 .site-nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.25rem;
 }
 
 .site-nav a {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   min-block-size: 32px;
@@ -385,9 +390,35 @@ a {
   white-space: nowrap;
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav a.is-active {
   color: var(--ink);
+}
+
+.site-nav a:hover {
   background: var(--control-bg);
+}
+
+.nav-glide {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  border-radius: 1px;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.44s var(--spring-snappy),
+    width 0.36s var(--spring-gentle),
+    opacity 0.18s ease;
+  will-change: transform, width;
+}
+
+.nav-glide.is-ready {
+  opacity: 1;
 }
 
 .header-actions {
@@ -494,8 +525,55 @@ a {
   letter-spacing: -0.03em;
 }
 
+/* ---------- Sliding Active Pill Track (Shared-Element Glide) ---------- */
+.pill-track {
+  position: relative;
+}
+
+.pill-glide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  border-radius: var(--glide-radius, var(--radius-sm));
+  background: var(--ink);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.42s var(--spring-snappy),
+    width 0.36s var(--spring-gentle),
+    height 0.36s var(--spring-gentle),
+    opacity 0.16s ease;
+  will-change: transform, width;
+}
+
+.pill-glide.is-ready {
+  opacity: 1;
+}
+
+.pill-track.has-glide > :not(.pill-glide) {
+  position: relative;
+  z-index: 1;
+}
+
+.pill-track.has-glide > [aria-selected="true"],
+.pill-track.has-glide > [aria-pressed="true"] {
+  background: transparent;
+  border-color: transparent;
+}
+
+.lang-switch,
+.filter-bar {
+  --glide-radius: 999px;
+}
+
 /* ---------- Buttons ---------- */
 .btn {
+  --mx: 0px;
+  --my: 0px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -506,13 +584,34 @@ a {
   border: 1px solid var(--border-strong);
   font-size: 0.86rem;
   font-weight: 600;
-  transition: transform 0.14s var(--ease), background-color 0.16s, border-color 0.16s, color 0.16s;
+  transform: translate3d(var(--mx), var(--my), 0);
+  transition: transform 0.28s var(--spring-snappy), background-color 0.16s, border-color 0.16s, color 0.16s;
   white-space: nowrap;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translate3d(var(--mx), calc(var(--my) - 1px), 0);
   border-color: var(--ink);
+}
+
+.btn:active,
+.ctrl-btn:active,
+.mode-pill:active,
+.stage-pill:active:not(:disabled),
+.theme-toggle:active,
+.contact-tile:active,
+.credits-link:active {
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(0.965);
+}
+
+.link-arrow {
+  display: inline-block;
+  transition: transform 0.32s var(--spring-snappy);
+}
+
+a:hover .link-arrow,
+button:hover .link-arrow {
+  transform: translate(2.5px, -2.5px);
 }
 
 .btn--primary {
@@ -932,6 +1031,26 @@ a {
   border-color: var(--cyan);
   background: var(--cyan-soft);
   color: var(--cyan-ink);
+}
+
+@keyframes flip-kick {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.mode-pill--flip.is-kicking {
+  animation: flip-kick 0.28s var(--spring-snappy);
+}
+
+@keyframes pegbar-flash {
+  0% { opacity: 0.48; }
+  35% { opacity: 0.94; }
+  100% { opacity: 0.48; }
+}
+
+.pegbar.is-flipping {
+  animation: pegbar-flash 0.26s ease-out;
 }
 
 .stage-selectors {
@@ -2080,6 +2199,47 @@ dialog:modal {
   }
 }
 
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__name {
+    animation: hero-enter 0.42s var(--spring-gentle) both;
+  }
+  .hero__role {
+    animation: hero-enter 0.42s var(--spring-gentle) 45ms both;
+  }
+  .hero__summary {
+    animation: hero-enter 0.42s var(--spring-gentle) 85ms both;
+  }
+  .hero__cta {
+    animation: hero-enter 0.42s var(--spring-gentle) 125ms both;
+  }
+  .work-card.is-entering {
+    animation: card-enter 0.42s var(--spring-gentle) both;
+    animation-delay: calc(min(var(--i, 0), 6) * 28ms);
+  }
+}
+
 /* ---------- Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -2088,6 +2248,10 @@ dialog:modal {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
+  }
+  .pill-glide,
+  .nav-glide {
+    transition: none !important;
   }
   .lightbox {
     transition-duration: 0.1s !important;

@@ -24,6 +24,17 @@ const contrastHelperCode = () => {
     a: 1,
   });
   const effectiveBg = (el) => {
+    // Active pills inside .pill-track.has-glide sit transparently on top of sibling .pill-glide
+    if (
+      el.parentElement?.classList.contains('has-glide') &&
+      (el.getAttribute('aria-selected') === 'true' || el.getAttribute('aria-pressed') === 'true')
+    ) {
+      const glide = el.parentElement.querySelector(':scope > .pill-glide');
+      if (glide) {
+        const gc = parseRgba(getComputedStyle(glide).backgroundColor);
+        if (gc.a >= 0.999) return gc;
+      }
+    }
     const layers = [];
     let cur = el;
     while (cur && cur.nodeType === 1) {
@@ -97,7 +108,7 @@ async function run() {
     await new Promise((r) => setTimeout(r, 450));
 
     // 1. Desktop EN Hero (Cinema Dark) + Auto-Play + Above-the-fold controls check
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v9-hero-dark-en.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v11-hero-dark-en.png') });
     const heroChecks = await page.evaluate(() => {
       const video = document.getElementById('reel-video');
       const controlsRect = document.querySelector('.reel-controls')?.getBoundingClientRect();
@@ -149,10 +160,10 @@ async function run() {
     }));
     await page.click('[data-reel-mute]');
     await page.click('[data-reel-speed]'); // 1.0x -> 0.5x
-    await page.click('[data-reel-clips] button:nth-child(2)');
+    await page.click('[data-reel-clips] button:nth-of-type(2)');
     await new Promise((r) => setTimeout(r, 200));
     const hAfterWind = await page.$eval('[data-reel-viewport]', (el) => el.getBoundingClientRect().height);
-    await page.click('[data-reel-clips] button:nth-child(3)');
+    await page.click('[data-reel-clips] button:nth-of-type(3)');
     await new Promise((r) => setTimeout(r, 200));
     const hAfterC185 = await page.$eval('[data-reel-viewport]', (el) => el.getBoundingClientRect().height);
     const speedWhileSwitched = await page.evaluate(() => ({
@@ -164,7 +175,7 @@ async function run() {
       btnText: document.querySelector('[data-reel-speed]')?.textContent.trim(),
       rate: document.getElementById('reel-video')?.playbackRate,
     }));
-    await page.click('[data-reel-clips] button:nth-child(1)');
+    await page.click('[data-reel-clips] button:nth-of-type(1)');
     await new Promise((r) => setTimeout(r, 150));
     const mutedAfterClick = await page.evaluate(() => document.getElementById('reel-video')?.muted);
     console.log('[2. 24FPS, MUTE, SPEED & ZERO-JUMP]', {
@@ -206,7 +217,7 @@ async function run() {
     if (paperAudit.theme !== 'paper' || Object.values(paperAudit.contrast).some((v) => v === null || v < 4.5)) {
       throw new Error(`Paper theme check failed: ${JSON.stringify(paperAudit)}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v9-hero-paper-en.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v11-hero-paper-en.png') });
 
     // Switch back to Dark mode, then test JP language persistence
     await page.click('[data-theme-toggle]');
@@ -426,6 +437,8 @@ async function run() {
       const emojiCount = (document.body.innerText.match(/\p{Emoji_Presentation}/gu) || []).length;
       return {
         hasScrollProgress: Boolean(document.querySelector('.scroll-progress')),
+        pillGlidesReady: document.querySelectorAll('.pill-glide.is-ready').length,
+        hasNavGlide: Boolean(document.querySelector('.site-nav .nav-glide.is-ready')),
         headerBlur: getComputedStyle(document.querySelector('.site-header')).backdropFilter,
         artworkStageBlur: getComputedStyle(document.querySelector('.reel-viewport')).backdropFilter,
         badTabs,
@@ -441,9 +454,15 @@ async function run() {
       };
     }, contrastHelperCode.toString());
 
-    // URL state sync test (?filter=genga persists across reload)
+    // Sliding Pill Glide + URL state sync test (?filter=genga persists across reload)
+    const glideBefore = await page.$eval('[data-filter-bar] .pill-glide', (el) => el.style.transform);
     await page.click('[data-filter="genga"]');
     await page.waitForFunction(() => location.search.includes('filter=genga'));
+    await new Promise((r) => setTimeout(r, 480));
+    const glideAfter = await page.$eval('[data-filter-bar] .pill-glide', (el) => el.style.transform);
+    await page.evaluate(() => document.getElementById('works').scrollIntoView({ behavior: 'instant' }));
+    await new Promise((r) => setTimeout(r, 200));
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v11-works-genga-glide.png') });
     await page.reload({ waitUntil: 'networkidle2' });
     await page.waitForSelector('[data-works-grid] .work-card');
     const urlPersisted = await page.evaluate(() => ({
@@ -452,9 +471,12 @@ async function run() {
       cards: document.querySelectorAll('[data-works-grid] .work-card').length,
     }));
 
-    console.log('[7. DARK DESLOP, A11Y & URL SYNC]', { ...designAudit, urlPersisted });
+    console.log('[7. DARK DESLOP, MOTION, A11Y & URL SYNC]', { ...designAudit, glideBefore, glideAfter, urlPersisted });
     if (
       !designAudit.hasScrollProgress ||
+      designAudit.pillGlidesReady !== 5 ||
+      !designAudit.hasNavGlide ||
+      glideBefore === glideAfter ||
       !String(designAudit.headerBlur).includes('blur(') ||
       designAudit.artworkStageBlur !== 'none' ||
       designAudit.badTabs !== 0 ||
@@ -469,7 +491,7 @@ async function run() {
       urlPersisted.cards !== 6 ||
       Object.values(designAudit.contrast).some((v) => v === null || v < 4.5)
     ) {
-      throw new Error(`Dark audit failed: ${JSON.stringify({ ...designAudit, urlPersisted })}`);
+      throw new Error(`Dark/motion audit failed: ${JSON.stringify({ ...designAudit, glideBefore, glideAfter, urlPersisted })}`);
     }
 
     // 8. Mobile 390x844 Zero-Overflow (EN + JP)
@@ -477,7 +499,7 @@ async function run() {
     await page.evaluate(() => window.scrollTo(0, 0));
     await new Promise((r) => setTimeout(r, 250));
     const mobileOverflowEn = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v9-mobile-390-en-hero.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v11-mobile-390-en-hero.png') });
     await page.click('[data-lang-btn="ja"]');
     await new Promise((r) => setTimeout(r, 200));
     await page.evaluate(() => document.getElementById('contact').scrollIntoView({ behavior: 'instant', block: 'end' }));
