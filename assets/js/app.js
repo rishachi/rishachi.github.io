@@ -16,7 +16,7 @@ const STAGE_KEYS = ['lo', 'genga', 'paint', 'comp'];
 
 const state = {
   lang: 'en',
-  theme: 'dark',
+  theme: 'paper',
   i18n: null,
   data: null,
   activeClipIdx: 0,
@@ -477,19 +477,19 @@ function applyLanguage(lang) {
 }
 
 function syncThemeUI() {
-  const isPaper = state.theme === 'paper';
-  if (isPaper) {
-    document.documentElement.dataset.theme = 'paper';
+  const isDark = state.theme === 'dark';
+  if (isDark) {
+    document.documentElement.dataset.theme = 'dark';
   } else {
     delete document.documentElement.dataset.theme;
   }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', isPaper ? '#f4f0e6' : '#09090b');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0c0c0d' : '#f5f3ee');
 
   const btn = document.querySelector('[data-theme-toggle]');
   const label = document.querySelector('[data-theme-label]');
-  if (btn) btn.setAttribute('aria-pressed', String(isPaper));
-  if (label) label.textContent = isPaper ? t('header.themeDark') : t('header.themePaper');
+  if (btn) btn.setAttribute('aria-pressed', String(isDark));
+  if (label) label.textContent = isDark ? t('header.themePaper') : t('header.themeDark');
 }
 
 function initThemeSwitch() {
@@ -497,12 +497,12 @@ function initThemeSwitch() {
   try {
     saved = localStorage.getItem('rish:theme');
   } catch {}
-  state.theme = saved === 'paper' ? 'paper' : 'dark';
+  state.theme = saved === 'dark' ? 'dark' : 'paper';
   syncThemeUI();
 
   const btn = document.querySelector('[data-theme-toggle]');
   btn?.addEventListener('click', () => {
-    state.theme = state.theme === 'paper' ? 'dark' : 'paper';
+    state.theme = state.theme === 'dark' ? 'paper' : 'dark';
     try {
       localStorage.setItem('rish:theme', state.theme);
     } catch {}
@@ -1166,16 +1166,14 @@ function renderWorks() {
 
     btn.innerHTML = `
       ${mediaHtml}
-      <div class="work-card__body">
-        <div class="work-card__meta">
-          <span>${escapeHtml(getCategoryLabel(item.category))}</span>
+      <div class="work-card__caption">
+        <div class="work-card__head">
+          <h3 class="work-card__title">${escapeHtml(localized(item.title))}</h3>
           <span class="work-card__year">${escapeHtml(item.year || '')}</span>
         </div>
-        <h3 class="work-card__title">${escapeHtml(localized(item.title))}</h3>
-        <p class="work-card__desc">${escapeHtml(localized(item.summary))}</p>
-        <div class="work-card__foot">
-          <span>${escapeHtml(localized(item.role))}</span>
-          <span>${escapeHtml(t('works.openHint'))} <span class="link-arrow" aria-hidden="true">↗</span></span>
+        <div class="work-card__sub">
+          <span class="work-card__role">${escapeHtml(localized(item.role))}</span>
+          <span class="work-card__open">${escapeHtml(t('works.openHint'))} <span class="link-arrow" aria-hidden="true">↗</span></span>
         </div>
       </div>
     `;
