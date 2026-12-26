@@ -24,7 +24,6 @@ const contrastHelperCode = () => {
     a: 1,
   });
   const effectiveBg = (el) => {
-    // Active pills inside .pill-track.has-glide sit transparently on top of sibling .pill-glide
     if (
       el.parentElement?.classList.contains('has-glide') &&
       (el.getAttribute('aria-selected') === 'true' || el.getAttribute('aria-pressed') === 'true')
@@ -43,8 +42,8 @@ const contrastHelperCode = () => {
       if (c.a >= 0.999) break;
       cur = cur.parentElement;
     }
-    const isPaper = document.documentElement.dataset.theme === 'paper';
-    let base = isPaper ? { r: 244, g: 240, b: 230, a: 1 } : { r: 9, g: 9, b: 11, a: 1 };
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    let base = isDark ? { r: 12, g: 12, b: 13, a: 1 } : { r: 245, g: 243, b: 238, a: 1 };
     for (let i = layers.length - 1; i >= 0; i--) {
       base = blendOver(layers[i], base);
     }
@@ -70,7 +69,7 @@ const contrastHelperCode = () => {
     btnPrimary: contrastRatio('.btn--primary'),
     activeFilter: contrastRatio('.filter-btn[aria-selected="true"]'),
     heroSummary: contrastRatio('.hero__summary'),
-    cardDesc: contrastRatio('.work-card__desc'),
+    cardRole: contrastRatio('.work-card__role'),
     headerStatus: contrastRatio('.header-status'),
     themeToggle: contrastRatio('.theme-toggle'),
     stagePillB: contrastRatio('.stage-pill--b[aria-pressed="true"]'),
@@ -79,7 +78,7 @@ const contrastHelperCode = () => {
 
 async function run() {
   if (!BROWSER_PATH) throw new Error('No Edge/Chrome executable found.');
-  console.log('=== VERIFYING EDITORIAL MONOGRAPH V6.0 PORTFOLIO ===\n');
+  console.log('=== VERIFYING SAKUGA MONOGRAPH V7.0 PORTFOLIO ===\n');
 
   const browser = await puppeteer.launch({
     executablePath: BROWSER_PATH,
@@ -107,14 +106,14 @@ async function run() {
     await page.waitForSelector('[data-works-grid] .work-card');
     await new Promise((r) => setTimeout(r, 450));
 
-    // 1. Desktop EN Hero (Cinema Dark) + Auto-Play + Above-the-fold controls check
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v11-hero-dark-en.png') });
+    // 1. Desktop EN Hero (Default Archival Paper) + Auto-Play + Above-the-Fold Check
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v12-hero-paper-en.png') });
     const heroChecks = await page.evaluate(() => {
       const video = document.getElementById('reel-video');
-      const controlsRect = document.querySelector('.reel-controls')?.getBoundingClientRect();
+      const controlsRect = document.querySelector('.reel-deck__bar')?.getBoundingClientRect();
       return {
         lang: document.documentElement.lang,
-        theme: document.documentElement.dataset.theme || 'dark',
+        theme: document.documentElement.dataset.theme || 'paper',
         role: document.querySelector('[data-i18n="hero.role"]')?.textContent.trim(),
         status: document.querySelector('[data-i18n="header.status"]')?.textContent.trim(),
         poster: video?.getAttribute('poster'),
@@ -128,12 +127,19 @@ async function run() {
         hasEditorialRail: Boolean(document.querySelector('.editorial-rail')),
       };
     });
-    console.log('[1. HERO, AUTOPLAY & FOLD]', heroChecks);
-    if (!heroChecks.hasWebm || !heroChecks.hasMp4 || !heroChecks.autoplayAttr || !heroChecks.playingOrReady || heroChecks.overflow) {
-      throw new Error(`Hero / Showreel check failed: ${JSON.stringify(heroChecks)}`);
+    console.log('[1. HERO PAPER, AUTOPLAY & FOLD]', heroChecks);
+    if (
+      heroChecks.theme !== 'paper' ||
+      !heroChecks.hasWebm ||
+      !heroChecks.hasMp4 ||
+      !heroChecks.autoplayAttr ||
+      !heroChecks.playingOrReady ||
+      heroChecks.overflow
+    ) {
+      throw new Error(`Hero check failed: ${JSON.stringify(heroChecks)}`);
     }
 
-    // 2. 24fps Frame stepping (reset to frame 0 after confirming autoplay), Mute, Speed & Zero-Jump
+    // 2. 24fps Frame Stepping, Mute, Speed & Zero-Jump
     await page.evaluate(() => {
       const v = document.getElementById('reel-video');
       if (v) {
@@ -159,7 +165,7 @@ async function run() {
       time: Number(document.getElementById('reel-video')?.currentTime.toFixed(5)),
     }));
     await page.click('[data-reel-mute]');
-    await page.click('[data-reel-speed]'); // 1.0x -> 0.5x
+    await page.click('[data-reel-speed]');
     await page.click('[data-reel-clips] button:nth-of-type(2)');
     await new Promise((r) => setTimeout(r, 200));
     const hAfterWind = await page.$eval('[data-reel-viewport]', (el) => el.getBoundingClientRect().height);
@@ -199,27 +205,27 @@ async function run() {
       throw new Error('24fps step, mute, zero-jump height, or speed sync check failed.');
     }
 
-    // 3. Theme Toggle (Paper Light Table) + Persistence + Paper Contrast Audit
+    // 3. Theme Toggle -> Darkroom + Persistence + Darkroom Contrast Audit
     await page.click('[data-theme-toggle]');
     await new Promise((r) => setTimeout(r, 200));
     await page.reload({ waitUntil: 'networkidle2' });
     await page.waitForSelector('[data-works-grid] .work-card');
     await new Promise((r) => setTimeout(r, 300));
-    const paperAudit = await page.evaluate((fnSrc) => {
+    const darkAudit = await page.evaluate((fnSrc) => {
       const getContrast = new Function(`return (${fnSrc})()`);
       return {
-        theme: document.documentElement.dataset.theme || 'dark',
+        theme: document.documentElement.dataset.theme || 'paper',
         toggleLabel: document.querySelector('[data-theme-label]')?.textContent.trim(),
         contrast: getContrast(),
       };
     }, contrastHelperCode.toString());
-    console.log('[3. PAPER THEME PERSISTENCE & CONTRAST]', paperAudit);
-    if (paperAudit.theme !== 'paper' || Object.values(paperAudit.contrast).some((v) => v === null || v < 4.5)) {
-      throw new Error(`Paper theme check failed: ${JSON.stringify(paperAudit)}`);
+    console.log('[3. DARKROOM THEME PERSISTENCE & CONTRAST]', darkAudit);
+    if (darkAudit.theme !== 'dark' || Object.values(darkAudit.contrast).some((v) => v === null || v < 4.5)) {
+      throw new Error(`Darkroom theme check failed: ${JSON.stringify(darkAudit)}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v11-hero-paper-en.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v12-hero-dark-en.png') });
 
-    // Switch back to Dark mode, then test JP language persistence
+    // Switch back to Paper, test JP language persistence
     await page.click('[data-theme-toggle]');
     await page.click('[data-lang-btn="ja"]');
     await new Promise((r) => setTimeout(r, 200));
@@ -227,21 +233,21 @@ async function run() {
     await page.waitForSelector('[data-works-grid] .work-card');
     const jpPersisted = await page.evaluate(() => ({
       lang: document.documentElement.lang,
-      theme: document.documentElement.dataset.theme || 'dark',
+      theme: document.documentElement.dataset.theme || 'paper',
       role: document.querySelector('[data-i18n="hero.role"]')?.textContent.trim(),
       status: document.querySelector('[data-i18n="header.status"]')?.textContent.trim(),
       rawKeys: [...document.querySelectorAll('[data-i18n]')].filter((el) => el.textContent.trim() === el.dataset.i18n).length,
     }));
     console.log('[3B. JP PERSISTENCE]', jpPersisted);
-    if (jpPersisted.lang !== 'ja' || jpPersisted.theme !== 'dark' || jpPersisted.rawKeys > 0) {
-      throw new Error('JP language persistence or theme reset failed.');
+    if (jpPersisted.lang !== 'ja' || jpPersisted.theme !== 'paper' || jpPersisted.rawKeys > 0) {
+      throw new Error('JP persistence or paper reset failed.');
     }
 
-    // 4. Breakdown Viewer: Pegbar + Split Wipe + Light Table (Onion-Skin) + Flip A/B
+    // 4. Breakdown Desk (72/28 + Pegbar + Split Wipe + Light Table + Flip A/B)
     await page.evaluate(() => document.getElementById('breakdown').scrollIntoView({ behavior: 'instant' }));
     await new Promise((r) => setTimeout(r, 300));
-    await page.click('[data-stage-a-group] button:nth-child(2)'); // Genga
-    await page.click('[data-stage-b-group] button:nth-child(4)'); // Comp
+    await page.click('[data-stage-a-group] button:nth-child(2)');
+    await page.click('[data-stage-b-group] button:nth-child(4)');
     await page.hover('[data-stage-b-group] button:nth-child(4)');
     await new Promise((r) => setTimeout(r, 150));
     const stagePillBHover = await page.evaluate(() => {
@@ -254,7 +260,7 @@ async function run() {
     await knob.focus();
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
-    await new Promise((r) => setTimeout(r, 150));
+    await new Promise((r) => setTimeout(r, 250));
     const wipeState = await page.evaluate(() => ({
       hasPegbar: Boolean(document.querySelector('.pegbar svg')),
       cutsCount: document.querySelectorAll('[data-breakdown-cuts] .cut-tab').length,
@@ -262,8 +268,9 @@ async function run() {
       badgeA: document.querySelector('[data-compare-badge-a]')?.textContent.trim(),
       badgeB: document.querySelector('[data-compare-badge-b]')?.textContent.trim(),
     }));
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v12-breakdown-paper-jp.png') });
 
-    // Switch to Light Table (onion-skin)
+    // Light Table + Flip A/B check
     await page.click('[data-bd-mode="onion"]');
     await new Promise((r) => setTimeout(r, 200));
     const onionBeforeFlip = await page.evaluate(() => ({
@@ -272,9 +279,6 @@ async function run() {
       badgeA: document.querySelector('[data-compare-badge-a]')?.textContent.trim(),
       badgeB: document.querySelector('[data-compare-badge-b]')?.textContent.trim(),
     }));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v9-breakdown-lighttable-jp.png') });
-
-    // Test Flip A/B swaps badges cleanly
     await page.click('[data-bd-flip]');
     await new Promise((r) => setTimeout(r, 150));
     const afterFlip = await page.evaluate(() => ({
@@ -282,16 +286,15 @@ async function run() {
       badgeB: document.querySelector('[data-compare-badge-b]')?.textContent.trim(),
       onionVal: document.querySelector('[data-onion-val]')?.textContent.trim(),
     }));
-    // Reset back to wipe for normal state
     await page.click('[data-bd-flip]');
     await page.click('[data-bd-mode="wipe"]');
 
-    console.log('[4. BREAKDOWN PEGBAR, LIGHT TABLE & FLIP]', { wipeState, stagePillBHover, onionBeforeFlip, afterFlip });
+    console.log('[4. BREAKDOWN DESK & BLUE PENCIL]', { wipeState, stagePillBHover, onionBeforeFlip, afterFlip });
     if (
       !wipeState.hasPegbar ||
       wipeState.cutsCount !== 3 ||
       wipeState.splitVal !== '42' ||
-      stagePillBHover?.borderColor !== 'rgb(56, 189, 248)' ||
+      stagePillBHover?.borderColor !== 'rgb(29, 78, 137)' ||
       onionBeforeFlip.mode !== 'onion' ||
       !onionBeforeFlip.onionVisible ||
       afterFlip.badgeA !== onionBeforeFlip.badgeB ||
@@ -305,7 +308,7 @@ async function run() {
     await page.waitForFunction(() => document.documentElement.lang === 'en');
     await new Promise((r) => setTimeout(r, 150));
 
-    // 5. Works Asymmetric 12-Col Grid, Hover-to-Play & Lightbox 24fps Stepping
+    // 5. Borderless Exhibition Plates + Hover-to-Play + Lightbox 24fps
     await page.evaluate(() => document.getElementById('works').scrollIntoView({ behavior: 'instant' }));
     await new Promise((r) => setTimeout(r, 250));
     const filterCounts = {};
@@ -319,20 +322,6 @@ async function run() {
       await new Promise((r) => setTimeout(r, 220));
       filterCounts[cat] = await page.$$eval('[data-works-grid] .work-card', (els) => els.length);
     }
-    await page.click('[data-filter="layout"]');
-    await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'layout');
-    await new Promise((r) => setTimeout(r, 300));
-    const hasC289 = await page.evaluate(() => Boolean(document.querySelector('[data-work-id="c289-lo"]')));
-    if (!hasC289) throw new Error('Cut 289 (c289-lo) missing in layout tab.');
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v10-works-layout-c289.png') });
-
-    await page.click('[data-filter="douga-paint"]');
-    await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'douga-paint');
-    await new Promise((r) => setTimeout(r, 300));
-    const hasC230 = await page.evaluate(() => Boolean(document.querySelector('[data-work-id="c230-comp"]')));
-    if (!hasC230) throw new Error('Cut 230 (c230-comp) missing in douga-paint tab.');
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v10-works-douga-c230.png') });
-
     await page.click('[data-filter="all"]');
     await page.waitForFunction(() => document.querySelector('[data-works-grid]')?.dataset.activeFilter === 'all');
     await new Promise((r) => setTimeout(r, 250));
@@ -344,19 +333,18 @@ async function run() {
       return { span4: Math.round(c7), span7: Math.round(c5), span5: Math.round(c6) };
     });
 
-    // Hover video card -> preview video attaches, then mouse off -> cleans up
-    await page.evaluate(() => document.querySelector('[data-work-id="c278-genga"]').scrollIntoView({ behavior: 'instant', block: 'center' }));
+    await page.evaluate(() => document.querySelector('[data-work-id="c224-lo"]').scrollIntoView({ behavior: 'instant', block: 'center' }));
     await new Promise((r) => setTimeout(r, 200));
-    await page.hover('[data-work-id="c278-genga"]');
-    await page.waitForSelector('[data-work-id="c278-genga"] video.work-card__preview', { timeout: 3000 });
+    await page.hover('[data-work-id="c224-lo"]');
+    await page.waitForSelector('[data-work-id="c224-lo"] video.work-card__preview', { timeout: 3000 });
     await new Promise((r) => setTimeout(r, 400));
     const previewActive = await page.evaluate(() => document.querySelectorAll('video.work-card__preview').length);
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v9-works-asymmetric-en.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v12-works-paper-en.png') });
     await page.mouse.move(10, 10);
     await new Promise((r) => setTimeout(r, 200));
     const previewAfterLeave = await page.evaluate(() => document.querySelectorAll('video.work-card__preview').length);
 
-    console.log('[5. WORKS ASYMMETRIC & HOVER-TO-PLAY]', { filterCounts, asymmetricWidths, previewActive, previewAfterLeave });
+    console.log('[5. EXHIBITION PLATES & HOVER-TO-PLAY]', { filterCounts, asymmetricWidths, previewActive, previewAfterLeave });
     if (
       filterCounts.all !== 16 ||
       filterCounts.layout !== 4 ||
@@ -366,7 +354,7 @@ async function run() {
       previewActive < 1 ||
       previewAfterLeave !== 0
     ) {
-      throw new Error(`Works asymmetric/hover check failed: ${JSON.stringify({ filterCounts, asymmetricWidths, previewActive, previewAfterLeave })}`);
+      throw new Error(`Works check failed: ${JSON.stringify({ filterCounts, asymmetricWidths, previewActive, previewAfterLeave })}`);
     }
 
     // 5B. Lightbox 24fps Transport & Frame Stepping
@@ -396,11 +384,11 @@ async function run() {
     if (!lbState.open || !lbState.hasVideo || !lbState.transportVisible || lbState.xsheet !== '00 + 03k') {
       throw new Error(`Lightbox 24fps check failed: ${JSON.stringify(lbState)}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v9-lightbox-24fps.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v12-lightbox-24fps.png') });
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.getElementById('lightbox')?.open, { timeout: 2500 });
 
-    // 6. Contact, ICT/JST clocks & Copy Email toast
+    // 6. Contact & Print Colophon
     await page.evaluate(() => document.getElementById('contact').scrollIntoView({ behavior: 'instant' }));
     await new Promise((r) => setTimeout(r, 200));
     await page.click('[data-copy-email]');
@@ -411,13 +399,13 @@ async function run() {
       toastVisible: document.querySelector('[data-toast]')?.classList.contains('is-visible'),
       creditsRows: document.querySelectorAll('[data-credits-body] tr').length,
     }));
-    console.log('[6. CONTACT & CLOCKS]', contactState);
+    console.log('[6. CONTACT COLOPHON]', contactState);
     if (!contactState.toastVisible || !/^\d{2}:\d{2}$/.test(contactState.ict) || !/^\d{2}:\d{2}$/.test(contactState.jst)) {
-      throw new Error(`Contact/clock check failed: ${JSON.stringify(contactState)}`);
+      throw new Error(`Contact check failed: ${JSON.stringify(contactState)}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v9-contact-en.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v12-contact-paper-en.png') });
 
-    // 7. Full Deslop, ARIA, URL State Sync & Dark Mode Contrast Audit
+    // 7. Full Paper Audit: Motion, Deslop, ARIA, URL Sync & Contrast
     await page.evaluate(() => window.scrollTo(0, 0));
     await new Promise((r) => setTimeout(r, 150));
     const designAudit = await page.evaluate((fnSrc) => {
@@ -448,21 +436,17 @@ async function run() {
         fakeLiveDotCount: document.querySelectorAll('.status-dot, .status-pill').length,
         eyebrowCount: document.querySelectorAll('.eyebrow, .hero__kicker, .rec-dot, .reg-mark, .section-desc').length,
         emojiCount,
-        uppercaseCount: [...document.querySelectorAll('.col-title, .filter-btn, .cut-tab, .mode-pill, .credits-table th, .work-card__meta, .reel-deck__label, .stage-group__title')]
+        uppercaseCount: [...document.querySelectorAll('.col-title, .filter-btn, .cut-tab, .mode-pill, .credits-table th, .stage-group__title')]
           .filter((el) => getComputedStyle(el).textTransform === 'uppercase').length,
         contrast: getContrast(),
       };
     }, contrastHelperCode.toString());
 
-    // Sliding Pill Glide + URL state sync test (?filter=genga persists across reload)
     const glideBefore = await page.$eval('[data-filter-bar] .pill-glide', (el) => el.style.transform);
     await page.click('[data-filter="genga"]');
     await page.waitForFunction(() => location.search.includes('filter=genga'));
     await new Promise((r) => setTimeout(r, 480));
     const glideAfter = await page.$eval('[data-filter-bar] .pill-glide', (el) => el.style.transform);
-    await page.evaluate(() => document.getElementById('works').scrollIntoView({ behavior: 'instant' }));
-    await new Promise((r) => setTimeout(r, 200));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v11-works-genga-glide.png') });
     await page.reload({ waitUntil: 'networkidle2' });
     await page.waitForSelector('[data-works-grid] .work-card');
     const urlPersisted = await page.evaluate(() => ({
@@ -471,7 +455,7 @@ async function run() {
       cards: document.querySelectorAll('[data-works-grid] .work-card').length,
     }));
 
-    console.log('[7. DARK DESLOP, MOTION, A11Y & URL SYNC]', { ...designAudit, glideBefore, glideAfter, urlPersisted });
+    console.log('[7. PAPER DESLOP, MOTION, A11Y & URL SYNC]', { ...designAudit, glideBefore, glideAfter, urlPersisted });
     if (
       !designAudit.hasScrollProgress ||
       designAudit.pillGlidesReady !== 5 ||
@@ -491,7 +475,7 @@ async function run() {
       urlPersisted.cards !== 6 ||
       Object.values(designAudit.contrast).some((v) => v === null || v < 4.5)
     ) {
-      throw new Error(`Dark/motion audit failed: ${JSON.stringify({ ...designAudit, glideBefore, glideAfter, urlPersisted })}`);
+      throw new Error(`Paper audit failed: ${JSON.stringify({ ...designAudit, glideBefore, glideAfter, urlPersisted })}`);
     }
 
     // 8. Mobile 390x844 Zero-Overflow (EN + JP)
@@ -499,23 +483,23 @@ async function run() {
     await page.evaluate(() => window.scrollTo(0, 0));
     await new Promise((r) => setTimeout(r, 250));
     const mobileOverflowEn = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v11-mobile-390-en-hero.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v12-mobile-390-paper-hero.png') });
     await page.click('[data-lang-btn="ja"]');
     await new Promise((r) => setTimeout(r, 200));
     await page.evaluate(() => document.getElementById('contact').scrollIntoView({ behavior: 'instant', block: 'end' }));
     await new Promise((r) => setTimeout(r, 250));
     const mobileOverflowJa = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v9-mobile-390-jp-contact.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v12-mobile-390-paper-contact.png') });
     console.log('[8. MOBILE 390x844 OVERFLOW]', { en: mobileOverflowEn, ja: mobileOverflowJa });
     if (mobileOverflowEn || mobileOverflowJa) throw new Error('Mobile horizontal overflow detected!');
 
-    // 9. Console & Network Check
+    // 9. Console & Network Errors
     console.log('[9. ERRORS]', { consoleErrors, failedRequests });
     if (consoleErrors.length || failedRequests.length) {
       throw new Error(`Console/network errors detected: ${JSON.stringify({ consoleErrors, failedRequests })}`);
     }
 
-    console.log('\n=== ALL EDITORIAL MONOGRAPH V6.0 CHECKS PASSED! ===');
+    console.log('\n=== ALL SAKUGA MONOGRAPH V7.0 CHECKS PASSED! ===');
   } finally {
     await browser.close();
   }

@@ -6,7 +6,7 @@
   <title>Phat Tran (RiSH) — Layout / Genga / Douga &amp; Shiage | 2D Anime Portfolio</title>
   <meta name="description" content="Portfolio of Phat Tran (RiSH), a 2D anime artist covering Layout (LO), Key Animation (Genga), In-between (Douga), and Digital Paint (Shiage) with Clip Studio Paint EX, RETAS PaintMan, and After Effects.">
   <meta name="author" content="Phat Tran (RiSH)">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#f5f3ee">
   <link rel="canonical" href="https://rishachi.github.io/">
 
   <!-- Open Graph / Twitter -->
@@ -27,15 +27,15 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Fonts: Archivo (Latin) + Noto Sans JP (Japanese) + JetBrains Mono (Timecodes/IDs) -->
+  <!-- Editorial Japanese Print Typography: Instrument Serif + Shippori Mincho + Plus Jakarta Sans + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700;800&display=swap">
 
   <!-- Preload LCP showreel poster -->
   <link rel="preload" as="image" href="assets/img/golden-hour-poster.webp" fetchpriority="high">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=6.2">
+  <link rel="stylesheet" href="assets/css/style.css?v=7.0">
 
   <script>
     try {
@@ -44,10 +44,10 @@
         document.documentElement.lang = savedLang;
       }
       var savedTheme = localStorage.getItem('rish:theme');
-      if (savedTheme === 'paper') {
-        document.documentElement.dataset.theme = 'paper';
+      if (savedTheme === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
         var tc = document.querySelector('meta[name="theme-color"]');
-        if (tc) tc.setAttribute('content', '#f4f0e6');
+        if (tc) tc.setAttribute('content', '#0c0c0d');
       }
     } catch (e) {}
   </script>
@@ -77,7 +77,7 @@
   <div class="scroll-progress" aria-hidden="true"></div>
   <div class="editorial-rail" aria-hidden="true" lang="ja">作画ポートフォリオ — 24FPS</div>
 
-  <!-- ============ HEADER ============ -->
+  <!-- ============ MASTHEAD HEADER ============ -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#hero" aria-label="RiSH Portfolio Home">
@@ -102,7 +102,7 @@
           aria-label="Switch color theme"
           data-i18n-attr="aria-label:header.themeAria"
         >
-          <span data-theme-label data-i18n="header.themePaper">Paper</span>
+          <span data-theme-label data-i18n="header.themeDark">Dark</span>
         </button>
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" data-lang-btn="en" aria-pressed="true" lang="en">EN</button>
@@ -113,39 +113,39 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- ============ HERO & 24FPS SHOWREEL ============ -->
+    <!-- ============ HERO MASTHEAD & FRAMELESS SHOWREEL PLATE ============ -->
     <section class="hero" id="hero">
       <div class="container">
-        <div class="hero-top">
-          <div>
-            <h1 class="hero__name">
-              <span data-i18n="hero.name">Phat Tran</span>
-              <span class="alias" data-i18n="hero.alias">RiSH</span>
-            </h1>
+        <div class="hero-masthead">
+          <h1 class="hero__name">
+            <span data-i18n="hero.name">Phat Tran</span>
+            <em class="alias" data-i18n="hero.alias">RiSH</em>
+          </h1>
+
+          <div class="hero-masthead__meta">
             <p class="hero__role">
               <span data-i18n="hero.role">Layout / Genga / Douga &amp; Shiage</span>
               <span class="hero__role-sub" data-i18n="hero.roleSub" lang="ja">レイアウト・原画・動画仕上げ</span>
             </p>
-          </div>
-
-          <div class="hero-right">
             <p class="hero__summary" data-i18n="hero.summary">
               2D anime cuts in Clip Studio Paint EX and RETAS PaintMan. Open for paid trials and remote work.
             </p>
-
             <div class="hero__cta">
               <a class="btn btn--primary" href="#breakdown" data-i18n="hero.ctaBreakdown">View Breakdown</a>
-              <a class="btn btn--ghost" href="#contact" data-i18n="hero.ctaContact">Contact</a>
+              <a class="hero__text-link" href="#contact" data-i18n="hero.ctaContact">Contact</a>
               <a class="hero__x-link" href="https://x.com/Ri_Shachi" target="_blank" rel="noopener">@Ri_Shachi on X <span class="link-arrow" aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
 
-        <!-- Lightweight 24fps Showreel Deck -->
-        <div class="reel-deck" data-reel-deck>
-          <div class="reel-deck__top">
-            <span class="reel-deck__label" data-i18n="player.title">Showreel</span>
+        <!-- Frameless Screening Plate -->
+        <div class="reel-stage" data-reel-deck>
+          <div class="reel-stage__top">
+            <span class="reel-stage__label sr-only" data-i18n="player.title">Showreel</span>
             <div class="reel-clips" role="group" aria-label="Showreel clips" data-reel-clips></div>
+            <a class="reel-deck__yt" href="https://www.youtube.com/watch?v=dxZP3VsqWcM" target="_blank" rel="noopener">
+              <span data-i18n="player.youtubeFallback">Full Reel on YouTube</span> <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
 
           <div class="reel-viewport" data-reel-viewport>
@@ -165,164 +165,153 @@
             </video>
           </div>
 
-          <div class="reel-controls" role="toolbar" aria-label="Showreel playback controls">
-            <div class="transport">
-              <button class="ctrl-btn" type="button" data-reel-prev aria-label="Previous frame (1/24s)" title="Prev Frame [,]">
-                <span aria-hidden="true">‹</span>
-                <span class="ctrl-btn__text" data-i18n="player.prevFrame">Prev Frame</span>
-              </button>
-              <button class="ctrl-btn ctrl-btn--play" type="button" data-reel-play aria-pressed="false" aria-label="Play">
-                <span data-reel-play-label>▶</span>
-              </button>
-              <button class="ctrl-btn" type="button" data-reel-next aria-label="Next frame (1/24s)" title="Next Frame [.]">
-                <span class="ctrl-btn__text" data-i18n="player.nextFrame">Next Frame</span>
-                <span aria-hidden="true">›</span>
-              </button>
-            </div>
+          <div class="reel-deck__bar" role="toolbar" aria-label="Showreel playback controls">
+            <input class="scrub reel-scrub" type="range" min="1" max="84" step="1" value="1" data-reel-scrub aria-label="Frame scrubber">
+            <div class="reel-controls">
+              <div class="transport">
+                <button class="ctrl-btn" type="button" data-reel-prev aria-label="Previous frame (1/24s)" title="Prev Frame [,]">
+                  <span aria-hidden="true">‹</span>
+                  <span class="ctrl-btn__text" data-i18n="player.prevFrame">Prev Frame</span>
+                </button>
+                <button class="ctrl-btn ctrl-btn--play" type="button" data-reel-play aria-pressed="false" aria-label="Play">
+                  <span data-reel-play-label>▶</span>
+                </button>
+                <button class="ctrl-btn" type="button" data-reel-next aria-label="Next frame (1/24s)" title="Next Frame [.]">
+                  <span class="ctrl-btn__text" data-i18n="player.nextFrame">Next Frame</span>
+                  <span aria-hidden="true">›</span>
+                </button>
+              </div>
 
-            <div class="timeline-box">
-              <input class="scrub" type="range" min="1" max="84" step="1" value="1" data-reel-scrub aria-label="Frame scrubber">
-              <div class="timecode-row">
+              <div class="timecode-row reel-timecode">
                 <span class="timecode-xsheet" data-reel-xsheet>00 + 01k</span>
                 <span data-reel-frames>F 001 / 084 (24fps)</span>
+                <span class="reel-hint" data-i18n="player.hint">Space plays, comma and period step frames</span>
+              </div>
+
+              <div class="reel-extras">
+                <button class="ctrl-btn" type="button" data-reel-speed aria-pressed="false" title="Toggle 0.5x slow motion">1.0x</button>
+                <button class="ctrl-btn" type="button" data-reel-mute aria-pressed="true">
+                  <span data-reel-mute-label data-i18n="player.unmute">Unmute</span>
+                </button>
               </div>
             </div>
-
-            <div class="reel-extras">
-              <button class="ctrl-btn ctrl-btn--toggle" type="button" data-reel-speed aria-pressed="false" title="Toggle 0.5x slow motion">1.0x</button>
-              <button class="ctrl-btn" type="button" data-reel-mute aria-pressed="true">
-                <span data-reel-mute-label data-i18n="player.unmute">Unmute</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="reel-deck__foot">
-            <span data-i18n="player.hint">Space plays, comma and period step frames</span>
-            <a class="reel-deck__yt" href="https://www.youtube.com/watch?v=dxZP3VsqWcM" target="_blank" rel="noopener">
-              <span data-i18n="player.youtubeFallback">Full Reel on YouTube</span> <span class="link-arrow" aria-hidden="true">↗</span>
-            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ INTERACTIVE BREAKDOWN VIEWER ============ -->
+    <!-- ============ CUT BREAKDOWN (72% LIGHT TABLE / 28% CUT-BAG LEDGER) ============ -->
     <section class="section" id="breakdown" aria-labelledby="breakdown-title">
       <div class="container">
-        <header class="section-head">
-          <div class="section-head__meta">
-            <h2 class="section-title" id="breakdown-title" data-i18n="breakdown.title">Cut Breakdown</h2>
-          </div>
-        </header>
-
-        <div class="breakdown-shell" data-breakdown>
-          <div class="breakdown-cuts">
-            <div class="breakdown-cuts__left">
-              <span class="breakdown-cuts__label" data-i18n="breakdown.cutLabel">Select Cut</span>
-              <div class="stage-pills" role="tablist" aria-label="Select cut" data-breakdown-cuts></div>
-            </div>
+        <header class="section-head section-head--split">
+          <h2 class="section-title" id="breakdown-title" data-i18n="breakdown.title">Cut Breakdown</h2>
+          <div class="breakdown-toolbar">
+            <span class="sr-only" data-i18n="breakdown.cutLabel">Select Cut</span>
+            <div class="stage-pills cut-tabs" role="tablist" aria-label="Select cut" data-breakdown-cuts></div>
             <div class="breakdown-modes" role="group" aria-label="Comparison mode">
               <button class="mode-pill" type="button" data-bd-mode="wipe" aria-pressed="true" data-i18n="breakdown.modeWipe">Split Wipe</button>
               <button class="mode-pill" type="button" data-bd-mode="onion" aria-pressed="false" data-i18n="breakdown.modeOnion">Light Table</button>
               <button class="mode-pill mode-pill--flip" type="button" data-bd-flip title="Flip A/B [F]" data-i18n="breakdown.flip">Flip A/B</button>
             </div>
           </div>
+        </header>
 
-          <div class="stage-selectors">
-            <div class="stage-group">
-              <span class="stage-group__title" data-i18n="breakdown.layerA">Before (Left)</span>
-              <div class="stage-pills" role="group" aria-label="Left stage" data-stage-a-group></div>
-            </div>
-
-            <div class="stage-group">
-              <span class="stage-group__title" data-i18n="breakdown.layerB">After (Right)</span>
-              <div class="stage-pills" role="group" aria-label="Right stage" data-stage-b-group></div>
-            </div>
-          </div>
-
-          <div class="onion-bar" data-onion-bar hidden>
-            <label class="onion-bar__label" for="onion-range" data-i18n="breakdown.opacityLabel">Layer Opacity</label>
-            <input id="onion-range" class="scrub onion-bar__range" type="range" min="0" max="100" step="1" value="50" data-onion-range aria-label="Top layer opacity" data-i18n-attr="aria-label:breakdown.opacityAria">
-            <span class="onion-bar__val" data-onion-val>50%</span>
-          </div>
-
-          <div class="compare-frame">
-            <div class="pegbar" aria-hidden="true">
-              <svg viewBox="0 0 360 18" width="360" height="18" fill="none">
-                <rect x="34" y="5" width="44" height="8" rx="4" stroke="currentColor" stroke-width="1.2"/>
-                <circle cx="180" cy="9" r="4.5" stroke="currentColor" stroke-width="1.2"/>
-                <rect x="282" y="5" width="44" height="8" rx="4" stroke="currentColor" stroke-width="1.2"/>
-              </svg>
-            </div>
-            <div class="compare-stage" data-compare-stage data-mode="wipe" style="--split: 50%; --onion-opacity: 0.5; --cut-ratio: 1400 / 933; --cut-ratio-num: 1.5005;">
-              <div class="compare-layer compare-layer--b">
-                <img data-compare-img-b alt="" width="1400" height="933" loading="lazy" decoding="async">
+        <div class="breakdown-desk" data-breakdown>
+          <div class="breakdown-canvas-col">
+            <div class="compare-frame">
+              <div class="pegbar" aria-hidden="true">
+                <svg viewBox="0 0 360 18" width="360" height="18" fill="none">
+                  <rect x="34" y="5" width="44" height="8" rx="4" stroke="currentColor" stroke-width="1.2"/>
+                  <circle cx="180" cy="9" r="4.5" stroke="currentColor" stroke-width="1.2"/>
+                  <rect x="282" y="5" width="44" height="8" rx="4" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
               </div>
-              <div class="compare-layer compare-layer--a">
-                <img data-compare-img-a alt="" width="1400" height="933" loading="lazy" decoding="async">
-              </div>
+              <div class="compare-stage" data-compare-stage data-mode="wipe" style="--split: 50%; --onion-opacity: 0.5; --cut-ratio: 1400 / 933; --cut-ratio-num: 1.5005;">
+                <div class="compare-layer compare-layer--b">
+                  <img data-compare-img-b alt="" width="1400" height="933" loading="lazy" decoding="async">
+                </div>
+                <div class="compare-layer compare-layer--a">
+                  <img data-compare-img-a alt="" width="1400" height="933" loading="lazy" decoding="async">
+                </div>
 
-              <div class="compare-handle" aria-hidden="false">
-                <div
-                  class="compare-knob"
-                  role="slider"
-                  tabindex="0"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  aria-valuenow="50"
-                  aria-label="Before and after stage comparison slider"
-                  data-i18n-attr="aria-label:breakdown.sliderAria"
-                  data-compare-knob
-                >⇆</div>
-              </div>
+                <div class="compare-handle" aria-hidden="false">
+                  <div
+                    class="compare-knob"
+                    role="slider"
+                    tabindex="0"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="50"
+                    aria-label="Before and after stage comparison slider"
+                    data-i18n-attr="aria-label:breakdown.sliderAria"
+                    data-compare-knob
+                  >⇆</div>
+                </div>
 
-              <span class="compare-badge compare-badge--a" data-compare-badge-a>Layout (LO)</span>
-              <span class="compare-badge compare-badge--b" data-compare-badge-b>Comp (撮影)</span>
+                <span class="compare-badge compare-badge--a" data-compare-badge-a>Layout (LO)</span>
+                <span class="compare-badge compare-badge--b" data-compare-badge-b>Comp (撮影)</span>
+              </div>
+            </div>
+
+            <div class="onion-bar" data-onion-bar hidden>
+              <label class="onion-bar__label" for="onion-range" data-i18n="breakdown.opacityLabel">Layer Opacity</label>
+              <input id="onion-range" class="scrub onion-bar__range" type="range" min="0" max="100" step="1" value="50" data-onion-range aria-label="Top layer opacity" data-i18n-attr="aria-label:breakdown.opacityAria">
+              <span class="onion-bar__val" data-onion-val>50%</span>
+            </div>
+
+            <div class="stage-selectors">
+              <div class="stage-group">
+                <span class="stage-group__title" data-i18n="breakdown.layerA">Before (Left)</span>
+                <div class="stage-pills" role="group" aria-label="Left stage" data-stage-a-group></div>
+              </div>
+              <div class="stage-group">
+                <span class="stage-group__title" data-i18n="breakdown.layerB">After (Right)</span>
+                <div class="stage-pills" role="group" aria-label="Right stage" data-stage-b-group></div>
+              </div>
             </div>
           </div>
 
-          <dl class="breakdown-specs">
-            <div class="spec-cell">
-              <dt data-i18n="breakdown.specFps">Frame Rate</dt>
-              <dd data-bd-fps>—</dd>
-            </div>
-            <div class="spec-cell">
-              <dt data-i18n="breakdown.specCels">Cel Layers</dt>
-              <dd data-bd-cels>—</dd>
-            </div>
-            <div class="spec-cell">
-              <dt data-i18n="breakdown.specDuration">Duration</dt>
-              <dd data-bd-duration>—</dd>
-            </div>
-            <div class="spec-cell">
-              <dt data-i18n="breakdown.specTools">Tools</dt>
-              <dd data-bd-tools>—</dd>
-            </div>
-          </dl>
+          <aside class="breakdown-ledger" aria-label="Cut specification sheet">
+            <dl class="breakdown-specs">
+              <div class="spec-cell">
+                <dt data-i18n="breakdown.specFps">Frame Rate</dt>
+                <dd data-bd-fps>—</dd>
+              </div>
+              <div class="spec-cell">
+                <dt data-i18n="breakdown.specCels">Cel Layers</dt>
+                <dd data-bd-cels>—</dd>
+              </div>
+              <div class="spec-cell">
+                <dt data-i18n="breakdown.specDuration">Duration</dt>
+                <dd data-bd-duration>—</dd>
+              </div>
+              <div class="spec-cell">
+                <dt data-i18n="breakdown.specTools">Tools</dt>
+                <dd data-bd-tools>—</dd>
+              </div>
+            </dl>
 
-          <div class="breakdown-note">
-            <strong data-i18n="breakdown.specNote">Camera / Timing Notes</strong>
-            <span data-bd-note>—</span>
-          </div>
+            <div class="breakdown-note">
+              <strong data-i18n="breakdown.specNote">Camera / Timing Notes</strong>
+              <span data-bd-note>—</span>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- ============ SELECTED WORKS ============ -->
+    <!-- ============ SELECTED WORKS (BORDERLESS EXHIBITION PLATES) ============ -->
     <section class="section works-section" id="works" aria-labelledby="works-title">
       <div class="container">
-        <header class="section-head">
-          <div class="section-head__meta">
-            <h2 class="section-title" id="works-title" data-i18n="works.title">Selected Works</h2>
+        <header class="section-head section-head--split">
+          <h2 class="section-title" id="works-title" data-i18n="works.title">Selected Works</h2>
+          <div class="filter-bar" role="tablist" aria-label="Filter works by role" data-filter-bar>
+            <button class="filter-btn" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="works.filter.all">All</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="layout" data-i18n="works.filter.layout">Layout</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="genga" data-i18n="works.filter.genga">Genga</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="douga-paint" data-i18n="works.filter.douga-paint">Douga / Paint</button>
           </div>
         </header>
-
-        <div class="filter-bar" role="tablist" aria-label="Filter works by role" data-filter-bar>
-          <button class="filter-btn" type="button" role="tab" aria-selected="true" data-filter="all" data-i18n="works.filter.all">All</button>
-          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="layout" data-i18n="works.filter.layout">Layout</button>
-          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="genga" data-i18n="works.filter.genga">Genga</button>
-          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="douga-paint" data-i18n="works.filter.douga-paint">Douga / Paint</button>
-        </div>
 
         <div class="works-grid" data-works-grid aria-busy="true">
           <div class="works-skeleton" aria-hidden="true"></div>
@@ -330,29 +319,26 @@
       </div>
     </section>
 
-    <!-- ============ CONTACT & QUICK SPEC ============ -->
+    <!-- ============ CONTACT & PRINT COLOPHON ============ -->
     <section class="section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <header class="section-head">
-          <div class="section-head__meta">
-            <h2 class="section-title" id="contact-title" data-i18n="contact.title">Get in touch</h2>
+        <div class="contact-hero-row">
+          <h2 class="section-title" id="contact-title" data-i18n="contact.title">Get in touch</h2>
+          <div class="email-box">
+            <a class="email-link" href="mailto:rikun113@gmail.com" data-meta-email>rikun113@gmail.com</a>
+            <button class="btn btn--primary" type="button" data-copy-email data-i18n="contact.copyEmail">Copy Email</button>
           </div>
-        </header>
+        </div>
 
         <div class="contact-grid">
           <div class="contact-col">
             <h3 class="col-title" data-i18n="contact.emailLabel">Direct Email</h3>
-            <div class="email-box">
-              <a class="email-link" href="mailto:rikun113@gmail.com" data-meta-email>rikun113@gmail.com</a>
-              <button class="btn btn--primary" type="button" data-copy-email data-i18n="contact.copyEmail">Copy Email</button>
-            </div>
-
             <div class="contact-links">
-              <a class="contact-tile" href="https://x.com/Ri_Shachi" target="_blank" rel="noopener" data-meta-x>
+              <a class="contact-row-link" href="https://x.com/Ri_Shachi" target="_blank" rel="noopener" data-meta-x>
                 <small data-i18n="contact.xLabel">X (Direct DM)</small>
                 <strong>@Ri_Shachi <span class="link-arrow" aria-hidden="true">↗</span></strong>
               </a>
-              <a class="contact-tile" href="https://www.pixiv.net/en/users/26900996" target="_blank" rel="noopener" data-meta-pixiv>
+              <a class="contact-row-link" href="https://www.pixiv.net/en/users/26900996" target="_blank" rel="noopener" data-meta-pixiv>
                 <small data-i18n="contact.pixivLabel">Pixiv Archive</small>
                 <strong>pixiv/26900996 <span class="link-arrow" aria-hidden="true">↗</span></strong>
               </a>
@@ -492,6 +478,6 @@
 
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-  <script type="module" src="assets/js/app.js?v=6.2"></script>
+  <script type="module" src="assets/js/app.js?v=7.0"></script>
 </body>
 </html>
