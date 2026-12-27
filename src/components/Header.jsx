@@ -44,7 +44,7 @@ export default function Header({ t, lang, setLang, theme, toggleTheme }) {
         <a href="#hero" aria-label="RiSH Portfolio Home" className="coarse-target inline-flex min-h-[32px] shrink-0 items-center gap-2.5">
           <span
             aria-hidden="true"
-            className="grid h-6 w-6 place-items-center bg-[var(--signal)] font-[var(--f-jp)] text-[0.8rem] font-black leading-none text-white"
+            className="chamfer-sm grid h-6 w-6 place-items-center bg-[var(--acid)] font-[var(--f-jp)] text-[0.8rem] font-black leading-none text-[#08090b]"
           >
             八
           </span>
@@ -67,7 +67,7 @@ export default function Header({ t, lang, setLang, theme, toggleTheme }) {
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-[-1px] left-3 right-3 h-[2px] bg-[var(--signal)]"
+                    className="absolute bottom-[-1px] left-3 right-3 h-[2px] bg-[var(--acid)]"
                   />
                 )}
               </a>

@@ -150,12 +150,17 @@ export default function WorksArchive({
     <section id="works" aria-labelledby="works-title" className="border-t border-[var(--line)]">
       <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <h2
-            id="works-title"
-            className="font-display m-0 text-[clamp(2rem,4vw,3.4rem)] font-black leading-[0.95] tracking-[-0.04em]"
-          >
-            {t('works.title')}
-          </h2>
+          <div>
+            <span className="font-mono-num mb-1 block text-[0.68rem] font-bold tracking-[0.14em] text-[var(--acid-text)]">
+              004 // ARCHIVE
+            </span>
+            <h2
+              id="works-title"
+              className="font-display m-0 text-[clamp(2rem,4vw,3.4rem)] font-black leading-[0.95] tracking-[-0.04em]"
+            >
+              {t('works.title')}
+            </h2>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <Tabs value={activeFilter} onValueChange={setActiveFilter}>
@@ -230,7 +235,7 @@ export default function WorksArchive({
               }}
               onFocus={() => setHoveredItem(item)}
               onBlur={() => setHoveredItem(null)}
-              className="work-row group grid w-full grid-cols-[44px_minmax(0,1fr)_190px_165px_84px_24px] items-center gap-4 border-b border-[var(--line)] py-5 text-left transition-opacity duration-200 hover:bg-[var(--bg-elevated)]"
+              className="work-row group grid w-full grid-cols-[44px_minmax(0,1fr)_190px_165px_84px_24px] items-center gap-4 border-b border-[var(--line)] px-2 py-5 text-left transition-all duration-200 hover:border-[var(--acid)] hover:bg-[var(--acid-soft)]"
             >
               <span className="font-mono-num text-[0.78rem] text-[var(--ink-muted)]">
                 {String(idx + 1).padStart(2, '0')}
@@ -246,7 +251,7 @@ export default function WorksArchive({
               </span>
               <span className="font-mono-num flex items-center justify-end gap-2 text-[0.74rem] text-[var(--ink-muted)]">
                 {item.type === 'video' && (
-                  <span className="font-semibold text-[var(--signal)]">▶ 24</span>
+                  <span className="font-semibold text-[var(--acid-text)]">▶ 24</span>
                 )}
                 <span>{item.year}</span>
               </span>

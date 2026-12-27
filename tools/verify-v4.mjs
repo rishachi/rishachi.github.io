@@ -33,7 +33,7 @@ const contrastHelperCode = () => {
       cur = cur.parentElement;
     }
     const isLight = document.documentElement.dataset.theme === 'light';
-    let base = isLight ? { r: 255, g: 255, b: 255, a: 1 } : { r: 5, g: 5, b: 5, a: 1 };
+    let base = isLight ? { r: 247, g: 248, b: 245, a: 1 } : { r: 8, g: 9, b: 11, a: 1 };
     for (let i = layers.length - 1; i >= 0; i--) {
       base = blendOver(layers[i], base);
     }
@@ -96,7 +96,7 @@ async function run() {
     await new Promise((r) => setTimeout(r, 450));
 
     // 1. Hero Brutalist Dark + Autoplay + Above-the-fold Check
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v13-hero-brutalist-dark.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v14-hero-cyber-acid.png') });
     const heroChecks = await page.evaluate(() => {
       const video = document.getElementById('reel-video');
       const controlsRect = document.querySelector('.reel-deck__bar')?.getBoundingClientRect();
@@ -107,12 +107,13 @@ async function run() {
         playingOrReady: Boolean(video && (!video.paused || video.readyState >= 2)),
         hasWebm: Boolean(video?.querySelector('source[type="video/webm"]')),
         hasMp4: Boolean(video?.querySelector('source[type="video/mp4"]')),
+        collageShards: document.querySelectorAll('[data-collage-shard]').length,
         controlsBottom: controlsRect ? Math.round(controlsRect.bottom) : null,
         overflow: document.documentElement.scrollWidth > window.innerWidth,
       };
     });
-    console.log('[1. HERO BRUTALIST DARK]', heroChecks);
-    if (heroChecks.theme !== 'dark' || !heroChecks.playingOrReady || !heroChecks.hasWebm || !heroChecks.hasMp4 || heroChecks.overflow) {
+    console.log('[1. HERO CYBER-ACID DARK]', heroChecks);
+    if (heroChecks.theme !== 'dark' || !heroChecks.playingOrReady || !heroChecks.hasWebm || !heroChecks.hasMp4 || heroChecks.collageShards !== 4 || heroChecks.overflow) {
       throw new Error(`Hero check failed: ${JSON.stringify(heroChecks)}`);
     }
 
@@ -164,7 +165,7 @@ async function run() {
     if (lightAudit.theme !== 'light' || Object.values(lightAudit.contrast).some((v) => v === null || v < 4.5)) {
       throw new Error(`White theme check failed: ${JSON.stringify(lightAudit)}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v13-hero-brutalist-white.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v14-hero-invert-white.png') });
 
     // Switch back to Dark & test Multi-Plane 3D Exploded Camera (Cut 230)
     await page.click('[data-theme-toggle]');
@@ -179,7 +180,7 @@ async function run() {
     if (mpCount !== 5 || mpExploded !== 'true') {
       throw new Error(`Multi-plane check failed: ${JSON.stringify({ mpCount, mpExploded })}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v13-multiplane-3d-exploded.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v14-multiplane-3d-exploded.png') });
 
     // 4. JP Mode + Cut Breakdown Desk (Pegbar + Split Wipe + Light Table + Flip A/B)
     await page.click('[data-lang-btn="ja"]');
@@ -198,7 +199,7 @@ async function run() {
       cutsCount: document.querySelectorAll('[data-breakdown-cuts] [role="tab"]').length,
       splitVal: document.querySelector('[data-compare-knob]')?.getAttribute('aria-valuenow'),
     }));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v13-breakdown-jp.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v14-breakdown-jp.png') });
     await page.click('[data-bd-mode="onion"]');
     await new Promise((r) => setTimeout(r, 150));
     const onionOk = await page.evaluate(() => Boolean(document.querySelector('[data-onion-bar]')));
@@ -241,7 +242,7 @@ async function run() {
     await page.waitForSelector('[data-floating-preview] video', { timeout: 3000 });
     await new Promise((r) => setTimeout(r, 450));
     const floatVisible = await page.evaluate(() => Boolean(document.querySelector('[data-floating-preview] video')));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v13-works-index-floating.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v14-works-index-floating.png') });
     await page.mouse.move(10, 10);
     await new Promise((r) => setTimeout(r, 200));
     const floatGone = await page.evaluate(() => !document.querySelector('[data-floating-preview]'));
@@ -249,7 +250,7 @@ async function run() {
     // Toggle Grid View & capture asymmetric grid
     await page.click('[data-view-btn="grid"]');
     await new Promise((r) => setTimeout(r, 250));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v13-works-grid.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v14-works-grid.png') });
     console.log('[5. DIRECTOR CUT INDEX & FLOATING PREVIEW]', { filterCounts, floatVisible, floatGone });
     if (
       filterCounts.all !== 16 ||
@@ -275,7 +276,7 @@ async function run() {
     await page.keyboard.press('Period');
     await new Promise((r) => setTimeout(r, 200));
     const lbXsheet = await page.$eval('[data-lb-xsheet]', (el) => el.textContent.trim());
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v13-lightbox-24fps.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v14-lightbox-24fps.png') });
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.querySelector('[data-lightbox]'), { timeout: 2500 });
     console.log('[5B. RADIX LIGHTBOX 24FPS]', { lbXsheet });
@@ -293,7 +294,7 @@ async function run() {
       creditsRows: document.querySelectorAll('[data-credits-body] tr').length,
     }));
     console.log('[6. CONTACT]', contactState);
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v13-contact-brutalist.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v14-contact-cyber.png') });
 
     // 7. Full Dark Contrast, ARIA, URL Sync & Errors
     const darkAudit = await page.evaluate((fnSrc) => {
@@ -324,10 +325,10 @@ async function run() {
     await page.waitForSelector('[data-works-grid] [data-work-id]');
     await new Promise((r) => setTimeout(r, 300));
     const mobileOverflowEn = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v13-mobile-390-hero.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v14-mobile-390-hero.png') });
     await page.evaluate(() => document.getElementById('works').scrollIntoView({ behavior: 'instant' }));
     await new Promise((r) => setTimeout(r, 250));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v13-mobile-390-works.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v14-mobile-390-works.png') });
     console.log('[8. MOBILE 390x844 OVERFLOW]', { en: mobileOverflowEn });
     if (mobileOverflowEn) throw new Error('Mobile horizontal overflow detected!');
 

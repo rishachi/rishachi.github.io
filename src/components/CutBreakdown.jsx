@@ -103,12 +103,17 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
     <section id="breakdown" aria-labelledby="breakdown-title" className="border-t border-[var(--line)]">
       <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <h2
-            id="breakdown-title"
-            className="font-display m-0 text-[clamp(2rem,4vw,3.4rem)] font-black leading-[0.95] tracking-[-0.04em]"
-          >
-            {t('breakdown.title')}
-          </h2>
+          <div>
+            <span className="font-mono-num mb-1 block text-[0.68rem] font-bold tracking-[0.14em] text-[var(--acid-text)]">
+              003 // PIPELINE
+            </span>
+            <h2
+              id="breakdown-title"
+              className="font-display m-0 text-[clamp(2rem,4vw,3.4rem)] font-black leading-[0.95] tracking-[-0.04em]"
+            >
+              {t('breakdown.title')}
+            </h2>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <Tabs value={cut.id} onValueChange={setActiveCutId}>
@@ -260,7 +265,7 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
 
                 <span
                   data-compare-badge-a
-                  className="pointer-events-none absolute bottom-2.5 left-2.5 z-[3] bg-[var(--signal)] px-2.5 py-1 text-[0.72rem] font-bold text-white"
+                  className="pointer-events-none absolute bottom-2.5 left-2.5 z-[3] bg-[var(--acid)] px-2.5 py-1 text-[0.72rem] font-bold text-[#08090b]"
                 >
                   {t(`breakdown.stage.${stageA}`)}
                 </span>
@@ -313,9 +318,9 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
                         aria-pressed={active}
                         onClick={() => setStageA(key)}
                         className={cn(
-                          'coarse-target inline-flex min-h-[32px] items-center border px-2.5 text-[0.76rem] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-35',
+                          'coarse-target inline-flex min-h-[32px] items-center border px-2.5 text-[0.76rem] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-35',
                           active
-                            ? 'border-[var(--signal)] bg-[var(--signal)] text-white'
+                            ? 'border-[var(--acid)] bg-[var(--acid)] text-[#08090b]'
                             : 'border-[var(--line)] text-[var(--ink-muted)] hover:border-[var(--line-strong)] hover:text-[var(--ink)]'
                         )}
                       >

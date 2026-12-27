@@ -1,27 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #050505;
-  --bg-elevated: #0d0d0f;
-  --bg-subtle: #16161a;
+  /* Default: Cyber-Acid SYSTEM Obsidian + Acid-Lime (#83E83C) */
+  --bg: #08090b;
+  --bg-elevated: #111316;
+  --bg-subtle: #181b20;
   --ink: #ffffff;
-  --ink-soft: #d4d4d8;
-  --ink-muted: #9a9aa3;
+  --ink-soft: #d7dbe0;
+  --ink-muted: #a1a6ae;
   --line: rgba(255, 255, 255, 0.16);
-  --line-strong: rgba(255, 255, 255, 0.44);
-  --header-bg: rgba(5, 5, 5, 0.9);
+  --line-strong: rgba(255, 255, 255, 0.42);
+  --header-bg: rgba(8, 9, 11, 0.9);
   --control-bg: rgba(255, 255, 255, 0.06);
-  --control-hover: rgba(255, 255, 255, 0.14);
-  --track-bg: rgba(255, 255, 255, 0.25);
+  --control-hover: rgba(131, 232, 60, 0.14);
+  --track-bg: rgba(255, 255, 255, 0.24);
 
-  --signal: #d9230f;       /* Signal Vermilion — >= 5.0:1 with white text */
-  --signal-hover: #ef301b;
-  --blue: #60a5fa;         /* Douga Blue Pencil */
+  /* Electric Acid-Lime Hero Accent (black #08090B ink on #83E83C = 13.2:1 AAA!) */
+  --acid: #83e83c;
+  --acid-hover: #96f252;
+  --acid-ink: #08090b;
+  --acid-text: #83e83c;       /* >= 12:1 on #08090B */
+  --acid-soft: rgba(131, 232, 60, 0.14);
+
+  /* Legacy alias for shared components/checks */
+  --signal: #83e83c;
+  --signal-hover: #96f252;
+  --blue: #60a5fa;
   --blue-soft: rgba(96, 165, 250, 0.14);
   --blue-ink: #bfdbfe;
 
-  --stage-cinema: #050505;
-  --compare-well: #09090b;
+  --stage-cinema: #050506;
+  --compare-well: #0c0e11;
   --paper-white: #ffffff;
 
   --f-display: "Archivo", "Noto Sans JP", system-ui, sans-serif;
@@ -29,33 +38,40 @@
   --f-jp: "Noto Sans JP", "Space Grotesk", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
-  --header-h: 3.25rem;
+  --header-h: 3.35rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --spring-snappy: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
   color-scheme: dark;
 }
 
+/* Inverted Stark Technical White Mode (high-contrast AAA) */
 html[data-theme="light"] {
-  --bg: #ffffff;
-  --bg-elevated: #f4f4f4;
-  --bg-subtle: #e8e8e8;
-  --ink: #050505;
-  --ink-soft: #262626;
-  --ink-muted: #525252;
-  --line: rgba(5, 5, 5, 0.16);
-  --line-strong: rgba(5, 5, 5, 0.45);
-  --header-bg: rgba(255, 255, 255, 0.92);
-  --control-bg: rgba(5, 5, 5, 0.05);
-  --control-hover: rgba(5, 5, 5, 0.11);
-  --track-bg: rgba(5, 5, 5, 0.26);
+  --bg: #f7f8f5;
+  --bg-elevated: #eceee9;
+  --bg-subtle: #e0e3dc;
+  --ink: #08090b;
+  --ink-soft: #26292e;
+  --ink-muted: #4b5056;
+  --line: rgba(8, 9, 11, 0.16);
+  --line-strong: rgba(8, 9, 11, 0.44);
+  --header-bg: rgba(247, 248, 245, 0.92);
+  --control-bg: rgba(8, 9, 11, 0.05);
+  --control-hover: rgba(131, 232, 60, 0.25);
+  --track-bg: rgba(8, 9, 11, 0.25);
 
-  --signal: #c81e0c;
-  --signal-hover: #a81708;
+  --acid: #83e83c;
+  --acid-hover: #70d62a;
+  --acid-ink: #08090b;
+  --acid-text: #1f6b00;       /* Deep acid green — >= 6.2:1 on #F7F8F5 */
+  --acid-soft: rgba(31, 107, 0, 0.1);
+
+  --signal: #83e83c;
+  --signal-hover: #70d62a;
   --blue: #1d4ed8;
   --blue-soft: rgba(29, 78, 216, 0.1);
   --blue-ink: #1e3a8a;
 
-  --compare-well: #f2f2f2;
+  --compare-well: #eceee9;
   color-scheme: light;
 }
 
@@ -101,7 +117,7 @@ html[data-theme="light"] {
   }
 
   :focus-visible {
-    outline: 2px solid var(--signal);
+    outline: 2px solid var(--acid-text);
     outline-offset: 2px;
   }
 }
@@ -121,14 +137,153 @@ html[data-theme="light"] {
   left: 1rem;
   z-index: 2000;
   padding: 0.65rem 1rem;
-  background: var(--signal);
-  color: #fff;
+  background: var(--acid);
+  color: var(--acid-ink);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 800;
   transition: top 0.15s;
 }
 .skip-link:focus {
   top: 0.75rem;
+}
+
+/* ============================================================================
+   SYSTEM CYBER-ACID GRAPHIC PRIMITIVES (Takayuki Yoshida inspired)
+   ============================================================================ */
+.system-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.system-circuits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+}
+
+.system-poly {
+  position: absolute;
+  background: var(--acid);
+  opacity: 0.085;
+  pointer-events: none;
+}
+
+html[data-theme="light"] .system-poly {
+  opacity: 0.14;
+}
+
+.system-poly--top-right {
+  top: -40px;
+  right: -60px;
+  width: 340px;
+  height: 220px;
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%, 0 38%);
+}
+
+.system-poly--mid-left {
+  top: 38%;
+  left: -90px;
+  width: 240px;
+  height: 360px;
+  clip-path: polygon(0 0, 72% 0, 100% 18%, 100% 82%, 44% 100%, 0 100%);
+}
+
+.system-poly--bottom-right {
+  bottom: -60px;
+  right: 8%;
+  width: 280px;
+  height: 140px;
+  clip-path: polygon(0 28%, 18% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.chromatic-slice {
+  position: absolute;
+  top: 0;
+  right: clamp(2.5%, 6vw, 7%);
+  width: 2px;
+  height: 100%;
+  opacity: 0.16;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #38bdf8 22%,
+    #83e83c 48%,
+    #f59e0b 68%,
+    transparent 100%
+  );
+}
+
+/* Chamfered polygon geometry */
+.chamfer-lg {
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+.chamfer-md {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.chamfer-sm {
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+}
+
+/* Diagonal Acid-Lime Hazard Stripe */
+.hazard-stripe {
+  height: 7px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--acid) 0px,
+    var(--acid) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* Outlined Vertical (SCROLL) Display Prompt */
+.scroll-outline {
+  writing-mode: vertical-rl;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: 1.55rem;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.25px var(--ink);
+  opacity: 0.65;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Cropped Anime Collage Shard */
+.collage-shard {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: #08090b;
+  transition: transform 0.28s var(--spring-snappy), filter 0.2s ease;
+}
+
+.collage-shard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--acid);
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+
+.collage-shard:hover {
+  transform: translate(-3px, -3px);
+}
+
+.collage-shard:hover::after {
+  opacity: 1;
 }
 
 /* ---------- Scroll Progress ---------- */
@@ -137,12 +292,12 @@ html[data-theme="light"] {
   top: 0;
   left: 0;
   width: 100%;
-  height: 2px;
+  height: 3px;
   z-index: 220;
   pointer-events: none;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: var(--signal);
+  background: var(--acid);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -158,7 +313,7 @@ html[data-theme="light"] {
   }
 }
 
-/* ---------- Brutalist Range Scrubber ---------- */
+/* ---------- Cyber-Acid Range Scrubber ---------- */
 .brutal-range {
   width: 100%;
   min-block-size: 24px;
@@ -181,28 +336,28 @@ html[data-theme="light"] {
   width: 10px;
   height: 14px;
   border-radius: 0;
-  background: var(--signal);
-  border: 0;
+  background: var(--acid);
+  border: 1px solid #08090b;
 }
 .brutal-range::-moz-range-thumb {
   width: 10px;
   height: 14px;
   border-radius: 0;
-  background: var(--signal);
-  border: 0;
+  background: var(--acid);
+  border: 1px solid #08090b;
 }
 
-/* ---------- Tactile Button Press & Directional Arrow ---------- */
+/* ---------- Buttons & Directional Arrows ---------- */
 .brutal-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
   min-block-size: 36px;
-  padding: 0 1rem;
+  padding: 0 1.05rem;
   border: 1px solid var(--line-strong);
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   transition: background-color 0.14s, color 0.14s, border-color 0.14s, transform 0.24s var(--spring-snappy);
 }
@@ -213,14 +368,17 @@ html[data-theme="light"] {
 .brutal-btn:active {
   transform: scale(0.96);
 }
+/* Acid-Lime Primary CTA: #08090B ink on #83E83C = 13.2:1 AAA contrast */
 .brutal-btn--signal {
-  background: var(--signal);
-  border-color: var(--signal);
-  color: #ffffff;
+  background: var(--acid);
+  border-color: var(--acid);
+  color: var(--acid-ink);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
 }
 .brutal-btn--signal:hover {
-  background: var(--signal-hover);
-  border-color: var(--signal-hover);
+  background: var(--acid-hover);
+  border-color: var(--acid-hover);
+  color: var(--acid-ink);
 }
 .brutal-btn--ink {
   background: var(--ink);
@@ -274,8 +432,8 @@ button:hover .link-arrow {
 }
 
 .mp-scene[data-exploded="true"] .mp-layer {
-  border-color: rgba(255, 255, 255, 0.34);
-  background: rgba(5, 5, 5, 0.04);
+  border-color: rgba(131, 232, 60, 0.55);
+  background: rgba(8, 9, 11, 0.04);
 }
 
 .mp-layer__tag {
@@ -283,13 +441,11 @@ button:hover .link-arrow {
   top: 0;
   left: 0;
   padding: 0.16rem 0.45rem;
-  background: rgba(5, 5, 5, 0.88);
-  color: #ffffff;
+  background: #83e83c;
+  color: #08090b;
   font-family: var(--f-mono);
   font-size: 0.65rem;
-  font-weight: 600;
-  border-right: 1px solid rgba(255, 255, 255, 0.28);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  font-weight: 700;
   opacity: 0;
   transition: opacity 0.28s ease;
 }
@@ -311,7 +467,7 @@ button:hover .link-arrow {
 /* ---------- Director's Cut Index Sibling Dimming ---------- */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .works-index:has(.work-row:hover) .work-row:not(:hover) {
-    opacity: 0.36;
+    opacity: 0.35;
   }
   .works-grid-view:has(.work-card:hover) .work-card:not(:hover) {
     opacity: 0.45;
@@ -368,7 +524,7 @@ button:hover .link-arrow {
   }
 }
 
-/* ---------- Floating Cursor Preview ---------- */
+/* ---------- Floating Cursor-Following Chamfered Preview ---------- */
 .floating-preview {
   position: fixed;
   top: 0;
@@ -377,11 +533,12 @@ button:hover .link-arrow {
   width: 420px;
   height: 245px;
   pointer-events: none;
-  border: 1px solid var(--ink);
-  background: #050505;
+  border: 2px solid var(--acid);
+  background: #08090b;
   overflow: hidden;
   will-change: transform, opacity;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
 }
 
 /* ---------- Toast ---------- */
@@ -391,15 +548,15 @@ button:hover .link-arrow {
   left: 50%;
   transform: translate(-50%, 16px);
   z-index: 1500;
-  padding: 0.7rem 1.1rem;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: var(--bg);
+  padding: 0.7rem 1.2rem;
+  background: var(--acid);
+  color: var(--acid-ink);
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 800;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.16s, transform 0.24s var(--spring-snappy);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
 }
 .toast-bar.is-visible {
   opacity: 1;
@@ -432,15 +589,18 @@ button:hover .link-arrow {
   html[data-theme="light"] {
     --bg: #ffffff;
     --bg-elevated: #ffffff;
-    --ink: #050505;
+    --ink: #08090b;
     --ink-soft: #222222;
     --ink-muted: #555555;
     --line: #d4d4d4;
     --line-strong: #999999;
-    --signal: #c81e0c;
+    --acid: #1f6b00;
+    --acid-ink: #ffffff;
+    --acid-text: #1f6b00;
     --blue: #1d4ed8;
   }
   .scroll-progress,
+  .system-backdrop,
   .site-header,
   #multiplane,
   #breakdown,
@@ -448,7 +608,8 @@ button:hover .link-arrow {
   .reel-stage,
   .cv-row,
   .toast-bar,
-  .floating-preview {
+  .floating-preview,
+  .hazard-stripe {
     display: none !important;
   }
 }
