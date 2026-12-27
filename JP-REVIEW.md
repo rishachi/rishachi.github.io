@@ -279,3 +279,17 @@ This document lists all new and updated Japanese strings introduced in the `port
 | `c289-lo` | `Sino Linh — カット289 レイアウト＆影指定ツメ` | Sino Linh — Cut 289 Layout & Kage-nuri Timing | `C289_LO_TANPHAT_PHT0.gif` (`2026-12-18`) |
 | `c289-lo.summary` | `丸原画A①・中割り指示A△5/A△12・10〜14のツメ指示・色分け影指定（影塗り）まで組み込んだアップカットのレイアウト（C289_LO_TANPHAT）。` | Close-up character layout and breakdown sequence (C289_LO_TANPHAT) featuring circled key A①, triangle breakdowns A△5/A△12, a 10–14 Tsume chart, and full color-coded Kage-nuri shadow separation. | Accurate to verified frames (`A①`, `A△5`, `A△12`, `10–14`) |
 | `c289-lo.spec` | `24fps、ツメ10〜14＆影指定` | 24fps, Tsume 10–14 + Kage-nuri | No middots |
+
+---
+
+### 19. Brutalist Director v8.0 & Cut 230 Multi-Plane Camera (2026-12-27)
+- **Location**: `data/i18n.json` (`ja` locale)
+
+| Key | Japanese Text | English Meaning | Notes |
+| :--- | :--- | :--- | :--- |
+| `header.themePaper` / `themeDark` | `反転 (白)` / `反転 (黒)` | White / Black | Stark film-negative invert toggle |
+| `works.viewIndex` / `viewGrid` | `リスト` / `グリッド` | Index / Grid | Switch between Director's Cut Index & 12-col Grid |
+| `multiplane.title` | `マルチプレーン撮影` | Multi-Plane Camera | Authentic Japanese animation multi-plane camera term |
+| `multiplane.subtitle` | `Sino Linh — カット230（実制作5レイヤー分解）` | Sino Linh — Cut 230 (5 Real Production Layers) | Uses actual BG/MID/A-Cel/B-Cel/FG assets |
+| `multiplane.explode` / `flatten` | `3Dレイヤー展開` / `平面カメラに戻す` | Explode 3D / Flatten Camera | Isometric 3D layer inspection toggle |
+| `multiplane.hint` | `カーソルで視差移動・各レイヤー表示切替・3D展開` | Move cursor for 2.5D parallax depth, toggle layers or explode in 3D | Interactive cue |
