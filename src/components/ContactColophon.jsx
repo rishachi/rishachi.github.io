@@ -32,12 +32,17 @@ export default function ContactColophon({ t, localized, meta, credits, onCopyEma
     <section id="contact" aria-labelledby="contact-title" className="border-t border-[var(--line)]">
       <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-[var(--line)] pb-8">
-          <h2
-            id="contact-title"
-            className="font-display m-0 text-[clamp(2.4rem,5vw,4.5rem)] font-black leading-[0.9] tracking-[-0.045em]"
-          >
-            {t('contact.title')}
-          </h2>
+          <div>
+            <span className="font-mono-num mb-1 block text-[0.68rem] font-bold tracking-[0.14em] text-[var(--acid-text)]">
+              005 // CONTACT
+            </span>
+            <h2
+              id="contact-title"
+              className="font-display m-0 text-[clamp(2.4rem,5vw,4.5rem)] font-black leading-[0.9] tracking-[-0.045em]"
+            >
+              {t('contact.title')}
+            </h2>
+          </div>
 
           <div
             onClick={(e) => {
@@ -180,6 +185,7 @@ export default function ContactColophon({ t, localized, meta, credits, onCopyEma
             </div>
           </div>
         </div>
+        <div className="hazard-stripe mt-12 opacity-60" aria-hidden="true" />
       </div>
     </section>
   );

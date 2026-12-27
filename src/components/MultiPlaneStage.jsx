@@ -60,6 +60,9 @@ export default function MultiPlaneStage({ t }) {
       <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
+            <span className="font-mono-num mb-1 block text-[0.68rem] font-bold tracking-[0.14em] text-[var(--acid-text)]">
+              002 // Z-DEPTH
+            </span>
             <h2 className="font-display m-0 text-[clamp(2rem,4vw,3.4rem)] font-black leading-[0.95] tracking-[-0.04em]">
               {t('multiplane.title')}
             </h2>
@@ -80,7 +83,7 @@ export default function MultiPlaneStage({ t }) {
         </div>
 
         <div
-          className="mp-viewport relative border border-[var(--line)]"
+          className="mp-viewport chamfer-lg relative border border-[var(--line)]"
           onPointerMove={handleMove}
           onPointerLeave={handleLeave}
         >

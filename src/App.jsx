@@ -3,6 +3,7 @@ import i18nData from '../data/i18n.json';
 import projectsData from '../data/projects.json';
 import { VALID_FILTERS, cn } from './lib/utils';
 import Header from './components/Header';
+import SystemBackdrop from './components/SystemBackdrop';
 import HeroShowreel from './components/HeroShowreel';
 import MultiPlaneStage from './components/MultiPlaneStage';
 import CutBreakdown from './components/CutBreakdown';
@@ -81,7 +82,7 @@ export default function App() {
     if (isLight) document.documentElement.dataset.theme = 'light';
     else delete document.documentElement.dataset.theme;
     const tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.setAttribute('content', isLight ? '#ffffff' : '#050505');
+    if (tc) tc.setAttribute('content', isLight ? '#f7f8f5' : '#08090b');
     try { localStorage.setItem('rish:theme', theme); } catch {}
   }, [theme]);
 
@@ -120,10 +121,17 @@ export default function App() {
     showToast(t('contact.copiedToast'));
   }, [showToast, t]);
 
+  const handleOpenWorkById = useCallback((id) => {
+    const list = projectsData.works || [];
+    const idx = list.findIndex((w) => w.id === id);
+    if (idx !== -1) setLightboxState({ list, index: idx });
+  }, []);
+
   return (
     <>
       <a href="#main" className="skip-link">{t('a11y.skip')}</a>
       <div className="scroll-progress" aria-hidden="true" />
+      <SystemBackdrop />
 
       <Header
         t={t}
@@ -140,6 +148,7 @@ export default function App() {
           lang={lang}
           clips={projectsData.showreel?.clips || []}
           youtubeReelUrl={projectsData.meta?.youtubeReelUrl}
+          onOpenWorkById={handleOpenWorkById}
         />
 
         <MultiPlaneStage t={t} />
