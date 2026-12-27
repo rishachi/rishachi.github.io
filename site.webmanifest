@@ -1,13 +1,13 @@
 {
-  "name": "Phat Tran (RiSH) — 2D Animator & Illustrator",
+  "name": "Phat Tran (RiSH) — 2D Anime Portfolio",
   "short_name": "RiSH",
-  "start_url": "./",
+  "start_url": "../",
   "display": "standalone",
-  "background_color": "#f2efe9",
-  "theme_color": "#ff2a3d",
+  "background_color": "#050505",
+  "theme_color": "#d9230f",
   "icons": [
     {
-      "src": "assets/favicon.svg",
+      "src": "./favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     }

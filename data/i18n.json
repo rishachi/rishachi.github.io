@@ -8,8 +8,8 @@
     "nav.works": "Works",
     "nav.contact": "Contact",
     "header.status": "Available for Freelance / Remote",
-    "header.themePaper": "Paper",
-    "header.themeDark": "Dark",
+    "header.themePaper": "White",
+    "header.themeDark": "Black",
     "header.themeAria": "Switch color theme",
 
     "hero.name": "Phat Tran",
@@ -59,6 +59,14 @@
     "works.empty": "No items match this filter.",
     "works.openHint": "Open",
     "works.videoBadge": "▶ 24fps",
+    "works.viewIndex": "Index",
+    "works.viewGrid": "Grid",
+
+    "multiplane.title": "Multi-Plane Camera",
+    "multiplane.subtitle": "Sino Linh — Cut 230 (5 Real Production Layers)",
+    "multiplane.explode": "Explode 3D",
+    "multiplane.flatten": "Flatten Camera",
+    "multiplane.hint": "Move cursor for 2.5D parallax depth, toggle layers or explode in 3D",
 
     "lb.close": "Close",
     "lb.prev": "Previous",
@@ -111,8 +119,8 @@
     "nav.works": "作品",
     "nav.contact": "連絡先",
     "header.status": "フリーランス・リモート案件受付中",
-    "header.themePaper": "用紙",
-    "header.themeDark": "暗室",
+    "header.themePaper": "反転 (白)",
+    "header.themeDark": "反転 (黒)",
     "header.themeAria": "背景テーマを切替",
 
     "hero.name": "Phat Tran",
@@ -162,6 +170,14 @@
     "works.empty": "該当する項目がありません。",
     "works.openHint": "開く",
     "works.videoBadge": "▶ 24fps",
+    "works.viewIndex": "リスト",
+    "works.viewGrid": "グリッド",
+
+    "multiplane.title": "マルチプレーン撮影",
+    "multiplane.subtitle": "Sino Linh — カット230（実制作5レイヤー分解）",
+    "multiplane.explode": "3Dレイヤー展開",
+    "multiplane.flatten": "平面カメラに戻す",
+    "multiplane.hint": "カーソルで視差移動・各レイヤー表示切替・3D展開",
 
     "lb.close": "閉じる",
     "lb.prev": "前へ",

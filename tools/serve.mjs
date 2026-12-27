@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const serveRoot = process.env.SERVE_DIR ? path.resolve(root, process.env.SERVE_DIR) : root;
 const PORT = Number(process.env.PORT) || 3000;
 
 const MIME = {
@@ -26,7 +27,7 @@ http.createServer(async (req, res) => {
   try {
     const cleanUrl = decodeURIComponent((req.url || '/').split('?')[0]);
     const rel = cleanUrl === '/' ? '/index.html' : cleanUrl;
-    const filePath = path.join(root, rel);
+    const filePath = path.join(serveRoot, rel);
     const fileStat = await stat(filePath);
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME[ext] || 'application/octet-stream';
