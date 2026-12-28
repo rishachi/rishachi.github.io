@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Phat Tran (RiSH) — Layout / Genga / Douga &amp; Shiage | 2D Anime Portfolio</title>
+  <meta name="description" content="Portfolio of Phat Tran (RiSH), a 2D anime artist covering Layout (LO), Key Animation (Genga), In-between (Douga), and Digital Paint (Shiage) with Clip Studio Paint EX, RETAS PaintMan, and After Effects.">
+  <meta name="author" content="Phat Tran (RiSH)">
+  <meta name="theme-color" content="#08090b">
+  <link rel="canonical" href="https://rishachi.github.io/">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Phat Tran (RiSH) — Anime Portfolio">
+  <meta property="og:title" content="Phat Tran (RiSH) — Layout / Genga / Douga &amp; Shiage">
+  <meta property="og:description" content="2D anime production cuts, live 3D multi-plane camera breakdown, interactive 4-stage pipeline viewer, and finished Satsuei comps.">
+  <meta property="og:url" content="https://rishachi.github.io/">
+  <meta property="og:image" content="https://rishachi.github.io/assets/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Ri_Shachi">
+  <meta name="twitter:title" content="Phat Tran (RiSH) — Layout / Genga / Douga &amp; Shiage">
+  <meta name="twitter:description" content="2D anime production cuts, live 3D multi-plane camera breakdown, interactive 4-stage pipeline viewer, and finished Satsuei comps.">
+  <meta name="twitter:image" content="https://rishachi.github.io/assets/img/og-card.jpg">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Brutalist Director Typography: Archivo + Space Grotesk + Noto Sans JP + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+
+  <!-- Preload LCP showreel poster -->
+  <link rel="preload" as="image" href="assets/img/golden-hour-poster.webp" fetchpriority="high">
+
+  <script>
+    try {
+      var savedLang = localStorage.getItem('rish:lang');
+      if (savedLang === 'ja' || savedLang === 'en') {
+        document.documentElement.lang = savedLang;
+      }
+      var savedTheme = localStorage.getItem('rish:theme');
+      if (savedTheme === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', '#f7f8f5');
+      }
+    } catch (e) {}
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Phat Tran",
+    "alternateName": ["RiSH", "Trần Tấn Phát"],
+    "jobTitle": "2D Animator — Layout / Genga / Douga & Shiage",
+    "url": "https://rishachi.github.io/",
+    "email": "mailto:rikun113@gmail.com",
+    "image": "https://rishachi.github.io/assets/img/og-card.jpg",
+    "knowsLanguage": ["en", "vi", "ja"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN" },
+    "sameAs": [
+      "https://x.com/Ri_Shachi",
+      "https://www.pixiv.net/en/users/26900996",
+      "https://keyframe-staff-list.com/person/400619"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
