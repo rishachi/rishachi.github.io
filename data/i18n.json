@@ -8,8 +8,8 @@
     "nav.works": "Works",
     "nav.contact": "Contact",
     "header.status": "Available for Freelance / Remote",
-    "header.themePaper": "White",
-    "header.themeDark": "Black",
+    "header.themePaper": "Cobalt",
+    "header.themeDark": "Acid",
     "header.themeAria": "Switch color theme",
 
     "hero.name": "Phat Tran",
@@ -19,6 +19,7 @@
     "hero.summary": "2D anime cuts in Clip Studio Paint EX and RETAS PaintMan. Open for paid trials and remote work.",
     "hero.ctaBreakdown": "View Breakdown",
     "hero.ctaContact": "Contact",
+    "hero.detailLabel": "DETAIL SHOT",
 
     "player.title": "Showreel",
     "player.play": "Play",
@@ -29,6 +30,7 @@
     "player.nextFrame": "Next Frame",
     "player.hint": "Space plays, comma and period step frames",
     "player.youtubeFallback": "Full Reel on YouTube",
+    "player.gridToggle": "Frame Guide",
 
     "breakdown.title": "Cut Breakdown",
     "breakdown.cutLabel": "Select Cut",
@@ -67,6 +69,7 @@
     "multiplane.explode": "Explode 3D",
     "multiplane.flatten": "Flatten Camera",
     "multiplane.hint": "Move cursor for 2.5D parallax depth, toggle layers or explode in 3D",
+    "multiplane.scrollHint": "Scroll or move cursor for 2.5D depth, toggle layers or explode in 3D",
 
     "lb.close": "Close",
     "lb.prev": "Previous",
@@ -119,8 +122,8 @@
     "nav.works": "作品",
     "nav.contact": "連絡先",
     "header.status": "フリーランス・リモート案件受付中",
-    "header.themePaper": "反転 (白)",
-    "header.themeDark": "反転 (黒)",
+    "header.themePaper": "コバルト (白)",
+    "header.themeDark": "アシッド (黒)",
     "header.themeAria": "背景テーマを切替",
 
     "hero.name": "Phat Tran",
@@ -130,6 +133,7 @@
     "hero.summary": "Clip Studio Paint EX・RETAS PaintManで2D作画に対応。有償トライアル・リモート案件相談可。",
     "hero.ctaBreakdown": "工程比較を見る",
     "hero.ctaContact": "連絡先",
+    "hero.detailLabel": "ディテールカット",
 
     "player.title": "ショーリール",
     "player.play": "再生",
@@ -140,6 +144,7 @@
     "player.nextFrame": "1コマ進める",
     "player.hint": "Spaceで再生、コンマ・ピリオドでコマ送り",
     "player.youtubeFallback": "YouTubeで全編を見る",
+    "player.gridToggle": "フレームガイド",
 
     "breakdown.title": "カット工程比較",
     "breakdown.cutLabel": "カット選択",
@@ -178,6 +183,7 @@
     "multiplane.explode": "3Dレイヤー展開",
     "multiplane.flatten": "平面カメラに戻す",
     "multiplane.hint": "カーソルで視差移動・各レイヤー表示切替・3D展開",
+    "multiplane.scrollHint": "スクロール・カーソルで視差移動、各レイヤー切替・3D展開",
 
     "lb.close": "閉じる",
     "lb.prev": "前へ",

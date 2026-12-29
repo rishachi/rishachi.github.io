@@ -22,9 +22,12 @@ function GridCard({ item, t, localized, onOpen }) {
       className="work-card group flex flex-col bg-transparent p-0 text-left transition-opacity duration-200"
     >
       <div
-        className="work-card__media relative aspect-[16/10] w-full overflow-hidden border border-[var(--line)] bg-[var(--bg-elevated)] transition-colors group-hover:border-[var(--ink)]"
+        className="work-card__media reticle-frame relative aspect-[16/10] w-full overflow-hidden border border-[var(--line)] bg-[var(--bg-elevated)] transition-colors group-hover:border-[var(--signal)]"
         style={item.thumbBg ? { background: item.thumbBg } : undefined}
       >
+        <span className="reticle-corner reticle-corner--tl opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+        <span className="reticle-corner reticle-corner--br opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+
         <img
           src={item.thumb}
           alt={localized(item.title)}
@@ -32,7 +35,7 @@ function GridCard({ item, t, localized, onOpen }) {
           height="500"
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.025]"
+          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           style={{
             objectPosition: item.thumbPos || undefined,
             objectFit: item.thumbFit || undefined,
@@ -53,7 +56,7 @@ function GridCard({ item, t, localized, onOpen }) {
           />
         )}
         {item.type === 'video' && (
-          <span className="font-mono-num absolute right-2 top-2 z-[2] bg-black/85 px-2 py-0.5 text-[0.65rem] font-semibold text-white">
+          <span className="font-mono-num absolute right-2 top-2 z-[2] bg-black/88 px-2 py-0.5 text-[0.65rem] font-bold text-[#8bf236]">
             {t('works.videoBadge')}
           </span>
         )}
@@ -61,14 +64,14 @@ function GridCard({ item, t, localized, onOpen }) {
 
       <div className="grid gap-1 pt-2.5">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="m-0 text-[0.94rem] font-bold leading-snug tracking-tight text-[var(--ink)]">
+          <h3 className="m-0 text-[0.94rem] font-bold leading-snug tracking-tight text-[var(--ink)] group-hover:text-[var(--signal)]">
             {localized(item.title)}
           </h3>
           <span className="font-mono-num shrink-0 text-[0.74rem] text-[var(--ink-muted)]">{item.year}</span>
         </div>
         <div className="flex items-baseline justify-between gap-3 text-[0.78rem] text-[var(--ink-muted)]">
           <span>{localized(item.role)}</span>
-          <span className="shrink-0 font-semibold text-[var(--ink-soft)]">
+          <span className="shrink-0 font-bold text-[var(--ink-soft)]">
             {t('works.openHint')} <span className="link-arrow" aria-hidden="true">↗</span>
           </span>
         </div>
@@ -132,7 +135,7 @@ export default function WorksArchive({
 
     const vx = clientX - lastX.current;
     lastX.current = clientX;
-    rot.current?.set(Math.max(-2.4, Math.min(2.4, vx * 0.09)), immediate);
+    rot.current?.set(Math.max(-2.6, Math.min(2.6, vx * 0.095)), immediate);
     sx.current?.set(clampedX, immediate);
     sy.current?.set(clampedY, immediate);
     if (immediate && previewRef.current) {
@@ -148,11 +151,12 @@ export default function WorksArchive({
 
   return (
     <section id="works" aria-labelledby="works-title" className="border-t border-[var(--line)]">
-      <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div className="checker-strip" aria-hidden="true" />
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20 xl:pr-12">
         <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="font-mono-num mb-1 block text-[0.68rem] font-bold tracking-[0.14em] text-[var(--acid-text)]">
-              004 // ARCHIVE
+            <span className="font-mono-num mb-1.5 block text-[0.7rem] font-bold tracking-[0.18em] text-[var(--signal)]">
+              SYS // 004
             </span>
             <h2
               id="works-title"
@@ -209,11 +213,11 @@ export default function WorksArchive({
           </div>
         </header>
 
-        {/* Desktop Director's Cut Index (with live floating 24fps preview) */}
+        {/* Desktop Director's Cut Index (with scanline sweep + live floating 24fps preview) */}
         <div
           data-works-index
           data-active-filter={activeFilter}
-          className={cn('works-index border-t border-[var(--line)]', viewMode === 'index' ? 'hidden md:block' : 'hidden')}
+          className={cn('works-index border-t border-[var(--line-strong)]', viewMode === 'index' ? 'hidden md:block' : 'hidden')}
           onPointerMove={(e) => {
             if (hoveredItem && !prefersReducedMotion() && e.pointerType !== 'touch') {
               positionPreview(e.clientX, e.clientY, false);
@@ -235,9 +239,9 @@ export default function WorksArchive({
               }}
               onFocus={() => setHoveredItem(item)}
               onBlur={() => setHoveredItem(null)}
-              className="work-row group grid w-full grid-cols-[44px_minmax(0,1fr)_190px_165px_84px_24px] items-center gap-4 border-b border-[var(--line)] px-2 py-5 text-left transition-all duration-200 hover:border-[var(--acid)] hover:bg-[var(--acid-soft)]"
+              className="work-row group grid w-full grid-cols-[44px_minmax(0,1fr)_190px_165px_84px_24px] items-center gap-4 border-b border-[var(--line)] px-2 py-5 text-left transition-opacity duration-200"
             >
-              <span className="font-mono-num text-[0.78rem] text-[var(--ink-muted)]">
+              <span className="font-mono-num text-[0.78rem] font-bold text-[var(--signal)]">
                 {String(idx + 1).padStart(2, '0')}
               </span>
               <span className="font-display text-[clamp(1.1rem,1.8vw,1.65rem)] font-bold leading-tight tracking-[-0.025em] text-[var(--ink)] transition-transform duration-200 group-hover:translate-x-3">
@@ -251,16 +255,16 @@ export default function WorksArchive({
               </span>
               <span className="font-mono-num flex items-center justify-end gap-2 text-[0.74rem] text-[var(--ink-muted)]">
                 {item.type === 'video' && (
-                  <span className="font-semibold text-[var(--acid-text)]">▶ 24</span>
+                  <span className="font-bold text-[var(--signal)]">▶ 24</span>
                 )}
                 <span>{item.year}</span>
               </span>
-              <span className="link-arrow text-right text-[0.95rem] text-[var(--ink-soft)]" aria-hidden="true">↗</span>
+              <span className="link-arrow text-right text-[0.95rem] font-bold text-[var(--ink-soft)]" aria-hidden="true">↗</span>
             </button>
           ))}
         </div>
 
-        {/* Brutalist 12-Col Grid View (default on mobile, toggleable on desktop) */}
+        {/* Collage 12-Col Grid View (default on mobile, toggleable on desktop) */}
         <div
           data-works-grid
           data-active-filter={activeFilter}
@@ -287,11 +291,13 @@ export default function WorksArchive({
           ref={previewRef}
           data-floating-preview
           aria-hidden="true"
-          className="floating-preview hidden md:block"
+          className="floating-preview reticle-frame chamfer-sm hidden md:block"
           style={{
             background: hoveredItem.thumbBg || '#050505',
           }}
         >
+          <span className="reticle-corner reticle-corner--tl" />
+          <span className="reticle-corner reticle-corner--tr" />
           <img
             src={hoveredItem.thumb}
             alt=""
@@ -313,9 +319,9 @@ export default function WorksArchive({
               }}
             />
           )}
-          <span className="font-mono-num absolute bottom-0 left-0 right-0 z-[2] flex items-center justify-between bg-black/80 px-2.5 py-1 text-[0.68rem] font-semibold text-white">
+          <span className="font-mono-num absolute bottom-0 left-0 right-0 z-[2] flex items-center justify-between bg-black/88 px-2.5 py-1 text-[0.68rem] font-bold text-white">
             <span className="truncate">{localized(hoveredItem.role)}</span>
-            <span>{hoveredItem.year}</span>
+            <span className="text-[#8bf236]">{hoveredItem.year}</span>
           </span>
         </div>
       )}

@@ -10,6 +10,7 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
   const rafRef = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1.0);
+  const [showGrid, setShowGrid] = useState(false);
   const [readout, setReadout] = useState({ xsheet: '00 + 01k', frameText: 'F 001 / 024 (24fps)' });
 
   const stopLoop = useCallback(() => {
@@ -72,6 +73,7 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
   useEffect(() => {
     setSpeed(1.0);
     setPlaying(false);
+    setShowGrid(false);
     stopLoop();
   }, [index, stopLoop]);
 
@@ -128,7 +130,7 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
             </div>
 
             <div className="flex flex-col overflow-y-auto">
-              <div className="grid min-h-[220px] max-h-[58dvh] place-items-center overflow-hidden bg-[#050505]">
+              <div className="relative grid min-h-[220px] max-h-[58dvh] place-items-center overflow-hidden bg-[#050505]">
                 {item.type === 'video' ? (
                   <video
                     ref={videoRef}
@@ -158,6 +160,20 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
                     decoding="async"
                     className="max-h-[58dvh] w-auto max-w-full object-contain"
                   />
+                )}
+
+                {item.type === 'video' && showGrid && (
+                  <svg
+                    viewBox="0 0 1000 562"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
+                  >
+                    <rect x="50" y="28" width="900" height="506" fill="none" stroke="#8BF236" strokeWidth="1.2" opacity="0.72" />
+                    <rect x="100" y="56" width="800" height="450" fill="none" stroke="#5CE1E6" strokeWidth="1" strokeDasharray="6 6" opacity="0.65" />
+                    <line x1="472" y1="281" x2="528" y2="281" stroke="#8BF236" strokeWidth="1.3" opacity="0.9" />
+                    <line x1="500" y1="253" x2="500" y2="309" stroke="#8BF236" strokeWidth="1.3" opacity="0.9" />
+                  </svg>
                 )}
               </div>
 
@@ -195,26 +211,39 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
                   </div>
 
                   <div className="font-mono-num flex flex-1 items-center justify-center gap-4 text-[0.74rem] text-[var(--ink-muted)]">
-                    <span data-lb-xsheet className="font-semibold text-[var(--blue)]">{readout.xsheet}</span>
+                    <span data-lb-xsheet className="font-bold text-[var(--blue)]">{readout.xsheet}</span>
                     <span>{readout.frameText}</span>
                   </div>
 
-                  <button
-                    type="button"
-                    data-lb-speed
-                    aria-pressed={speed < 0.9}
-                    onClick={() => {
-                      const next = speed < 0.9 ? 1.0 : 0.5;
-                      setSpeed(next);
-                      if (videoRef.current) videoRef.current.playbackRate = next;
-                    }}
-                    className={cn(
-                      'brutal-btn font-mono-num min-h-[32px] px-2.5 text-[0.76rem]',
-                      speed < 0.9 && 'border-[var(--blue)] bg-[var(--blue-soft)] text-[var(--blue-ink)]'
-                    )}
-                  >
-                    {speed < 0.9 ? '0.5x' : '1.0x'}
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      aria-pressed={showGrid}
+                      onClick={() => setShowGrid((v) => !v)}
+                      className={cn(
+                        'brutal-btn font-mono-num min-h-[32px] px-2.5 text-[0.72rem]',
+                        showGrid && 'border-[var(--signal)] bg-[var(--signal)] text-[var(--signal-ink)]'
+                      )}
+                    >
+                      {t('player.gridToggle')}
+                    </button>
+                    <button
+                      type="button"
+                      data-lb-speed
+                      aria-pressed={speed < 0.9}
+                      onClick={() => {
+                        const next = speed < 0.9 ? 1.0 : 0.5;
+                        setSpeed(next);
+                        if (videoRef.current) videoRef.current.playbackRate = next;
+                      }}
+                      className={cn(
+                        'brutal-btn font-mono-num min-h-[32px] px-2.5 text-[0.76rem]',
+                        speed < 0.9 && 'border-[var(--blue)] bg-[var(--blue-soft)] text-[var(--blue-ink)]'
+                      )}
+                    >
+                      {speed < 0.9 ? '0.5x' : '1.0x'}
+                    </button>
+                  </div>
                 </div>
               )}
 
@@ -225,15 +254,15 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
                 <dl className="m-0 grid grid-cols-1 gap-4 border-t border-[var(--line)] pt-3.5 sm:grid-cols-3">
                   <div>
                     <dt className="mb-1 text-[0.72rem] font-medium text-[var(--ink-muted)]">{t('lb.roleLabel')}</dt>
-                    <dd className="m-0 text-[0.86rem] font-semibold">{localized(item.role) || '—'}</dd>
+                    <dd className="m-0 text-[0.86rem] font-bold">{localized(item.role) || '—'}</dd>
                   </div>
                   <div>
                     <dt className="mb-1 text-[0.72rem] font-medium text-[var(--ink-muted)]">{t('lb.toolsLabel')}</dt>
-                    <dd className="m-0 text-[0.86rem] font-semibold">{item.tools || '—'}</dd>
+                    <dd className="m-0 text-[0.86rem] font-bold">{item.tools || '—'}</dd>
                   </div>
                   <div>
                     <dt className="mb-1 text-[0.72rem] font-medium text-[var(--ink-muted)]">{t('lb.specLabel')}</dt>
-                    <dd className="m-0 text-[0.86rem] font-semibold">{localized(item.spec) || item.year || '—'}</dd>
+                    <dd className="m-0 text-[0.86rem] font-bold">{localized(item.spec) || item.year || '—'}</dd>
                   </div>
                 </dl>
               </div>

@@ -293,3 +293,15 @@ This document lists all new and updated Japanese strings introduced in the `port
 | `multiplane.subtitle` | `Sino Linh — カット230（実制作5レイヤー分解）` | Sino Linh — Cut 230 (5 Real Production Layers) | Uses actual BG/MID/A-Cel/B-Cel/FG assets |
 | `multiplane.explode` / `flatten` | `3Dレイヤー展開` / `平面カメラに戻す` | Explode 3D / Flatten Camera | Isometric 3D layer inspection toggle |
 | `multiplane.hint` | `カーソルで視差移動・各レイヤー表示切替・3D展開` | Move cursor for 2.5D parallax depth, toggle layers or explode in 3D | Interactive cue |
+
+---
+
+### 20. v10.0 SYSTEM // Kinetic Anime Dossier × Cobalt Collage (2026-12-30)
+- **Location**: `data/i18n.json` (`ja` locale)
+
+| Key | Japanese Text | English Meaning | Notes |
+| :--- | :--- | :--- | :--- |
+| `header.themePaper` / `header.themeDark` | `コバルト (白)` / `アシッド (黒)` | Cobalt / Acid | Dual-theme toggle between Acid Dark (SYSTEM) and Cobalt Collage |
+| `hero.detailLabel` | `ディテールカット` | DETAIL SHOT | Label for the 3-vertical-crop real cut close-up strip |
+| `player.gridToggle` | `フレームガイド` | Frame Guide | Toggle button for 100-frame anime safe-area and thirds crosshair SVG overlay |
+| `multiplane.scrollHint` | `スクロール・カーソルで視差移動、各レイヤー切替・3D展開` | Scroll or move cursor for 2.5D depth, toggle layers or explode in 3D | Scroll-linked parallax guidance |

@@ -2,14 +2,23 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import i18nData from '../data/i18n.json';
 import projectsData from '../data/projects.json';
 import { VALID_FILTERS, cn } from './lib/utils';
-import Header from './components/Header';
 import SystemBackdrop from './components/SystemBackdrop';
+import KineticSparks from './components/KineticSparks';
+import Header from './components/Header';
 import HeroShowreel from './components/HeroShowreel';
 import MultiPlaneStage from './components/MultiPlaneStage';
 import CutBreakdown from './components/CutBreakdown';
 import WorksArchive from './components/WorksArchive';
 import ScreeningLightbox from './components/ScreeningLightbox';
 import ContactColophon from './components/ContactColophon';
+
+const SECTION_META = [
+  { id: 'hero', code: '001', label: 'REEL' },
+  { id: 'multiplane', code: '002', label: 'DEPTH' },
+  { id: 'breakdown', code: '003', label: 'BREAKDOWN' },
+  { id: 'works', code: '004', label: 'ARCHIVE' },
+  { id: 'contact', code: '005', label: 'CONTACT' },
+];
 
 function readInitialLang() {
   try {
@@ -49,6 +58,7 @@ export default function App() {
   const [theme, setThemeState] = useState(readInitialTheme);
   const [activeFilter, setActiveFilterState] = useState(readInitialFilter);
   const [activeCutId, setActiveCutIdState] = useState(readInitialCutId);
+  const [activeSection, setActiveSection] = useState(SECTION_META[0]);
   const [lightboxState, setLightboxState] = useState({ list: [], index: -1 });
   const [toast, setToast] = useState('');
   const toastTimer = useRef(0);
@@ -67,6 +77,35 @@ export default function App() {
     [lang]
   );
 
+  // Track active section code (001..005) for Header + System vertical rail
+  useEffect(() => {
+    const sections = SECTION_META.map((item) => document.getElementById(item.id)).filter(Boolean);
+    if (!sections.length || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length) {
+          const found = SECTION_META.find((s) => s.id === visible[0].target.id);
+          if (found) setActiveSection(found);
+        }
+      },
+      { rootMargin: '-22% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+    const onScroll = () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveSection(SECTION_META[SECTION_META.length - 1]);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
   // Sync language with <html>, <title>, meta description & localStorage
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -82,7 +121,7 @@ export default function App() {
     if (isLight) document.documentElement.dataset.theme = 'light';
     else delete document.documentElement.dataset.theme;
     const tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.setAttribute('content', isLight ? '#f7f8f5' : '#08090b');
+    if (tc) tc.setAttribute('content', isLight ? '#ffffff' : '#050607');
     try { localStorage.setItem('rish:theme', theme); } catch {}
   }, [theme]);
 
@@ -121,23 +160,27 @@ export default function App() {
     showToast(t('contact.copiedToast'));
   }, [showToast, t]);
 
-  const handleOpenWorkById = useCallback((id) => {
+  const handleOpenWorkById = useCallback((workId) => {
     const list = projectsData.works || [];
-    const idx = list.findIndex((w) => w.id === id);
-    if (idx !== -1) setLightboxState({ list, index: idx });
+    const idx = list.findIndex((item) => item.id === workId);
+    if (idx >= 0) {
+      setLightboxState({ list, index: idx });
+    }
   }, []);
 
   return (
     <>
       <a href="#main" className="skip-link">{t('a11y.skip')}</a>
       <div className="scroll-progress" aria-hidden="true" />
-      <SystemBackdrop />
+      <SystemBackdrop activeCode={activeSection.code} activeLabel={activeSection.label} />
+      <KineticSparks />
 
       <Header
         t={t}
         lang={lang}
         setLang={setLangState}
         theme={theme}
+        activeSection={activeSection}
         toggleTheme={() => setThemeState((v) => (v === 'light' ? 'dark' : 'light'))}
       />
 
@@ -180,9 +223,9 @@ export default function App() {
       </main>
 
       <footer className="border-t border-[var(--line)]">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-6 text-[0.8rem] text-[var(--ink-muted)] sm:px-6 lg:px-8">
-          <span>{t('footer.copy')}</span>
-          <a href="#hero" className="coarse-target inline-flex min-h-[28px] items-center hover:text-[var(--ink)]">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-6 text-[0.8rem] text-[var(--ink-muted)] sm:px-6 lg:px-8 xl:pr-12">
+          <span className="font-mono-num">{t('footer.copy')}</span>
+          <a href="#hero" className="coarse-target inline-flex min-h-[28px] items-center font-semibold hover:text-[var(--signal)]">
             {t('footer.top')}
           </a>
         </div>

@@ -1,37 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  /* Default: Cyber-Acid SYSTEM Obsidian + Acid-Lime (#83E83C) */
-  --bg: #08090b;
-  --bg-elevated: #111316;
-  --bg-subtle: #181b20;
+  --bg: #050607;
+  --bg-elevated: #0c0e10;
+  --bg-subtle: #14181b;
   --ink: #ffffff;
-  --ink-soft: #d7dbe0;
-  --ink-muted: #a1a6ae;
+  --ink-soft: #dce2da;
+  --ink-muted: #a1ada0;
   --line: rgba(255, 255, 255, 0.16);
-  --line-strong: rgba(255, 255, 255, 0.42);
-  --header-bg: rgba(8, 9, 11, 0.9);
+  --line-strong: rgba(139, 242, 54, 0.56);
+  --header-bg: rgba(5, 6, 7, 0.88);
   --control-bg: rgba(255, 255, 255, 0.06);
-  --control-hover: rgba(131, 232, 60, 0.14);
+  --control-hover: rgba(139, 242, 54, 0.14);
   --track-bg: rgba(255, 255, 255, 0.24);
 
-  /* Electric Acid-Lime Hero Accent (black #08090B ink on #83E83C = 13.2:1 AAA!) */
-  --acid: #83e83c;
-  --acid-hover: #96f252;
-  --acid-ink: #08090b;
-  --acid-text: #83e83c;       /* >= 12:1 on #08090B */
-  --acid-soft: rgba(131, 232, 60, 0.14);
+  /* Pin 3 SYSTEM: Acid Lime with guaranteed pitch-black foreground (14.6:1 contrast) */
+  --signal: #8bf236;
+  --signal-hover: #a4ff54;
+  --signal-ink: #050505;
+  --signal-soft: rgba(139, 242, 54, 0.12);
 
-  /* Legacy alias for shared components/checks */
-  --signal: #83e83c;
-  --signal-hover: #96f252;
-  --blue: #60a5fa;
-  --blue-soft: rgba(96, 165, 250, 0.14);
-  --blue-ink: #bfdbfe;
+  /* Trigger Cyber Cyan secondary accent */
+  --blue: #5ce1e6;
+  --blue-soft: rgba(92, 225, 230, 0.16);
+  --blue-ink: #cffafe;
+  --crimson: #ff3b30;
 
-  --stage-cinema: #050506;
-  --compare-well: #0c0e11;
+  --stage-cinema: #050505;
+  --compare-well: #080a0c;
   --paper-white: #ffffff;
+
+  --poly-fill: rgba(139, 242, 54, 0.08);
+  --poly-border: rgba(139, 242, 54, 0.42);
+  --circuit-color: rgba(139, 242, 54, 0.22);
+  --checker-color: rgba(139, 242, 54, 0.16);
+  --glyph-stroke: rgba(139, 242, 54, 0.18);
+
+  --scroll-p: 0;
+  --scroll-v: 0;
+  --scroll-v-abs: 0;
+  --mx: 0;
+  --my: 0;
 
   --f-display: "Archivo", "Noto Sans JP", system-ui, sans-serif;
   --f-sans: "Space Grotesk", "Noto Sans JP", system-ui, sans-serif;
@@ -44,34 +53,38 @@
   color-scheme: dark;
 }
 
-/* Inverted Stark Technical White Mode (high-contrast AAA) */
+/* Pin 2 Collage: Stark White + Electric Cobalt (#002BFF) + Editorial Crimson (#C81E0C) */
 html[data-theme="light"] {
-  --bg: #f7f8f5;
-  --bg-elevated: #eceee9;
-  --bg-subtle: #e0e3dc;
-  --ink: #08090b;
-  --ink-soft: #26292e;
-  --ink-muted: #4b5056;
-  --line: rgba(8, 9, 11, 0.16);
-  --line-strong: rgba(8, 9, 11, 0.44);
-  --header-bg: rgba(247, 248, 245, 0.92);
-  --control-bg: rgba(8, 9, 11, 0.05);
-  --control-hover: rgba(131, 232, 60, 0.25);
-  --track-bg: rgba(8, 9, 11, 0.25);
+  --bg: #ffffff;
+  --bg-elevated: #f3f6ff;
+  --bg-subtle: #e5ecff;
+  --ink: #050505;
+  --ink-soft: #1e2433;
+  --ink-muted: #444b5e;
+  --line: rgba(0, 43, 255, 0.22);
+  --line-strong: rgba(0, 43, 255, 0.62);
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --control-bg: rgba(0, 43, 255, 0.05);
+  --control-hover: rgba(0, 43, 255, 0.11);
+  --track-bg: rgba(0, 43, 255, 0.24);
 
-  --acid: #83e83c;
-  --acid-hover: #70d62a;
-  --acid-ink: #08090b;
-  --acid-text: #1f6b00;       /* Deep acid green — >= 6.2:1 on #F7F8F5 */
-  --acid-soft: rgba(31, 107, 0, 0.1);
+  --signal: #002bff;
+  --signal-hover: #001fd1;
+  --signal-ink: #ffffff;
+  --signal-soft: rgba(0, 43, 255, 0.08);
 
-  --signal: #83e83c;
-  --signal-hover: #70d62a;
-  --blue: #1d4ed8;
-  --blue-soft: rgba(29, 78, 216, 0.1);
-  --blue-ink: #1e3a8a;
+  --blue: #c81e0c;
+  --blue-soft: rgba(200, 30, 12, 0.11);
+  --blue-ink: #991b1b;
+  --crimson: #c81e0c;
 
-  --compare-well: #eceee9;
+  --compare-well: #edf1fc;
+
+  --poly-fill: rgba(0, 43, 255, 0.06);
+  --poly-border: rgba(0, 43, 255, 0.36);
+  --circuit-color: rgba(0, 43, 255, 0.24);
+  --checker-color: rgba(0, 43, 255, 0.28);
+  --glyph-stroke: rgba(0, 43, 255, 0.14);
   color-scheme: light;
 }
 
@@ -104,7 +117,17 @@ html[data-theme="light"] {
     background: var(--bg);
     color: var(--ink);
     overflow-x: clip;
-    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+    transition: background-color 0.22s var(--ease), color 0.22s var(--ease);
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  main, footer {
+    position: relative;
+    z-index: 2;
   }
 
   img, video, svg {
@@ -117,7 +140,7 @@ html[data-theme="light"] {
   }
 
   :focus-visible {
-    outline: 2px solid var(--acid-text);
+    outline: 2px solid var(--signal);
     outline-offset: 2px;
   }
 }
@@ -137,153 +160,22 @@ html[data-theme="light"] {
   left: 1rem;
   z-index: 2000;
   padding: 0.65rem 1rem;
-  background: var(--acid);
-  color: var(--acid-ink);
+  background: var(--signal);
+  color: var(--signal-ink);
   font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 700;
   transition: top 0.15s;
 }
 .skip-link:focus {
   top: 0.75rem;
 }
 
-/* ============================================================================
-   SYSTEM CYBER-ACID GRAPHIC PRIMITIVES (Takayuki Yoshida inspired)
-   ============================================================================ */
-.system-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.system-circuits {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: var(--ink);
-}
-
-.system-poly {
-  position: absolute;
-  background: var(--acid);
-  opacity: 0.085;
-  pointer-events: none;
-}
-
-html[data-theme="light"] .system-poly {
-  opacity: 0.14;
-}
-
-.system-poly--top-right {
-  top: -40px;
-  right: -60px;
-  width: 340px;
-  height: 220px;
-  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%, 0 38%);
-}
-
-.system-poly--mid-left {
-  top: 38%;
-  left: -90px;
-  width: 240px;
-  height: 360px;
-  clip-path: polygon(0 0, 72% 0, 100% 18%, 100% 82%, 44% 100%, 0 100%);
-}
-
-.system-poly--bottom-right {
-  bottom: -60px;
-  right: 8%;
-  width: 280px;
-  height: 140px;
-  clip-path: polygon(0 28%, 18% 0, 100% 0, 100% 100%, 0 100%);
-}
-
-.chromatic-slice {
-  position: absolute;
-  top: 0;
-  right: clamp(2.5%, 6vw, 7%);
-  width: 2px;
-  height: 100%;
-  opacity: 0.16;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #38bdf8 22%,
-    #83e83c 48%,
-    #f59e0b 68%,
-    transparent 100%
-  );
-}
-
-/* Chamfered polygon geometry */
-.chamfer-lg {
-  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
-}
-.chamfer-md {
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+/* ---------- Chamfered Cyber Geometry ---------- */
+.chamfer {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 .chamfer-sm {
-  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
-}
-
-/* Diagonal Acid-Lime Hazard Stripe */
-.hazard-stripe {
-  height: 7px;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--acid) 0px,
-    var(--acid) 6px,
-    transparent 6px,
-    transparent 12px
-  );
-}
-
-/* Outlined Vertical (SCROLL) Display Prompt */
-.scroll-outline {
-  writing-mode: vertical-rl;
-  font-family: var(--f-display);
-  font-weight: 900;
-  font-size: 1.55rem;
-  letter-spacing: 0.14em;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.25px var(--ink);
-  opacity: 0.65;
-  user-select: none;
-  pointer-events: none;
-}
-
-/* Cropped Anime Collage Shard */
-.collage-shard {
-  position: relative;
-  display: block;
-  width: 100%;
-  overflow: hidden;
-  border: 0;
-  padding: 0;
-  background: #08090b;
-  transition: transform 0.28s var(--spring-snappy), filter 0.2s ease;
-}
-
-.collage-shard::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: 1px solid var(--acid);
-  opacity: 0.35;
-  transition: opacity 0.2s ease;
-}
-
-.collage-shard:hover {
-  transform: translate(-3px, -3px);
-}
-
-.collage-shard:hover::after {
-  opacity: 1;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
 }
 
 /* ---------- Scroll Progress ---------- */
@@ -292,28 +184,393 @@ html[data-theme="light"] .system-poly {
   top: 0;
   left: 0;
   width: 100%;
-  height: 3px;
+  height: 2px;
   z-index: 220;
   pointer-events: none;
   transform-origin: 0 50%;
-  transform: scaleX(0);
-  background: var(--acid);
+  transform: scaleX(var(--scroll-p, 0));
+  background: var(--signal);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    @keyframes grow-progress {
-      from { transform: scaleX(0); }
-      to { transform: scaleX(1); }
-    }
-    .scroll-progress {
-      animation: grow-progress auto linear;
-      animation-timeline: scroll(root block);
-    }
+/* ---------- System Backdrop (Pin 1 + Pin 2 + Pin 3 Fusion) ---------- */
+.system-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  color: var(--circuit-color);
+}
+
+.system-texture {
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.028) 0px,
+      rgba(255, 255, 255, 0.028) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(circle at 82% 14%, rgba(139, 242, 54, 0.085), transparent 42%),
+    radial-gradient(circle at 12% 78%, rgba(92, 225, 230, 0.06), transparent 36%);
+}
+
+html[data-theme="light"] .system-texture {
+  background-image:
+    linear-gradient(to right, rgba(0, 43, 255, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 43, 255, 0.085) 1px, transparent 1px),
+    radial-gradient(circle at 86% 18%, rgba(0, 43, 255, 0.07), transparent 40%);
+  background-size: 28px 28px, 28px 28px, 100% 100%;
+}
+
+.system-checker-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  opacity: 0.35;
+  background-image: conic-gradient(
+    var(--checker-color) 0.25turn,
+    transparent 0.25turn 0.5turn,
+    var(--checker-color) 0.5turn 0.75turn,
+    transparent 0.75turn
+  );
+  background-size: 6px 6px;
+}
+
+html[data-theme="light"] .system-checker-rail {
+  width: 10px;
+  opacity: 0.65;
+  background-size: 10px 10px;
+}
+
+.system-poly {
+  position: absolute;
+  border: 1px solid var(--poly-border);
+  background: var(--poly-fill);
+  will-change: transform;
+}
+
+.system-poly--1 {
+  top: 8%;
+  right: -5%;
+  width: min(38vw, 500px);
+  height: min(32vh, 270px);
+  clip-path: polygon(16% 0, 100% 0, 100% 82%, 82% 100%, 0 100%, 0 26%);
+  transform: translate3d(
+    calc(var(--mx, 0) * -14px),
+    calc(var(--scroll-p, 0) * 160px),
+    0
+  ) skewX(calc(var(--scroll-v, 0) * -6deg));
+}
+
+.system-poly--2 {
+  top: 44%;
+  left: -6%;
+  width: min(30vw, 400px);
+  height: min(26vh, 220px);
+  clip-path: polygon(0 0, 80% 0, 100% 24%, 100% 100%, 14% 100%, 0 74%);
+  transform: translate3d(
+    calc(var(--scroll-p, 0) * 44px + var(--mx, 0) * 10px),
+    calc(var(--scroll-p, 0) * -150px),
+    0
+  ) skewY(calc(var(--scroll-v, 0) * 3deg));
+}
+
+.system-poly--3 {
+  bottom: -6%;
+  right: 10%;
+  width: min(34vw, 440px);
+  height: min(22vh, 180px);
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+  transform: translate3d(
+    calc(var(--scroll-p, 0) * -60px),
+    calc(var(--scroll-p, 0) * -90px),
+    0
+  );
+}
+
+.system-circuits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.circuit-trace {
+  stroke-dasharray: 980;
+  stroke-dashoffset: calc(360 - var(--scroll-p, 0) * 360);
+  opacity: 0.72;
+}
+.circuit-trace--alt {
+  stroke-dasharray: 1120;
+  stroke-dashoffset: calc(var(--scroll-p, 0) * 420);
+  opacity: 0.56;
+}
+
+.system-target-ring {
+  transform-origin: 122px 770px;
+  transform: rotate(calc(var(--scroll-p, 0) * 120deg));
+}
+
+.system-hex-cluster {
+  transform: translate3d(0, calc(var(--scroll-p, 0) * -64px), 0);
+}
+
+/* Chromatic prism streaks reacting to fast scroll velocity */
+.chromatic-slice {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  height: 2px;
+  opacity: calc(0.18 + var(--scroll-v-abs, 0) * 0.82);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #00f0ff 18%,
+    #8bf236 44%,
+    #ff2e93 74%,
+    #ffe600 90%,
+    transparent 100%
+  );
+  transform: scaleX(calc(0.42 + var(--scroll-v-abs, 0) * 0.58));
+  transform-origin: 50% 50%;
+}
+
+html[data-theme="light"] .chromatic-slice {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #002bff 25%,
+    #00b4ff 52%,
+    #c81e0c 78%,
+    transparent 100%
+  );
+}
+
+.chromatic-slice--edge {
+  top: auto;
+  bottom: 0;
+  height: 2px;
+  opacity: calc(0.08 + var(--scroll-v-abs, 0) * 0.72);
+}
+
+/* Fixed right-edge vertical telemetry rail */
+.system-rail {
+  position: fixed;
+  top: calc(var(--header-h) + 1.25rem);
+  right: 0.55rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  width: 30px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  pointer-events: none;
+  color: var(--ink-muted);
+}
+
+.system-rail__scroll-tag {
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.system-rail__track {
+  position: relative;
+  width: 2px;
+  flex: 1;
+  min-height: 70px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.system-rail__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: var(--signal);
+  transform-origin: 50% 0%;
+  transform: scaleY(var(--scroll-p, 0));
+}
+
+.system-rail__code {
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  text-orientation: mixed;
+}
+
+.system-rail__barcode {
+  opacity: 0.55;
+  color: var(--ink);
+}
+
+/* ---------- Micro-Checkerboard Seam Strip ---------- */
+.checker-strip {
+  height: 6px;
+  width: 100%;
+  background-image: conic-gradient(
+    var(--checker-color) 0.25turn,
+    transparent 0.25turn 0.5turn,
+    var(--checker-color) 0.5turn 0.75turn,
+    transparent 0.75turn
+  );
+  background-size: 6px 6px;
+  opacity: 0.65;
+}
+
+/* ---------- Click 4-Point Starburst Sparks ---------- */
+.kinetic-sparks-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1600;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@keyframes spark-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.22) rotate(0deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.18) rotate(36deg);
+    opacity: 0;
   }
 }
 
-/* ---------- Cyber-Acid Range Scrubber ---------- */
+.kinetic-spark {
+  position: fixed;
+  width: 56px;
+  height: 56px;
+  animation: spark-burst 0.34s var(--ease) forwards;
+}
+
+/* ---------- Hero Backdrop Glyphs (Pin 1) & Floating Cel Shard ---------- */
+.hero-backdrop-glyphs {
+  position: absolute;
+  inset: -12px -8px auto -8px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.hero-glyph-big {
+  font-family: var(--f-jp);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--glyph-stroke);
+  white-space: nowrap;
+  transform: translate3d(
+    calc(var(--mx, 0) * -18px),
+    calc(var(--scroll-p, 0) * 60px),
+    0
+  );
+}
+
+.hero-cel-shard {
+  position: absolute;
+  top: -18px;
+  right: -24px;
+  width: 260px;
+  opacity: 0.19;
+  pointer-events: none;
+  z-index: 0;
+  filter: drop-shadow(0 0 18px var(--signal-soft));
+  transform: translate3d(
+    calc(var(--mx, 0) * 20px),
+    calc(var(--scroll-p, 0) * 140px),
+    0
+  ) rotate(-4deg);
+}
+
+html[data-theme="light"] .hero-cel-shard {
+  opacity: 0.14;
+  filter: saturate(0.25) contrast(1.25) hue-rotate(190deg);
+}
+
+/* ---------- Detail Shot 3-Vertical-Crop Strip (Pin 1) ---------- */
+.detail-shot-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #050505;
+  transition: transform 0.28s var(--spring-snappy), border-color 0.16s ease, box-shadow 0.22s ease;
+}
+
+.detail-shot-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.26) 46%,
+    rgba(139, 242, 54, 0.22) 52%,
+    transparent 74%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.45s var(--ease);
+}
+
+html[data-theme="light"] .detail-shot-card::after {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.36) 46%,
+    rgba(0, 43, 255, 0.22) 52%,
+    transparent 74%
+  );
+}
+
+.detail-shot-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--signal);
+  box-shadow: 0 8px 24px -8px var(--signal-soft);
+}
+
+.detail-shot-card:hover::after {
+  transform: translateX(130%);
+}
+
+/* ---------- Corner Reticle Ticks ---------- */
+.reticle-frame {
+  position: relative;
+}
+.reticle-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--signal);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 6;
+}
+.reticle-corner--tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+.reticle-corner--tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+.reticle-corner--bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+.reticle-corner--br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+
+/* ---------- Kinetic Range Scrubber ---------- */
 .brutal-range {
   width: 100%;
   min-block-size: 24px;
@@ -336,49 +593,50 @@ html[data-theme="light"] .system-poly {
   width: 10px;
   height: 14px;
   border-radius: 0;
-  background: var(--acid);
-  border: 1px solid #08090b;
+  background: var(--signal);
+  border: 0;
 }
 .brutal-range::-moz-range-thumb {
   width: 10px;
   height: 14px;
   border-radius: 0;
-  background: var(--acid);
-  border: 1px solid #08090b;
+  background: var(--signal);
+  border: 0;
 }
 
-/* ---------- Buttons & Directional Arrows ---------- */
+/* ---------- Tactile Button Press & Directional Arrow ---------- */
 .brutal-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
   min-block-size: 36px;
-  padding: 0 1.05rem;
+  padding: 0 1rem;
   border: 1px solid var(--line-strong);
   font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
+  background: transparent;
+  color: var(--ink);
   transition: background-color 0.14s, color 0.14s, border-color 0.14s, transform 0.24s var(--spring-snappy);
 }
 .brutal-btn:hover {
-  border-color: var(--ink);
+  border-color: var(--signal);
   background: var(--control-hover);
 }
 .brutal-btn:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
-/* Acid-Lime Primary CTA: #08090B ink on #83E83C = 13.2:1 AAA contrast */
 .brutal-btn--signal {
-  background: var(--acid);
-  border-color: var(--acid);
-  color: var(--acid-ink);
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
 }
 .brutal-btn--signal:hover {
-  background: var(--acid-hover);
-  border-color: var(--acid-hover);
-  color: var(--acid-ink);
+  background: var(--signal-hover);
+  border-color: var(--signal-hover);
+  color: var(--signal-ink);
 }
 .brutal-btn--ink {
   background: var(--ink);
@@ -388,6 +646,7 @@ html[data-theme="light"] .system-poly {
 .brutal-btn--ink:hover {
   opacity: 0.88;
   background: var(--ink);
+  color: var(--bg);
 }
 
 .link-arrow {
@@ -401,7 +660,7 @@ button:hover .link-arrow {
 
 /* ---------- 3D Multi-Plane Camera Stage (Cut 230) ---------- */
 .mp-viewport {
-  perspective: 1150px;
+  perspective: 1180px;
   perspective-origin: 50% 48%;
   background: #08090c;
   overflow: hidden;
@@ -432,45 +691,86 @@ button:hover .link-arrow {
 }
 
 .mp-scene[data-exploded="true"] .mp-layer {
-  border-color: rgba(131, 232, 60, 0.55);
-  background: rgba(8, 9, 11, 0.04);
+  border-color: var(--signal);
+  background: rgba(5, 5, 5, 0.04);
 }
 
 .mp-layer__tag {
   position: absolute;
   top: 0;
   left: 0;
-  padding: 0.16rem 0.45rem;
-  background: #83e83c;
-  color: #08090b;
+  padding: 0.18rem 0.5rem;
+  background: #050607;
+  color: #8bf236;
   font-family: var(--f-mono);
   font-size: 0.65rem;
   font-weight: 700;
+  border-right: 1px solid #8bf236;
+  border-bottom: 1px solid #8bf236;
   opacity: 0;
   transition: opacity 0.28s ease;
+}
+
+html[data-theme="light"] .mp-layer__tag {
+  background: #002bff;
+  color: #ffffff;
+  border-color: #ffffff;
 }
 
 .mp-scene[data-exploded="true"] .mp-layer__tag {
   opacity: 1;
 }
 
-/* ---------- Pegbar Flip Flash ---------- */
+/* ---------- Pegbar Flip & Chromatic Pulse ---------- */
 @keyframes pegbar-flash {
   0% { opacity: 0.55; }
-  35% { opacity: 1; }
+  35% { opacity: 1; color: var(--signal); }
   100% { opacity: 0.55; }
 }
 .pegbar-flash {
   animation: pegbar-flash 0.26s ease-out;
 }
 
-/* ---------- Director's Cut Index Sibling Dimming ---------- */
+@keyframes chromatic-pulse {
+  0% { box-shadow: -4px 0 0 rgba(0, 240, 255, 0.65), 4px 0 0 rgba(255, 46, 147, 0.65); }
+  100% { box-shadow: 0 0 0 transparent, 0 0 0 transparent; }
+}
+.chromatic-pulse {
+  animation: chromatic-pulse 0.28s ease-out;
+}
+
+/* ---------- Director's Cut Index Scanline Sweep & Sibling Dim ---------- */
+.work-row {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+.work-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--signal-soft);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.24s var(--ease);
+  pointer-events: none;
+}
+.work-row:hover::before,
+.work-row:focus-visible::before {
+  transform: scaleX(1);
+}
+.work-row > * {
+  position: relative;
+  z-index: 1;
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .works-index:has(.work-row:hover) .work-row:not(:hover) {
-    opacity: 0.35;
+    opacity: 0.42;
   }
   .works-grid-view:has(.work-card:hover) .work-card:not(:hover) {
-    opacity: 0.45;
+    opacity: 0.52;
   }
 }
 
@@ -524,7 +824,7 @@ button:hover .link-arrow {
   }
 }
 
-/* ---------- Floating Cursor-Following Chamfered Preview ---------- */
+/* ---------- Floating Cursor Preview ---------- */
 .floating-preview {
   position: fixed;
   top: 0;
@@ -533,12 +833,11 @@ button:hover .link-arrow {
   width: 420px;
   height: 245px;
   pointer-events: none;
-  border: 2px solid var(--acid);
-  background: #08090b;
+  border: 2px solid var(--signal);
+  background: #050505;
   overflow: hidden;
   will-change: transform, opacity;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(0, 0, 0, 0.45);
 }
 
 /* ---------- Toast ---------- */
@@ -549,14 +848,15 @@ button:hover .link-arrow {
   transform: translate(-50%, 16px);
   z-index: 1500;
   padding: 0.7rem 1.2rem;
-  background: var(--acid);
-  color: var(--acid-ink);
+  border: 1px solid var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 700;
   opacity: 0;
   pointer-events: none;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
   transition: opacity 0.16s, transform 0.24s var(--spring-snappy);
-  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
 }
 .toast-bar.is-visible {
   opacity: 1;
@@ -581,6 +881,17 @@ button:hover .link-arrow {
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+  .system-poly,
+  .hero-glyph-big,
+  .hero-cel-shard,
+  .system-target-ring,
+  .system-hex-cluster {
+    transform: none !important;
+  }
+  .chromatic-slice {
+    opacity: 0.2 !important;
+    transform: none !important;
+  }
 }
 
 /* ---------- Print 1-Page Studio Resume ---------- */
@@ -589,27 +900,30 @@ button:hover .link-arrow {
   html[data-theme="light"] {
     --bg: #ffffff;
     --bg-elevated: #ffffff;
-    --ink: #08090b;
+    --ink: #050505;
     --ink-soft: #222222;
     --ink-muted: #555555;
     --line: #d4d4d4;
     --line-strong: #999999;
-    --acid: #1f6b00;
-    --acid-ink: #ffffff;
-    --acid-text: #1f6b00;
-    --blue: #1d4ed8;
+    --signal: #002bff;
+    --signal-ink: #ffffff;
+    --blue: #c81e0c;
   }
   .scroll-progress,
   .system-backdrop,
+  .system-rail,
+  .kinetic-sparks-layer,
   .site-header,
   #multiplane,
   #breakdown,
   #works,
   .reel-stage,
+  .hero-backdrop-glyphs,
+  .hero-cel-shard,
   .cv-row,
   .toast-bar,
   .floating-preview,
-  .hazard-stripe {
+  .checker-strip {
     display: none !important;
   }
 }

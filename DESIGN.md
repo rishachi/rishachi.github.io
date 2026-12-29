@@ -1,40 +1,23 @@
-# DESIGN.md — Phat Tran (RiSH) Portfolio (v9.0)
+# DESIGN.md — RiSH Portfolio v10.0 ("SYSTEM // Kinetic Anime Dossier × Cobalt Collage")
 
-## Overview
+## Aesthetic Direction
+v10.0 fuses three visual references into one disciplined, dual-theme 2D anime portfolio system with zero fabricated artwork or credits:
+1. **Default Theme — Acid Dark (`:root`, "SYSTEM")**: Matte obsidian `#050607`, electric acid lime `#8BF236` (`14.6:1` contrast with `#050505` dark ink on signal surfaces), cyber cyan `#5CE1E6`, CRT micro-scanline grid, scroll-driven stepped chamfered polygon slabs, `1px` orthogonal/45° SVG circuit routing traces, cascading wireframe hexagons, vertical right-edge `SYSTEM // 001..005` + `[SCROLL]` + barcode telemetry rail, and velocity-reactive chromatic prism flash streaks.
+2. **Alternate Theme — Cobalt Collage (`data-theme="light"`, 1-click toggle)**: Stark white `#FFFFFF`, electric cobalt `#002BFF` (`7.1:1` contrast with `#FFFFFF` text), pitch black `#050505`, editorial crimson `#C81E0C`, `28px` blueprint graph-paper grid, micro-checkerboard seam strips, 4-point starburst marks, and concentric target rings.
+3. **Editorial Anime Dossier Details**: Oversized scattered wireframe backdrop glyphs (`原画 24FPS`), oblique production tag ribbon, interactive **3-vertical-crop `DETAIL SHOT` strip** sliced from Phat's own real cuts (`c278-poster.webp`, `golden-hour-poster.webp`, `c230-poster.webp`), parallax transparent character cel shard (`c230-cel-a.webp`), and crisp 4-point starburst click sparks (`KineticSparks.jsx`).
 
-**Design Concept:** **Cyber-Acid `SYSTEM` Director** — inspired by Takayuki Yoshida's `SYSTEM` motion graphic aesthetic (deep obsidian `#08090b`, electric acid-lime `#83e83c`, stark white `#ffffff`, orthogonal `1px` circuit traces, registration crosshairs `+`, chamfered polygon masks, diagonal hazard stripes, cascading hexagons, and vertical outlined `(SCROLL)`) combined with **cropped shards of Phat's own hand-drawn anime cuts**, a **3D Multi-Plane Camera Stage (Cut 230)**, and **Director's Cut Index** with floating cursor-following 24fps video preview.
+## Contrast Guarantees (WCAG AA >= 4.5:1)
+- **Acid Dark (`#050607`)**: `--signal` (`#8BF236`) ALWAYS pairs with `--signal-ink` (`#050505`, `14.6:1`). Body ink `#FFFFFF` (`20.4:1`), muted ink `#A1ADA0` (`8.7:1`), cyan `--blue` (`#5CE1E6`, `12.8:1`).
+- **Cobalt Collage (`#FFFFFF`)**: `--signal` (`#002BFF`) ALWAYS pairs with `--signal-ink` (`#FFFFFF`, `7.1:1`). Body ink `#050505` (`20.4:1`), muted ink `#444B5E` (`8.4:1`), crimson `--blue` (`#C81E0C`, `6.0:1`).
 
-**Stack:** Vite + React 19 + Tailwind CSS v4 + Radix UI (`@radix-ui/react-dialog`, `@radix-ui/react-tabs`, `shadcn/ui` pattern).
+## Artwork Fidelity & Motion Safety
+- Video showreel, Cut Breakdown stages, Multi-Plane 3D layers, and Lightbox artwork stay 100% opaque, sharp, and untinted.
+- Scroll-driven backdrop slabs, floating cutout shards, scanlines, and optional 100-frame SVG guide use `pointer-events: none`.
+- Respects `prefers-reduced-motion: reduce` (freezes scroll/pointer transforms, disables click sparks, disables autoplay).
+- Outer floating cel shard and right-edge vertical telemetry rail hide below `xl` (`1280px`) to prevent any mobile `390×844` overflow.
 
-## Palette
-
-```yaml
-cyber-acid-dark-default:
-  bg: "#08090b"
-  bg-elevated: "#111316"
-  ink: "#ffffff"
-  ink-soft: "#d7dbe0"
-  ink-muted: "#a1a6ae"
-  acid: "#83e83c"          # #08090b ink = 13.2:1 AAA
-  acid-text: "#83e83c"     # >= 12:1 on #08090b
-  blue: "#60a5fa"
-
-inverted-white:
-  bg: "#f7f8f5"
-  bg-elevated: "#eceee9"
-  ink: "#08090b"
-  ink-soft: "#26292e"
-  ink-muted: "#4b5056"
-  acid: "#83e83c"          # #08090b ink = 13.2:1 AAA
-  acid-text: "#1f6b00"     # >= 6.2:1 on #f7f8f5
-  blue: "#1d4ed8"
-```
-
-## Key Features
-
-- **SYSTEM // 001 Kinetic Collage Hero:** Auto-playing 24fps Showreel framed in a chamfered screening plate paired with 4 clickable cropped anime cut shards (`C278`, `C230`, `C185A`, `C289`), hazard ticks, real micro-telemetry, and vertical outlined `(SCROLL)` cue.
-- **002 // Z-DEPTH 3D Multi-Plane Stage (Cut 230):** Interactive 5-layer CSS 3D parallax (`BG_xa`, `Mid Pines`, `Demon A1`, `Figure B13`, `FG Grass`) with explode toggle and per-layer visibility.
-- **003 // PIPELINE Cut Breakdown:** Radix Tabs, 3-hole anime pegbar (`タップ穴`), damped spring Split Wipe, Light Table onion-skin (`0–100%`), and Flip A/B (`指パラ`).
-- **004 // ARCHIVE Works:** 16 cuts (`4` Layout / `6` Genga / `6` Douga & Paint) in Director's Cut Index (with floating 60fps spring-tracked live 24fps preview) + 1-click zero-orphan 12-column Grid toggle.
-- **005 // CONTACT Colophon:** 1-click copy email + live ICT/JST clocks + verified KeyFrame Staff List link.
-- **Accessibility:** WCAG AA/AAA contrast across both themes, keyboard navigation (`, / . / F / Escape / Arrow keys`), `prefers-reduced-motion` guardrails, zero console/network errors, zero mobile overflow.
+## Dual Static Build (GitHub Pages Parity)
+- Vite input entry is `app.html` (`base: './'`).
+- `npm run build` runs `dualStaticBuild()` in `vite.config.js`:
+  - Emits compiled static bundle into `dist/` (renaming `dist/app.html` to `dist/index.html` and copying `assets/img`, `assets/video`, `assets/favicon.svg`, `data`, `.nojekyll`, `site.webmanifest`).
+  - Outside `GITHUB_ACTIONS`, syncs compiled `dist/index.html` -> `index.html` and `dist/assets/app/*` -> `assets/app/*` so both GitHub Pages Actions (`./dist`) and branch-root serving work identically.
