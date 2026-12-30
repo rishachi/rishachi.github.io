@@ -219,13 +219,45 @@ export default function App() {
       </main>
 
       <footer className="border-t border-[var(--line)]">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-6 text-[0.8rem] text-[var(--ink-muted)] sm:px-6 lg:px-8 xl:pr-12">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 pb-20 pt-6 text-[0.8rem] text-[var(--ink-muted)] sm:px-6 md:pb-6 lg:px-8 xl:pr-12">
           <span className="font-mono-num">{t('footer.copy')}</span>
           <a href="#hero" className="coarse-target inline-flex min-h-[28px] items-center font-bold hover:text-[var(--signal-text)]">
             {t('footer.top')}
           </a>
         </div>
       </footer>
+
+      {/* Mobile safe-area quick-jump nav */}
+      <nav data-mobile-nav aria-label="Mobile quick navigation" className="mobile-quick-nav grid grid-cols-4 md:hidden">
+        {[
+          { id: 'hero', key: 'nav.reel', code: '01' },
+          { id: 'breakdown', key: 'nav.breakdown', code: '03' },
+          { id: 'works', key: 'nav.works', code: '04' },
+          { id: 'contact', key: 'nav.contact', code: '05' },
+        ].map((item) => {
+          const isCur = (activeSection.id === 'multiplane' ? 'hero' : activeSection.id) === item.id;
+          return (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              aria-current={isCur ? 'location' : undefined}
+              className={cn(
+                'flex min-h-[50px] flex-col items-center justify-center gap-0.5 text-[0.68rem] font-bold transition-colors',
+                isCur
+                  ? 'bg-[var(--signal)] text-[var(--signal-ink)]'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
+              )}
+            >
+              <span className="font-mono-num text-[0.58rem] opacity-80">{item.code}</span>
+              <span className="truncate">{t(item.key)}</span>
+            </a>
+          );
+        })}
+      </nav>
+
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {`${activeFilter} | ${activeCutId || ''}`}
+      </div>
 
       <ScreeningLightbox
         t={t}

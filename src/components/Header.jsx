@@ -41,6 +41,7 @@ export default function Header({ t, lang, setLang, theme, activeSection, toggleT
               <a
                 key={item.id}
                 href={`#${item.id}`}
+                aria-current={active ? 'location' : undefined}
                 className={cn(
                   'coarse-target relative inline-flex min-h-[32px] items-center whitespace-nowrap px-3 text-[0.8rem] font-bold tracking-tight transition-colors',
                   active ? 'text-[var(--signal-text)]' : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'

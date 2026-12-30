@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from './ui/Dialog';
 import { FPS, FRAME_SEC, cn, formatXSheet, prefersReducedMotion } from '../lib/utils';
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconGrid,
+  IconPause,
+  IconPlay,
+  IconStepBack,
+  IconStepForward,
+} from './ui/Icons';
 
 export default function ScreeningLightbox({ t, localized, list, index, onClose, onNavigate }) {
   const open = index >= 0 && list.length > 0;
@@ -106,7 +115,8 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
                   onClick={() => onNavigate(index - 1)}
                   className="brutal-btn min-h-[32px] px-2.5 text-[0.76rem]"
                 >
-                  ← <span className="hidden sm:inline">{t('lb.prev')}</span>
+                  <IconArrowLeft size={13} />
+                  <span className="hidden sm:inline">{t('lb.prev')}</span>
                 </button>
                 <button
                   type="button"
@@ -115,7 +125,8 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
                   onClick={() => onNavigate(index + 1)}
                   className="brutal-btn min-h-[32px] px-2.5 text-[0.76rem]"
                 >
-                  <span className="hidden sm:inline">{t('lb.next')}</span> →
+                  <span className="hidden sm:inline">{t('lb.next')}</span>
+                  <IconArrowRight size={13} />
                 </button>
                 <DialogClose asChild>
                   <button
@@ -169,10 +180,10 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
                   >
-                    <rect x="50" y="28" width="900" height="506" fill="none" stroke="#82A6FF" strokeWidth="1.2" opacity="0.82" />
-                    <rect x="100" y="56" width="800" height="450" fill="none" stroke="#FF4D4D" strokeWidth="1" strokeDasharray="6 6" opacity="0.72" />
-                    <line x1="472" y1="281" x2="528" y2="281" stroke="#82A6FF" strokeWidth="1.3" opacity="0.95" />
-                    <line x1="500" y1="253" x2="500" y2="309" stroke="#82A6FF" strokeWidth="1.3" opacity="0.95" />
+                    <rect x="50" y="28" width="900" height="506" fill="none" stroke="var(--guide-action)" strokeWidth="1.2" opacity="0.82" />
+                    <rect x="100" y="56" width="800" height="450" fill="none" stroke="var(--guide-title)" strokeWidth="1" strokeDasharray="6 6" opacity="0.72" />
+                    <line x1="472" y1="281" x2="528" y2="281" stroke="var(--guide-action)" strokeWidth="1.3" opacity="0.95" />
+                    <line x1="500" y1="253" x2="500" y2="309" stroke="var(--guide-action)" strokeWidth="1.3" opacity="0.95" />
                   </svg>
                 )}
               </div>
@@ -187,7 +198,8 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
                       onClick={() => stepFrame(-1)}
                       className="brutal-btn min-h-[32px] px-2.5 text-[0.76rem]"
                     >
-                      ‹ <span className="hidden sm:inline">{t('player.prevFrame')}</span>
+                      <IconStepBack size={13} />
+                      <span className="hidden sm:inline">{t('player.prevFrame')}</span>
                     </button>
                     <button
                       type="button"
@@ -197,7 +209,7 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
                       onClick={togglePlay}
                       className="brutal-btn brutal-btn--ink min-h-[32px] min-w-[40px] px-2.5 text-[0.76rem]"
                     >
-                      {playing ? '❚❚' : '▶'}
+                      {playing ? <IconPause size={13} /> : <IconPlay size={13} />}
                     </button>
                     <button
                       type="button"
@@ -206,7 +218,8 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
                       onClick={() => stepFrame(1)}
                       className="brutal-btn min-h-[32px] px-2.5 text-[0.76rem]"
                     >
-                      <span className="hidden sm:inline">{t('player.nextFrame')}</span> ›
+                      <span className="hidden sm:inline">{t('player.nextFrame')}</span>
+                      <IconStepForward size={13} />
                     </button>
                   </div>
 
@@ -225,6 +238,7 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
                         showGrid && 'border-[var(--signal)] bg-[var(--signal)] text-[var(--signal-ink)]'
                       )}
                     >
+                      <IconGrid size={12} />
                       {t('player.gridToggle')}
                     </button>
                     <button

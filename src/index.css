@@ -33,6 +33,16 @@
 
   --stage-cinema: #06070b;
   --compare-well: #edf1fa;
+  --guide-action: #82a6ff;
+  --guide-title: #ff6b6b;
+  --cinema-scrim: rgba(6, 7, 11, 0.92);
+  --preview-accent: #82a6ff;
+
+  --dur-micro: 120ms;
+  --dur-exit: 150ms;
+  --dur-ui: 220ms;
+  --dur-panel: 300ms;
+  --dur-stage: 580ms;
 
   /* Background architectural layer tokens */
   --grid-line: rgba(13, 37, 245, 0.075);
@@ -523,26 +533,52 @@ html[data-theme="noir"] {
 .duotone-cobalt {
   position: relative;
   overflow: hidden;
-  background: #0d25f5;
+  background: var(--bg-elevated);
 }
 .duotone-cobalt img {
-  filter: grayscale(1) contrast(1.16) brightness(1.04);
-  mix-blend-mode: screen;
-  transition: filter 0.24s var(--ease), mix-blend-mode 0.24s, transform 0.34s var(--spring-snappy);
+  transition: filter var(--dur-ui) var(--ease), mix-blend-mode var(--dur-ui), transform var(--dur-panel) var(--spring-snappy);
 }
-html[data-theme="noir"] .duotone-cobalt {
-  background: #172ea8;
+.collage-duotone {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-elevated);
 }
-html[data-theme="noir"] .duotone-cobalt img {
-  filter: grayscale(1) contrast(1.12) brightness(1.06);
-  mix-blend-mode: lighten;
+.collage-duotone img {
+  transition: filter var(--dur-ui) var(--ease), mix-blend-mode var(--dur-ui);
 }
 
-.detail-shot-card:hover .duotone-cobalt img,
-.detail-shot-card:focus-visible .duotone-cobalt img,
-.collage-duotone:hover img {
-  filter: none;
-  mix-blend-mode: normal;
+/* Desktop fine-pointer gets cobalt blueprint -> full-color reveal on hover; touch devices show vivid real art immediately */
+@media (hover: hover) and (pointer: fine) {
+  .duotone-cobalt {
+    background: #0d25f5;
+  }
+  .duotone-cobalt img {
+    filter: grayscale(1) contrast(1.16) brightness(1.04);
+    mix-blend-mode: screen;
+  }
+  html[data-theme="noir"] .duotone-cobalt {
+    background: #172ea8;
+  }
+  html[data-theme="noir"] .duotone-cobalt img {
+    filter: grayscale(1) contrast(1.12) brightness(1.06);
+    mix-blend-mode: lighten;
+  }
+  .detail-shot-card:hover .duotone-cobalt img,
+  .detail-shot-card:focus-visible .duotone-cobalt img,
+  .collage-duotone:hover img {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+  .collage-duotone {
+    background: var(--signal);
+  }
+  .collage-duotone img {
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: screen;
+  }
+  .collage-duotone:hover {
+    background: #ffffff;
+  }
 }
 
 .detail-shot-card {
@@ -550,26 +586,12 @@ html[data-theme="noir"] .duotone-cobalt img {
   border: 1px solid var(--line-strong);
   overflow: hidden;
   background: var(--bg-elevated);
-  transition: transform 0.26s var(--spring-snappy), border-color 0.16s ease, box-shadow 0.2s ease;
+  transition: transform var(--dur-ui) var(--spring-snappy), border-color var(--dur-micro) ease, box-shadow var(--dur-ui) ease;
 }
 .detail-shot-card:hover {
   transform: translateY(-2px);
   border-color: var(--signal);
   box-shadow: 0 10px 26px -10px rgba(13, 37, 245, 0.45);
-}
-
-.collage-duotone {
-  position: relative;
-  overflow: hidden;
-  background: var(--signal);
-}
-.collage-duotone img {
-  filter: grayscale(1) contrast(1.15);
-  mix-blend-mode: screen;
-  transition: filter 0.25s ease, mix-blend-mode 0.25s ease;
-}
-.collage-duotone:hover {
-  background: #ffffff;
 }
 
 /* ---------- Corner Drafting Crosshairs ---------- */
@@ -955,6 +977,29 @@ button:hover .link-arrow {
   }
 }
 
+/* ---------- Frame Step Tactile Pulse ---------- */
+@keyframes tick-pulse {
+  0% { opacity: 0.45; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.tick-pulse {
+  display: inline-block;
+  animation: tick-pulse var(--dur-micro) ease-out;
+}
+
+/* ---------- Mobile Safe-Area Quick-Jump Nav ---------- */
+.mobile-quick-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--ink);
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+}
+
 /* ---------- Print 1-Page Studio Resume ---------- */
 @media print {
   :root,
@@ -976,6 +1021,7 @@ button:hover .link-arrow {
   .system-rail,
   .kinetic-sparks-layer,
   .site-header,
+  .mobile-quick-nav,
   #multiplane,
   #breakdown,
   #works,

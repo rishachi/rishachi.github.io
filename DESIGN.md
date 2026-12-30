@@ -24,3 +24,11 @@ v11.0 synthesizes the two uploaded Japanese-Swiss / Y2K cobalt collage reference
 
 ## Dual Static Build
 Vite input entry is `app.html` (`base: './'`). `npm run build` outputs to `dist/` and syncs compiled `index.html` + `assets/app/*` to the repo root outside `GITHUB_ACTIONS` for GitHub Pages branch/Actions parity.
+
+## v11.1 `ui-ux-pro-max` Hardening
+- Global skill installed at `C:\Users\Rish\.agents\skills\ui-ux-pro-max\`; reconciled design system persisted at `design-system/rish-portfolio/MASTER.md`.
+- Unified stroke-consistent SVG icon module (`src/components/ui/Icons.jsx`) replacing mismatched Unicode glyphs across transport, navigation, breakdown, works, and contact controls.
+- Context-aware duration tokens (`--dur-micro`..`--dur-stage`) & semantic frame-guide tokens (`--guide-action`, `--guide-title`, `--cinema-scrim`).
+- Touch-first duotone: `.duotone-cobalt` and `.collage-duotone` apply cobalt blueprint hover-reveal on `@media (hover: hover) and (pointer: fine)` while touch/mobile displays vivid real cuts immediately.
+- GPU-composited animations: `SPLIT RATIO` uses `scaleX(...)` and `Z-STACK` staircase uses `translate3d(...)`.
+- Accessibility & mobile nav: `aria-current="location"`, `.sr-only` `aria-live="polite"` announcer, safe-area pinned 4-item `[data-mobile-nav]` (`min-h-[50px]`), tactile `copied` icon swap (`IconCopy` -> `IconCheck`).

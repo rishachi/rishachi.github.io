@@ -97,7 +97,7 @@ async function run() {
     await new Promise((r) => setTimeout(r, 450));
 
     // 1. Default Hero: ECHO Cobalt Paper (light) + Contrast + Fractured Grid + Checkerboard
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v16-hero-cobalt-paper.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v17-hero-cobalt-paper.png') });
     const heroChecks = await page.evaluate((fnSrc) => {
       const getContrast = new Function(`return (${fnSrc})()`);
       const video = document.getElementById('reel-video');
@@ -108,6 +108,13 @@ async function run() {
         theme: document.documentElement.dataset.theme || 'paper',
         hasBackdrop: Boolean(document.querySelector('[data-system-backdrop]')),
         hasCheckerWave: Boolean(document.querySelector('[data-checker-wave]')),
+        hasSvgTransport: Boolean(
+          document.querySelector('[data-reel-play] svg') &&
+          document.querySelector('[data-reel-prev] svg') &&
+          document.querySelector('[data-reel-next] svg') &&
+          document.querySelector('[data-copy-email] svg')
+        ),
+        hasAriaCurrent: Boolean(document.querySelector('header nav a[aria-current="location"]')),
         detailCount: document.querySelectorAll('[data-detail-shot]').length,
         detailLoaded: detailImgs.length === 3 && detailImgs.every((img) => img.naturalWidth > 0),
         muted: video?.muted,
@@ -124,6 +131,8 @@ async function run() {
       heroChecks.theme !== 'paper' ||
       !heroChecks.hasBackdrop ||
       !heroChecks.hasCheckerWave ||
+      !heroChecks.hasSvgTransport ||
+      !heroChecks.hasAriaCurrent ||
       heroChecks.detailCount !== 3 ||
       !heroChecks.detailLoaded ||
       !heroChecks.playingOrReady ||
@@ -204,7 +213,7 @@ async function run() {
     if (noirAudit.theme !== 'noir' || Object.values(noirAudit.contrast).some((v) => v === null || v < 4.5)) {
       throw new Error(`Noir theme check failed: ${JSON.stringify(noirAudit)}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v16-hero-cobalt-noir.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v17-hero-cobalt-noir.png') });
 
     // Switch back to Cobalt Paper for remaining captures
     await page.click('[data-theme-toggle]');
@@ -223,7 +232,7 @@ async function run() {
     if (mpCount !== 5 || mpRailButtons !== 5 || mpExploded !== 'true' || scrollProgressVal <= 0.1) {
       throw new Error(`Multi-plane check failed: ${JSON.stringify({ mpCount, mpRailButtons, mpExploded, scrollProgressVal })}`);
     }
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v16-multiplane-3d-exploded.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v17-multiplane-3d-exploded.png') });
 
     // 4. JP Mode + Cut Breakdown Desk + Synchronized Split Ratio Gauge
     await page.click('[data-lang-btn="ja"]');
@@ -243,7 +252,7 @@ async function run() {
       splitVal: document.querySelector('[data-compare-knob]')?.getAttribute('aria-valuenow'),
       ratioText: document.querySelector('[data-bd-ratio]')?.textContent.trim(),
     }));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v16-breakdown-jp.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v17-breakdown-jp.png') });
     await page.click('[data-bd-mode="onion"]');
     await new Promise((r) => setTimeout(r, 150));
     const onionOk = await page.evaluate(() => Boolean(document.querySelector('[data-onion-bar]')));
@@ -292,14 +301,14 @@ async function run() {
     await page.waitForSelector('[data-floating-preview] video', { timeout: 3000 });
     await new Promise((r) => setTimeout(r, 450));
     const floatVisible = await page.evaluate(() => Boolean(document.querySelector('[data-floating-preview] video')));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v16-works-index-floating.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v17-works-index-floating.png') });
     await page.mouse.move(10, 10);
     await new Promise((r) => setTimeout(r, 200));
     const floatGone = await page.evaluate(() => !document.querySelector('[data-floating-preview]'));
 
     await page.click('[data-view-btn="grid"]');
     await new Promise((r) => setTimeout(r, 250));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v16-works-grid-paper.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v17-works-grid-paper.png') });
     console.log('[5. WORKS INDEX, FLOATING PREVIEW & GRID]', { filterCounts, floatVisible, floatGone });
     if (
       filterCounts.all !== 16 ||
@@ -325,7 +334,7 @@ async function run() {
     await page.keyboard.press('Period');
     await new Promise((r) => setTimeout(r, 200));
     const lbXsheet = await page.$eval('[data-lb-xsheet]', (el) => el.textContent.trim());
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v16-lightbox-24fps.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v17-lightbox-24fps.png') });
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.querySelector('[data-lightbox]'), { timeout: 2500 });
     console.log('[5B. RADIX LIGHTBOX 24FPS]', { lbXsheet });
@@ -339,11 +348,15 @@ async function run() {
     const contactState = await page.evaluate(() => ({
       ict: document.querySelector('[data-clock-ict]')?.textContent.trim(),
       jst: document.querySelector('[data-clock-jst]')?.textContent.trim(),
+      copiedAttr: document.querySelector('[data-copy-email]')?.getAttribute('data-copied'),
       toastVisible: document.querySelector('[data-toast]')?.classList.contains('is-visible'),
       creditsRows: document.querySelectorAll('[data-credits-body] tr').length,
     }));
     console.log('[6. CONTACT]', contactState);
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v16-contact-paper.png') });
+    if (contactState.copiedAttr !== 'true' || !contactState.toastVisible) {
+      throw new Error(`Contact copy check failed: ${JSON.stringify(contactState)}`);
+    }
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v17-contact-paper.png') });
 
     // 7. Hygiene, ARIA, Broken Imgs & URL Sync
     const audit = await page.evaluate(() => {
@@ -367,28 +380,37 @@ async function run() {
       throw new Error(`Audit failed: ${JSON.stringify({ ...audit, urlCards })}`);
     }
 
-    // 8. Mobile 390x844 Zero-Overflow (EN + JA)
-    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+    // 8. Mobile 390x844 Zero-Overflow + Quick-Jump Nav (EN + JA)
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, hasTouch: true });
     await page.goto(BASE_URL, { waitUntil: 'networkidle2' });
     await page.waitForSelector('[data-works-grid] [data-work-id]');
     await new Promise((r) => setTimeout(r, 300));
-    const mobileOverflowEn = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v16-mobile-390-hero.png') });
+    const mobileAudit = await page.evaluate(() => {
+      const links = [...document.querySelectorAll('[data-mobile-nav] a')];
+      return {
+        enOverflow: document.documentElement.scrollWidth > window.innerWidth,
+        navCount: links.length,
+        minNavH: links.length ? Math.min(...links.map((a) => Math.round(a.getBoundingClientRect().height))) : 0,
+      };
+    });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v17-mobile-390-hero.png') });
     await page.evaluate(() => document.getElementById('works').scrollIntoView({ behavior: 'instant' }));
     await new Promise((r) => setTimeout(r, 250));
-    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v16-mobile-390-works.png') });
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'v17-mobile-390-works.png') });
     await page.click('[data-lang-btn="ja"]');
     await new Promise((r) => setTimeout(r, 200));
     const mobileOverflowJa = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-    console.log('[8. MOBILE 390x844 OVERFLOW]', { en: mobileOverflowEn, ja: mobileOverflowJa });
-    if (mobileOverflowEn || mobileOverflowJa) throw new Error('Mobile horizontal overflow detected!');
+    console.log('[8. MOBILE 390x844 AUDIT]', { ...mobileAudit, jaOverflow: mobileOverflowJa });
+    if (mobileAudit.enOverflow || mobileOverflowJa || mobileAudit.navCount !== 4 || mobileAudit.minNavH < 44) {
+      throw new Error(`Mobile audit failed: ${JSON.stringify({ ...mobileAudit, jaOverflow: mobileOverflowJa })}`);
+    }
 
     console.log('[9. ERRORS]', { consoleErrors, failedRequests });
     if (consoleErrors.length || failedRequests.length) {
       throw new Error(`Errors detected: ${JSON.stringify({ consoleErrors, failedRequests })}`);
     }
 
-    console.log('\n=== ALL V11.0 ECHO COBALT X-SHEET CHECKS PASSED! ===');
+    console.log('\n=== ALL V11.1 UI/UX PRO MAX CHECKS PASSED! ===');
   } finally {
     await browser.close();
   }

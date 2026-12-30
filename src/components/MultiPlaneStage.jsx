@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { cn, createSpring, prefersReducedMotion } from '../lib/utils';
+import { IconLayers } from './ui/Icons';
 
 const LAYERS = [
   { id: 'bg', tag: 'Z01 BG', label: 'BG_xa', src: 'assets/img/layers/c230-bg.webp', zExploded: -95, parallax: 6, scrollShift: -10 },
@@ -121,6 +122,7 @@ export default function MultiPlaneStage({ t }) {
             onClick={handleExplode}
             className={cn('brutal-btn', exploded ? 'brutal-btn--ink' : 'brutal-btn--signal')}
           >
+            <IconLayers size={14} />
             {exploded ? t('multiplane.flatten') : t('multiplane.explode')}
           </button>
         </div>
@@ -194,7 +196,7 @@ export default function MultiPlaneStage({ t }) {
               <span className="text-[var(--signal-text)]">{activeCount}/5</span>
             </div>
 
-            <div className="flex flex-row gap-1.5 lg:flex-col">
+            <div className="flex flex-row gap-1.5 lg:flex-col lg:pr-7">
               {[...LAYERS].reverse().map((layer, idx) => {
                 const isOn = visible[layer.id];
                 const insetPx = exploded ? (idx * 7) : 0;
@@ -204,9 +206,9 @@ export default function MultiPlaneStage({ t }) {
                     type="button"
                     aria-pressed={isOn}
                     onClick={() => toggleLayer(layer.id)}
-                    style={{ marginLeft: `${insetPx}px` }}
+                    style={{ transform: `translate3d(${insetPx}px, 0, 0)` }}
                     className={cn(
-                      'font-mono-num flex flex-1 items-center justify-between border px-2 py-2 text-[0.62rem] font-bold transition-all',
+                      'font-mono-num flex flex-1 items-center justify-between border px-2 py-2 text-[0.62rem] font-bold transition-[transform,opacity,background-color,border-color] duration-200',
                       isOn
                         ? 'border-[var(--signal)] bg-[var(--signal)] text-[var(--signal-ink)]'
                         : 'border-[var(--line)] bg-transparent text-[var(--ink-muted)] opacity-55'

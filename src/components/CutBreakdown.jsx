@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Tabs, TabsList, TabsTrigger } from './ui/Tabs';
 import { STAGE_KEYS, cn, createSpring, prefersReducedMotion } from '../lib/utils';
+import { IconSwap } from './ui/Icons';
 
 export default function CutBreakdown({ t, localized, breakdowns, activeCutId, setActiveCutId }) {
   const activeCuts = breakdowns.filter((b) => b.enabled !== false);
@@ -159,6 +160,7 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
                   flipped && 'border-[var(--blue)] bg-[var(--blue-soft)] text-[var(--blue-ink)]'
                 )}
               >
+                <IconSwap size={13} />
                 {t('breakdown.flip')}
               </button>
             </div>
@@ -261,9 +263,9 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
                         else if (e.key === 'Home') { e.preventDefault(); updateSplit(2); }
                         else if (e.key === 'End') { e.preventDefault(); updateSplit(98); }
                       }}
-                      className="pointer-events-auto absolute left-1/2 top-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center border-2 border-[var(--ink)] bg-[var(--signal)] text-[0.82rem] font-bold text-white"
+                      className="pointer-events-auto absolute left-1/2 top-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center border-2 border-[var(--ink)] bg-[var(--signal)] text-white"
                     >
-                      ⇆
+                      <IconSwap size={14} />
                     </div>
                   </div>
                 )}
@@ -374,14 +376,10 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
                 <span className="text-[var(--ink-muted)]">{t('breakdown.ratioLabel')}</span>
                 <span className="text-[var(--signal-text)]">A {ratioA}% / B {ratioB}%</span>
               </div>
-              <div className="flex h-2.5 w-full overflow-hidden border border-[var(--ink)] bg-[var(--bg-subtle)]">
+              <div className="relative h-2.5 w-full overflow-hidden border border-[var(--ink)] bg-[var(--ink)]">
                 <div
-                  className="h-full bg-[var(--signal)] transition-all duration-100"
-                  style={{ width: `${ratioA}%` }}
-                />
-                <div
-                  className="h-full bg-[var(--ink)] transition-all duration-100"
-                  style={{ width: `${ratioB}%` }}
+                  className="h-full w-full origin-left bg-[var(--signal)] transition-transform duration-100 will-change-transform"
+                  style={{ transform: `scaleX(${ratioA / 100})` }}
                 />
               </div>
             </div>

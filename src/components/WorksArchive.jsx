@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { Tabs, TabsList, TabsTrigger } from './ui/Tabs';
 import { cn, createSpring, prefersReducedMotion } from '../lib/utils';
+import { IconArrowUpRight, IconPlay } from './ui/Icons';
 
 const PREVIEW_W = 420;
 const PREVIEW_H = 245;
 
-function GridCard({ item, idx, t, localized, onOpen }) {
+const GridCard = memo(function GridCard({ item, idx, t, localized, onOpen }) {
   const [hovering, setHovering] = useState(false);
 
   return (
@@ -57,8 +58,9 @@ function GridCard({ item, idx, t, localized, onOpen }) {
           />
         )}
         {item.type === 'video' && (
-          <span className="font-mono-num absolute right-2 top-2 z-[2] bg-[var(--signal)] px-2 py-0.5 text-[0.64rem] font-bold text-[var(--signal-ink)]">
-            {t('works.videoBadge')}
+          <span className="font-mono-num absolute right-2 top-2 z-[2] inline-flex items-center gap-1 bg-[var(--signal)] px-2 py-0.5 text-[0.64rem] font-bold text-[var(--signal-ink)]">
+            <IconPlay size={9} />
+            {t('works.videoBadge').replace(/^▶\s*/, '')}
           </span>
         )}
       </div>
@@ -72,14 +74,14 @@ function GridCard({ item, idx, t, localized, onOpen }) {
         </div>
         <div className="flex items-baseline justify-between gap-3 text-[0.78rem] text-[var(--ink-muted)]">
           <span>{localized(item.role)}</span>
-          <span className="shrink-0 font-bold text-[var(--ink-soft)]">
-            {t('works.openHint')} <span className="link-arrow" aria-hidden="true">↗</span>
+          <span className="inline-flex shrink-0 items-center gap-1 font-bold text-[var(--ink-soft)]">
+            {t('works.openHint')} <IconArrowUpRight size={12} className="link-arrow" />
           </span>
         </div>
       </div>
     </button>
   );
-}
+});
 
 export default function WorksArchive({
   t,
@@ -259,11 +261,15 @@ export default function WorksArchive({
               </span>
               <span className="font-mono-num flex items-center justify-end gap-2 text-[0.74rem] text-[var(--ink-muted)]">
                 {item.type === 'video' && (
-                  <span className="font-bold text-[var(--blue)]">▶ 24</span>
+                  <span className="inline-flex items-center gap-1 font-bold text-[var(--blue)]">
+                    <IconPlay size={9} /> 24
+                  </span>
                 )}
                 <span>{item.year}</span>
               </span>
-              <span className="link-arrow text-right text-[0.95rem] font-bold text-[var(--ink-soft)]" aria-hidden="true">↗</span>
+              <span className="flex justify-end text-[var(--ink-soft)]">
+                <IconArrowUpRight size={14} className="link-arrow" />
+              </span>
             </button>
           ))}
         </div>

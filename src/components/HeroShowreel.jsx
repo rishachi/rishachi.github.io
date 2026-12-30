@@ -1,5 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FPS, FRAME_SEC, cn, formatXSheet, prefersReducedMotion } from '../lib/utils';
+import {
+  IconArrowUpRight,
+  IconGrid,
+  IconPause,
+  IconPlay,
+  IconStepBack,
+  IconStepForward,
+  IconVolumeOff,
+  IconVolumeOn,
+} from './ui/Icons';
 
 const DETAIL_SHOTS = [
   {
@@ -43,19 +53,19 @@ function FrameGuideOverlay() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
     >
-      <rect x="50" y="21" width="900" height="378" fill="none" stroke="#82A6FF" strokeWidth="1.2" opacity="0.82" />
-      <rect x="100" y="42" width="800" height="336" fill="none" stroke="#FF4D4D" strokeWidth="1" strokeDasharray="6 6" opacity="0.72" />
+      <rect x="50" y="21" width="900" height="378" fill="none" stroke="var(--guide-action)" strokeWidth="1.2" opacity="0.82" />
+      <rect x="100" y="42" width="800" height="336" fill="none" stroke="var(--guide-title)" strokeWidth="1" strokeDasharray="6 6" opacity="0.72" />
       <line x1="333" y1="0" x2="333" y2="420" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.28" />
       <line x1="667" y1="0" x2="667" y2="420" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.28" />
       <line x1="0" y1="140" x2="1000" y2="140" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.28" />
       <line x1="0" y1="280" x2="1000" y2="280" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.28" />
-      <line x1="472" y1="210" x2="528" y2="210" stroke="#82A6FF" strokeWidth="1.3" opacity="0.95" />
-      <line x1="500" y1="186" x2="500" y2="234" stroke="#82A6FF" strokeWidth="1.3" opacity="0.95" />
-      <circle cx="500" cy="210" r="10" fill="none" stroke="#82A6FF" strokeWidth="1" opacity="0.9" />
-      <text x="58" y="38" fill="#82A6FF" fontFamily="monospace" fontSize="11" fontWeight="700" opacity="0.95">
+      <line x1="472" y1="210" x2="528" y2="210" stroke="var(--guide-action)" strokeWidth="1.3" opacity="0.95" />
+      <line x1="500" y1="186" x2="500" y2="234" stroke="var(--guide-action)" strokeWidth="1.3" opacity="0.95" />
+      <circle cx="500" cy="210" r="10" fill="none" stroke="var(--guide-action)" strokeWidth="1" opacity="0.9" />
+      <text x="58" y="38" fill="var(--guide-action)" fontFamily="monospace" fontSize="11" fontWeight="700" opacity="0.95">
         100F // ACTION SAFE
       </text>
-      <text x="108" y="59" fill="#FF6B6B" fontFamily="monospace" fontSize="10" fontWeight="600" opacity="0.9">
+      <text x="108" y="59" fill="var(--guide-title)" fontFamily="monospace" fontSize="10" fontWeight="600" opacity="0.9">
         TITLE SAFE
       </text>
     </svg>
@@ -268,7 +278,7 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
               rel="noopener"
               className="coarse-target inline-flex min-h-[36px] items-center gap-1 border-b border-[var(--blue-soft)] text-[0.82rem] font-bold text-[var(--blue)] transition-colors hover:border-[var(--blue)]"
             >
-              @Ri_Shachi on X <span className="link-arrow" aria-hidden="true">↗</span>
+              @Ri_Shachi on X <IconArrowUpRight size={13} className="link-arrow" />
             </a>
           </div>
         </div>
@@ -349,6 +359,7 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
                 showGrid && 'border-[var(--signal)] bg-[var(--signal)] text-[var(--signal-ink)]'
               )}
             >
+              <IconGrid size={12} />
               {t('player.gridToggle')}
             </button>
             <a
@@ -357,7 +368,7 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
               rel="noopener"
               className="coarse-target inline-flex min-h-[32px] items-center gap-1 whitespace-nowrap text-[0.76rem] font-bold text-[var(--ink-muted)] transition-colors hover:text-[var(--signal-text)]"
             >
-              {t('player.youtubeFallback')} <span className="link-arrow" aria-hidden="true">↗</span>
+              {t('player.youtubeFallback')} <IconArrowUpRight size={12} className="link-arrow" />
             </a>
           </div>
         </div>
@@ -435,7 +446,7 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
                 onClick={() => stepFrame(-1)}
                 className="brutal-btn min-h-[32px] px-2.5 text-[0.76rem]"
               >
-                <span aria-hidden="true">‹</span>
+                <IconStepBack size={13} />
                 <span className="hidden sm:inline">{t('player.prevFrame')}</span>
               </button>
               <button
@@ -446,7 +457,9 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
                 onClick={togglePlay}
                 className="brutal-btn brutal-btn--ink min-h-[32px] min-w-[40px] px-2.5 text-[0.76rem]"
               >
-                <span data-reel-play-label>{playing ? '❚❚' : '▶'}</span>
+                <span data-reel-play-label className="inline-flex items-center">
+                  {playing ? <IconPause size={13} /> : <IconPlay size={13} />}
+                </span>
               </button>
               <button
                 type="button"
@@ -457,7 +470,7 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
                 className="brutal-btn min-h-[32px] px-2.5 text-[0.76rem]"
               >
                 <span className="hidden sm:inline">{t('player.nextFrame')}</span>
-                <span aria-hidden="true">›</span>
+                <IconStepForward size={13} />
               </button>
             </div>
 
@@ -496,6 +509,7 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
                 }}
                 className="brutal-btn min-h-[32px] px-2.5 text-[0.76rem]"
               >
+                {muted ? <IconVolumeOff size={13} /> : <IconVolumeOn size={13} />}
                 <span data-reel-mute-label>{muted ? t('player.unmute') : t('player.mute')}</span>
               </button>
             </div>
