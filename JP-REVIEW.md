@@ -305,3 +305,15 @@ This document lists all new and updated Japanese strings introduced in the `port
 | `hero.detailLabel` | `ディテールカット` | DETAIL SHOT | Label for the 3-vertical-crop real cut close-up strip |
 | `player.gridToggle` | `フレームガイド` | Frame Guide | Toggle button for 100-frame anime safe-area and thirds crosshair SVG overlay |
 | `multiplane.scrollHint` | `スクロール・カーソルで視差移動、各レイヤー切替・3D展開` | Scroll or move cursor for 2.5D depth, toggle layers or explode in 3D | Scroll-linked parallax guidance |
+
+---
+
+### 21. v11.0 ECHO // Cobalt X-Sheet Kinetic Collage (2026-12-30)
+- **Location**: `data/i18n.json` (`ja` locale)
+
+| Key | Japanese Text | English Meaning | Notes |
+| :--- | :--- | :--- | :--- |
+| `header.themePaper` / `header.themeDark` | `白紙 (青)` / `暗室 (藍)` | Paper / Noir | Default Cobalt Paper (light) vs Cobalt Noir (dark) theme switcher |
+| `hero.manifesto` | `24FPS デジタル作画 / 手描きカット集` | 24FPS DIGITAL PIPELINE / HAND-DRAWN CUTS | Editorial pitch-black ribbon statement above hero summary |
+| `breakdown.ratioLabel` | `比較比率` | SPLIT RATIO | Live synchronized split-wipe / onion-skin percentage gauge in spec sidebar |
+| `multiplane.depthRail` | `Z深度構成` | Z-STACK | Synchronized vertical 5-plane depth indicator rail |

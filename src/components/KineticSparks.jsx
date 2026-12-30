@@ -16,7 +16,7 @@ export default function KineticSparks() {
       setSparks((prev) => [...prev.slice(-5), spark]);
       window.setTimeout(() => {
         setSparks((prev) => prev.filter((item) => item.id !== id));
-      }, 360);
+      }, 380);
     };
 
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
@@ -33,12 +33,13 @@ export default function KineticSparks() {
           className="kinetic-spark"
           style={{ left: `${s.x}px`, top: `${s.y}px` }}
         >
-          <svg viewBox="0 0 64 64" width="64" height="64" fill="none">
-            <circle cx="32" cy="32" r="18" stroke="var(--signal)" strokeWidth="1.5" />
+          <svg viewBox="0 0 68 68" width="68" height="68" fill="none">
+            <circle cx="34" cy="34" r="20" stroke="var(--signal-text)" strokeWidth="1.2" strokeDasharray="4 4" />
+            <circle cx="34" cy="34" r="10" stroke="var(--crimson)" strokeWidth="1" opacity="0.75" />
             <path
-              d="M32 2 L36 28 L62 32 L36 36 L32 62 L28 36 L2 32 L28 28 Z"
-              fill="var(--signal)"
-              opacity="0.88"
+              d="M34 3 L38 30 L65 34 L38 38 L34 65 L30 38 L3 34 L30 30 Z"
+              fill="var(--signal-text)"
+              opacity="0.92"
             />
           </svg>
         </span>

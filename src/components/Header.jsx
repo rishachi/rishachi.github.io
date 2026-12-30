@@ -8,7 +8,7 @@ const NAV_ITEMS = [
 ];
 
 export default function Header({ t, lang, setLang, theme, activeSection, toggleTheme }) {
-  const isLight = theme === 'light';
+  const isNoir = theme === 'noir';
   const activeId = activeSection?.id === 'multiplane' ? 'hero' : (activeSection?.id || 'hero');
 
   return (
@@ -18,17 +18,19 @@ export default function Header({ t, lang, setLang, theme, activeSection, toggleT
           <a href="#hero" aria-label="RiSH Portfolio Home" className="coarse-target inline-flex min-h-[32px] shrink-0 items-center gap-2.5">
             <span
               aria-hidden="true"
-              className="chamfer-sm grid h-7 w-7 place-items-center bg-[var(--signal)] font-[var(--f-jp)] text-[0.82rem] font-black leading-none text-[var(--signal-ink)]"
+              className="grid h-7 w-7 place-items-center border border-[var(--ink)] bg-[var(--signal)] font-mincho text-[0.86rem] font-extrabold leading-none text-[var(--signal-ink)]"
             >
               八
             </span>
-            <span className="font-display text-[1rem] font-black tracking-tight">RiSH</span>
+            <span className="font-serif-ed text-[1.22rem] font-bold italic leading-none tracking-tight text-[var(--ink)]">
+              RiSH
+            </span>
           </a>
           <span
             aria-hidden="true"
-            className="font-mono-num hidden border border-[var(--line-strong)] px-2 py-0.5 text-[0.66rem] font-bold tracking-[0.12em] text-[var(--signal)] lg:inline-flex"
+            className="font-mono-num hidden border border-[var(--line-strong)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[0.64rem] font-bold tracking-[0.12em] text-[var(--signal-text)] lg:inline-flex"
           >
-            SYS // {activeSection?.code || '001'}
+            X-SHEET // {activeSection?.code || '001'}
           </span>
         </div>
 
@@ -41,7 +43,7 @@ export default function Header({ t, lang, setLang, theme, activeSection, toggleT
                 href={`#${item.id}`}
                 className={cn(
                   'coarse-target relative inline-flex min-h-[32px] items-center whitespace-nowrap px-3 text-[0.8rem] font-bold tracking-tight transition-colors',
-                  active ? 'text-[var(--ink)]' : 'text-[var(--ink-muted)] hover:text-[var(--signal)]'
+                  active ? 'text-[var(--signal-text)]' : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                 )}
               >
                 {t(item.key)}
@@ -59,21 +61,21 @@ export default function Header({ t, lang, setLang, theme, activeSection, toggleT
         <div className="flex shrink-0 items-center gap-2">
           <a
             href="#contact"
-            className="header-status hidden min-h-[32px] items-center whitespace-nowrap border-l border-[var(--line)] pl-3 pr-1 text-[0.75rem] font-semibold text-[var(--ink-muted)] transition-colors hover:text-[var(--signal)] xl:inline-flex"
+            className="header-status hidden min-h-[32px] items-center whitespace-nowrap border-l border-[var(--line)] pl-3 pr-1 text-[0.75rem] font-semibold text-[var(--ink-muted)] transition-colors hover:text-[var(--signal-text)] xl:inline-flex"
           >
             {t('header.status')}
           </a>
           <button
             type="button"
             data-theme-toggle
-            aria-pressed={isLight}
+            aria-pressed={isNoir}
             aria-label={t('header.themeAria')}
             onClick={toggleTheme}
-            className="chamfer-sm coarse-target inline-flex min-h-[32px] items-center justify-center whitespace-nowrap border border-[var(--line-strong)] bg-[var(--control-bg)] px-2.5 text-[0.72rem] font-bold text-[var(--ink)] transition-colors hover:border-[var(--signal)] hover:bg-[var(--control-hover)]"
+            className="coarse-target inline-flex min-h-[32px] items-center justify-center whitespace-nowrap border border-[var(--line-strong)] bg-[var(--bg-elevated)] px-2.5 text-[0.72rem] font-bold text-[var(--ink)] transition-colors hover:border-[var(--signal)] hover:bg-[var(--control-hover)]"
           >
-            <span data-theme-label>{isLight ? t('header.themeDark') : t('header.themePaper')}</span>
+            <span data-theme-label>{isNoir ? t('header.themePaper') : t('header.themeDark')}</span>
           </button>
-          <div role="group" aria-label="Language" className="inline-flex border border-[var(--line-strong)]">
+          <div role="group" aria-label="Language" className="inline-flex border border-[var(--line-strong)] bg-[var(--bg-elevated)]">
             <button
               type="button"
               data-lang-btn="en"

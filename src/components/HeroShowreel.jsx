@@ -34,8 +34,6 @@ const DETAIL_SHOTS = [
   },
 ];
 
-const OBLIQUE_TAGS = ['LO', 'GENGA 原画', 'DOUGA', 'SATSUEI'];
-
 function FrameGuideOverlay() {
   return (
     <svg
@@ -45,24 +43,19 @@ function FrameGuideOverlay() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
     >
-      {/* Action Safe (90%) */}
-      <rect x="50" y="21" width="900" height="378" fill="none" stroke="#8BF236" strokeWidth="1.2" opacity="0.72" />
-      {/* Title Safe (80%) */}
-      <rect x="100" y="42" width="800" height="336" fill="none" stroke="#5CE1E6" strokeWidth="1" strokeDasharray="6 6" opacity="0.65" />
-      {/* Rule of Thirds */}
+      <rect x="50" y="21" width="900" height="378" fill="none" stroke="#82A6FF" strokeWidth="1.2" opacity="0.82" />
+      <rect x="100" y="42" width="800" height="336" fill="none" stroke="#FF4D4D" strokeWidth="1" strokeDasharray="6 6" opacity="0.72" />
       <line x1="333" y1="0" x2="333" y2="420" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.28" />
       <line x1="667" y1="0" x2="667" y2="420" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.28" />
       <line x1="0" y1="140" x2="1000" y2="140" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.28" />
       <line x1="0" y1="280" x2="1000" y2="280" stroke="#FFFFFF" strokeWidth="0.7" opacity="0.28" />
-      {/* Center Crosshair */}
-      <line x1="472" y1="210" x2="528" y2="210" stroke="#8BF236" strokeWidth="1.3" opacity="0.9" />
-      <line x1="500" y1="186" x2="500" y2="234" stroke="#8BF236" strokeWidth="1.3" opacity="0.9" />
-      <circle cx="500" cy="210" r="10" fill="none" stroke="#8BF236" strokeWidth="1" opacity="0.85" />
-      {/* 100-Frame registration label */}
-      <text x="58" y="38" fill="#8BF236" fontFamily="monospace" fontSize="11" fontWeight="700" opacity="0.9">
+      <line x1="472" y1="210" x2="528" y2="210" stroke="#82A6FF" strokeWidth="1.3" opacity="0.95" />
+      <line x1="500" y1="186" x2="500" y2="234" stroke="#82A6FF" strokeWidth="1.3" opacity="0.95" />
+      <circle cx="500" cy="210" r="10" fill="none" stroke="#82A6FF" strokeWidth="1" opacity="0.9" />
+      <text x="58" y="38" fill="#82A6FF" fontFamily="monospace" fontSize="11" fontWeight="700" opacity="0.95">
         100F // ACTION SAFE
       </text>
-      <text x="108" y="59" fill="#5CE1E6" fontFamily="monospace" fontSize="10" fontWeight="600" opacity="0.85">
+      <text x="108" y="59" fill="#FF6B6B" fontFamily="monospace" fontSize="10" fontWeight="600" opacity="0.9">
         TITLE SAFE
       </text>
     </svg>
@@ -123,11 +116,8 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
   const togglePlay = useCallback(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (v.paused || v.ended) {
-      v.play().catch(() => {});
-    } else {
-      v.pause();
-    }
+    if (v.paused || v.ended) v.play().catch(() => {});
+    else v.pause();
     syncPlay();
   }, [syncPlay]);
 
@@ -149,9 +139,8 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return undefined;
-    if (prefersReducedMotion()) {
-      v.pause();
-    } else {
+    if (prefersReducedMotion()) v.pause();
+    else {
       v.muted = true;
       v.play().catch(() => {});
     }
@@ -208,63 +197,59 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
   }, [stepFrame, togglePlay]);
 
   return (
-    <section id="hero" className="relative mx-auto w-full max-w-[1440px] px-4 pb-10 pt-4 sm:px-6 lg:px-8 xl:pr-12">
-      {/* Pin 1 Scattered Wireframe Backdrop Glyphs */}
-      <div className="hero-backdrop-glyphs" aria-hidden="true">
-        <div className="hero-glyph-big text-[clamp(4.8rem,14vw,11.5rem)]">原画 24FPS</div>
-      </div>
-
-      {/* Pin 1 / Pin 2 Parallax Real Transparent Cel Cutout Shard (Cut 230 Demon A-Cel) */}
-      <img
-        src="assets/img/layers/c230-cel-a.webp"
-        alt=""
-        aria-hidden="true"
-        width="640"
-        height="360"
-        loading="eager"
-        decoding="async"
-        className="hero-cel-shard hidden 2xl:block"
-      />
-
-      {/* Editorial Anime Dossier Masthead */}
-      <div className="relative z-[2] grid grid-cols-1 items-end gap-4 border-b border-[var(--line)] pb-4 lg:grid-cols-[minmax(0,1.22fr)_minmax(0,0.88fr)_auto] lg:gap-6">
+    <section
+      id="hero"
+      className="relative mx-auto w-full max-w-[1440px] px-4 pb-10 pt-3 sm:px-6 lg:px-8 xl:pr-12"
+      style={{ '--frame-tick': readout.currentFrame }}
+    >
+      {/* Interlocking Editorial Collage Masthead */}
+      <div className="relative z-[2] grid grid-cols-1 items-end gap-5 border-b border-[var(--ink)] pb-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)_auto] lg:gap-6">
+        {/* Left: Frame-reactive checkerboard + Serif/Stepped-Kanji lockup */}
         <div className="flex flex-col gap-2">
-          {/* Oblique Technical Tag Ribbon */}
-          <div className="flex flex-wrap items-center gap-1.5" aria-hidden="true">
-            {OBLIQUE_TAGS.map((tag, i) => (
-              <span
-                key={tag}
-                className={cn(
-                  'font-mono-num inline-flex -skew-x-12 items-center border px-2 py-0.5 text-[0.64rem] font-bold tracking-[0.08em]',
-                  i === 1
-                    ? 'border-[var(--signal)] bg-[var(--signal)] text-[var(--signal-ink)]'
-                    : 'border-[var(--line-strong)] bg-[var(--bg-elevated)] text-[var(--ink-soft)]'
-                )}
-              >
-                <span className="skew-x-12">{tag}</span>
-              </span>
-            ))}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="checker-wave" data-checker-wave aria-hidden="true" />
+            <span className="font-mono-num text-[0.65rem] font-bold tracking-[0.14em] text-[var(--signal-text)]">
+              A1 // {readout.xsheet}
+            </span>
           </div>
 
-          <h1 className="font-display m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[clamp(2.65rem,5.7vw,5.4rem)] font-black leading-[0.86] tracking-[-0.055em]">
-            <span>{t('hero.name')}</span>
-            <span className="chamfer-sm inline-flex items-center bg-[var(--signal)] px-2.5 py-1 text-[0.44em] font-black leading-none tracking-[-0.02em] text-[var(--signal-ink)]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h1 className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="font-serif-ed text-[clamp(3.05rem,6.2vw,5.4rem)] font-bold italic leading-[0.84] tracking-[-0.03em] text-[var(--signal-text)]">
+                {t('hero.name')}
+              </span>
+            </h1>
+
+            {/* Stepped diagonal cobalt Kanji tiles (Image 1 signature) */}
+            <div className="stepped-kanji" aria-label={t('hero.alias')}>
+              <span className="stepped-kanji__tile stepped-kanji__tile--a">原</span>
+              <span className="stepped-kanji__tile stepped-kanji__tile--b">画</span>
+            </div>
+            <span className="font-display border border-[var(--ink)] bg-[var(--ink)] px-2 py-0.5 text-[0.72rem] font-black tracking-[0.06em] text-[var(--bg)]">
               {t('hero.alias')}
             </span>
-          </h1>
+          </div>
+
+          {/* Pitch-black editorial statement strip (Image 1 "MY OWN MYTH" motif) */}
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
+            <span className="font-mono-num inline-flex items-center bg-[var(--ink)] px-2 py-0.5 text-[0.62rem] font-bold tracking-[0.1em] text-[var(--bg)]">
+              {t('hero.manifesto')}
+            </span>
+          </div>
         </div>
 
+        {/* Center: Role, concise summary & CTA controls */}
         <div className="flex flex-col gap-2">
-          <p className="m-0 text-[0.96rem] font-bold leading-snug text-[var(--ink)]">
+          <p className="m-0 text-[0.95rem] font-bold leading-snug text-[var(--ink)]">
             {t('hero.role')}{' '}
             <span
               lang={lang === 'en' ? 'ja' : 'en'}
-              className="ml-1 inline-block font-[var(--f-jp)] text-[0.82rem] font-medium text-[var(--ink-muted)]"
+              className="ml-1 inline-block font-mincho text-[0.82rem] font-bold text-[var(--ink-muted)]"
             >
               {t('hero.roleSub')}
             </span>
           </p>
-          <p className="hero__summary m-0 max-w-[52ch] text-[0.86rem] leading-relaxed text-[var(--ink-soft)]">
+          <p className="hero__summary m-0 max-w-[48ch] text-[0.85rem] leading-relaxed text-[var(--ink-soft)]">
             {t('hero.summary')}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-0.5">
@@ -273,7 +258,7 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
             </a>
             <a
               href="#contact"
-              className="coarse-target inline-flex min-h-[36px] items-center border-b border-[var(--line-strong)] text-[0.82rem] font-bold text-[var(--ink)] transition-colors hover:border-[var(--signal)] hover:text-[var(--signal)]"
+              className="coarse-target inline-flex min-h-[36px] items-center border-b border-[var(--ink)] text-[0.82rem] font-bold text-[var(--ink)] transition-colors hover:border-[var(--signal)] hover:text-[var(--signal-text)]"
             >
               {t('hero.ctaContact')}
             </a>
@@ -288,42 +273,50 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
           </div>
         </div>
 
-        {/* Pin 1 Signature: Interactive "DETAIL SHOT" 3-Vertical-Crop Real Cut Strip */}
-        <div className="flex flex-col gap-1.5">
-          <div className="font-mono-num flex items-center justify-between gap-2 text-[0.64rem] font-bold tracking-[0.14em] text-[var(--ink-muted)]">
+        {/* Right: Fractured Cobalt Collage Grid (3 real cut crops: duotone -> full color on hover!) */}
+        <div className="flex flex-col gap-1">
+          <div className="font-mono-num flex items-center justify-between gap-2 text-[0.62rem] font-bold tracking-[0.14em] text-[var(--ink-muted)]">
             <span>{t('hero.detailLabel')}</span>
-            <span className="text-[var(--signal)]">03</span>
+            <span className="text-[var(--signal-text)]">03</span>
           </div>
-          <div className="grid grid-cols-3 gap-1.5">
-            {DETAIL_SHOTS.map((shot) => (
-              <button
-                key={shot.id}
-                type="button"
-                data-detail-shot={shot.id}
-                aria-label={`${shot.code} ${shot.alt}`}
-                onClick={() => handleDetailShot(shot)}
-                className="detail-shot-card group h-[78px] w-full min-w-[78px] p-0 text-left lg:h-[94px] lg:w-[76px]"
-              >
-                <img
-                  src={shot.src}
-                  alt={shot.alt}
-                  width="152"
-                  height="188"
-                  loading="eager"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
-                  style={{ objectPosition: shot.pos }}
-                />
-                <span className="font-mono-num absolute bottom-0 left-0 right-0 z-[2] bg-black/82 px-1 py-0.5 text-[0.55rem] font-bold leading-none text-white">
-                  {shot.tag}
-                </span>
-              </button>
-            ))}
+          <div className="fracture-grid">
+            <span className="fracture-grid__anchor fracture-grid__anchor--tl" aria-hidden="true" />
+            <span className="fracture-grid__anchor fracture-grid__anchor--br" aria-hidden="true" />
+            <span className="fracture-grid__crimson" aria-hidden="true" />
+
+            <div className="grid grid-cols-3 gap-1.5">
+              {DETAIL_SHOTS.map((shot) => (
+                <button
+                  key={shot.id}
+                  type="button"
+                  data-detail-shot={shot.id}
+                  aria-label={`${shot.code} ${shot.alt}`}
+                  onClick={() => handleDetailShot(shot)}
+                  className="detail-shot-card group h-[76px] w-full min-w-[74px] p-0 text-left lg:h-[90px] lg:w-[74px]"
+                >
+                  <div className="duotone-cobalt h-full w-full">
+                    <img
+                      src={shot.src}
+                      alt={shot.alt}
+                      width="148"
+                      height="180"
+                      loading="eager"
+                      decoding="async"
+                      className="h-full w-full object-cover group-hover:scale-110"
+                      style={{ objectPosition: shot.pos }}
+                    />
+                  </div>
+                  <span className="font-mono-num absolute bottom-0 left-0 right-0 z-[2] bg-[#06070b]/90 px-1 py-0.5 text-[0.54rem] font-bold leading-none text-white">
+                    {shot.tag}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Full-Width 24fps Cinema Showreel Stage */}
+      {/* Full-Width 24fps Cinema Showreel Stage (100% Untouched Full-Color Artwork) */}
       <div className="reel-stage relative z-[2] pt-3" data-reel-deck>
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
           <div className="flex max-w-full items-center gap-1 overflow-x-auto" role="group" aria-label="Showreel clips" data-reel-clips>
@@ -362,7 +355,7 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
               href={youtubeReelUrl}
               target="_blank"
               rel="noopener"
-              className="coarse-target inline-flex min-h-[32px] items-center gap-1 whitespace-nowrap text-[0.76rem] font-bold text-[var(--ink-muted)] transition-colors hover:text-[var(--signal)]"
+              className="coarse-target inline-flex min-h-[32px] items-center gap-1 whitespace-nowrap text-[0.76rem] font-bold text-[var(--ink-muted)] transition-colors hover:text-[var(--signal-text)]"
             >
               {t('player.youtubeFallback')} <span className="link-arrow" aria-hidden="true">↗</span>
             </a>
@@ -371,7 +364,7 @@ export default function HeroShowreel({ t, localized, clips, youtubeReelUrl, lang
 
         <div
           data-reel-viewport
-          className="reticle-frame relative grid h-[clamp(220px,45svh,445px)] w-full place-items-center overflow-hidden border border-[var(--line-strong)] bg-[#050505]"
+          className="reticle-frame relative grid h-[clamp(220px,44svh,435px)] w-full place-items-center overflow-hidden border border-[var(--ink)] bg-[#06070b]"
         >
           <span className="reticle-corner reticle-corner--tl" aria-hidden="true" />
           <span className="reticle-corner reticle-corner--tr" aria-hidden="true" />

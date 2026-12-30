@@ -1,35 +1,36 @@
 import { useEffect, useState } from 'react';
 import { prefersReducedMotion } from '../lib/utils';
 
-const SECTIONS = [
-  { id: 'hero', code: '001', label: 'REEL' },
-  { id: 'multiplane', code: '002', label: 'DEPTH' },
-  { id: 'breakdown', code: '003', label: 'BREAKDOWN' },
-  { id: 'works', code: '004', label: 'ARCHIVE' },
-  { id: 'contact', code: '005', label: 'CONTACT' },
-];
+const SECTION_KANJI = {
+  '001': '映',
+  '002': '層',
+  '003': '比',
+  '004': '作',
+  '005': '絡',
+};
 
 const BARCODE_BARS = [
-  { x: 0, h: 2, w: 18 },
-  { x: 0, h: 5, w: 10 },
-  { x: 0, h: 8, w: 18 },
-  { x: 0, h: 12, w: 14 },
-  { x: 0, h: 15, w: 18 },
-  { x: 0, h: 18, w: 7 },
-  { x: 0, h: 22, w: 18 },
-  { x: 0, h: 25, w: 12 },
-  { x: 0, h: 29, w: 18 },
-  { x: 0, h: 33, w: 9 },
-  { x: 0, h: 36, w: 18 },
-  { x: 0, h: 40, w: 16 },
-  { x: 0, h: 44, w: 18 },
-  { x: 0, h: 47, w: 8 },
-  { x: 0, h: 51, w: 18 },
-  { x: 0, h: 54, w: 13 },
-  { x: 0, h: 58, w: 18 },
-  { x: 0, h: 61, w: 11 },
-  { x: 0, h: 65, w: 18 },
+  { y: 2, w: 18 },
+  { y: 5, w: 9 },
+  { y: 8, w: 18 },
+  { y: 12, w: 14 },
+  { y: 15, w: 18 },
+  { y: 19, w: 6 },
+  { y: 22, w: 18 },
+  { y: 26, w: 11 },
+  { y: 30, w: 18 },
+  { y: 34, w: 8 },
+  { y: 37, w: 18 },
+  { y: 41, w: 15 },
+  { y: 45, w: 18 },
+  { y: 48, w: 7 },
+  { y: 52, w: 18 },
+  { y: 56, w: 12 },
+  { y: 60, w: 18 },
+  { y: 64, w: 10 },
 ];
+
+const XSHEET_TICKS = ['A1///////', '00+01k', '9087_876', 'C230_24F', '01+12k', 'B13_DO', '24FPS', '02+00k', 'C278_GE', 'LO_008'];
 
 export default function SystemBackdrop({ activeCode = '001', activeLabel = 'REEL' }) {
   const [scrollPct, setScrollPct] = useState(0);
@@ -55,6 +56,7 @@ export default function SystemBackdrop({ activeCode = '001', activeLabel = 'REEL
     const initialP = getScrollProgress();
     root.style.setProperty('--scroll-p', initialP.toFixed(4));
     root.style.setProperty('--scroll-v', '0');
+    root.style.setProperty('--scroll-v-abs', '0');
     root.style.setProperty('--mx', '0');
     root.style.setProperty('--my', '0');
     setScrollPct(Math.round(initialP * 100));
@@ -82,16 +84,14 @@ export default function SystemBackdrop({ activeCode = '001', activeLabel = 'REEL
       vel *= 0.86;
       if (Math.abs(vel) < 0.004) vel = 0;
 
-      mx += (targetMx - mx) * 0.1;
-      my += (targetMy - my) * 0.1;
+      mx += (targetMx - mx) * 0.095;
+      my += (targetMy - my) * 0.095;
 
       root.style.setProperty('--scroll-p', p.toFixed(4));
       root.style.setProperty('--scroll-v', vel.toFixed(4));
+      root.style.setProperty('--scroll-v-abs', Math.abs(vel).toFixed(4));
       root.style.setProperty('--mx', mx.toFixed(4));
       root.style.setProperty('--my', my.toFixed(4));
-
-      const absV = Math.abs(vel);
-      root.style.setProperty('--scroll-v-abs', absV.toFixed(4));
 
       if (Math.abs(vel) > 0.005 || Math.abs(targetMx - mx) > 0.003 || Math.abs(targetMy - my) > 0.003) {
         rafId = requestAnimationFrame(tick);
@@ -115,8 +115,8 @@ export default function SystemBackdrop({ activeCode = '001', activeLabel = 'REEL
 
     const onPointerMove = (e) => {
       if (e.pointerType === 'touch') return;
-      targetMx = ((e.clientX / Math.max(1, window.innerWidth)) * 2 - 1);
-      targetMy = ((e.clientY / Math.max(1, window.innerHeight)) * 2 - 1);
+      targetMx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+      targetMy = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
       kick();
     };
 
@@ -140,89 +140,140 @@ export default function SystemBackdrop({ activeCode = '001', activeLabel = 'REEL
     };
   }, []);
 
-  const currentMeta = SECTIONS.find((s) => s.code === activeCode) || { code: activeCode, label: activeLabel };
+  const kanji = SECTION_KANJI[activeCode] || '映';
 
   return (
     <>
       <div className="system-backdrop" data-system-backdrop aria-hidden="true">
-        {/* Theme surface texture: CRT scanlines (Acid Dark) / Blueprint graph grid (Cobalt Collage) */}
-        <div className="system-texture" />
+        {/* Plane Z-0: Hairline cobalt drafting grid */}
+        <div className="echo-grid-paper" />
 
-        {/* Vertical micro-checkerboard seam accent (highlighted in Cobalt Collage) */}
-        <div className="system-checker-rail" />
+        {/* Plane Z-0: Vertical ruled X-Sheet exposure columns sliding at staggered scroll speeds */}
+        <div className="xsheet-col xsheet-col--1 hidden lg:flex">
+          {XSHEET_TICKS.map((label, i) => (
+            <div key={i} className="xsheet-col__cell">
+              <span>{label}</span>
+              <i className="xsheet-col__tick" />
+            </div>
+          ))}
+        </div>
+        <div className="xsheet-col xsheet-col--2 hidden xl:flex">
+          {[...XSHEET_TICKS].reverse().map((label, i) => (
+            <div key={i} className="xsheet-col__cell">
+              <span>{label}</span>
+              <i className="xsheet-col__tick" />
+            </div>
+          ))}
+        </div>
 
-        {/* Stepped chamfered polygons sliding smoothly along scroll axis */}
-        <div className="system-poly system-poly--1" />
-        <div className="system-poly system-poly--2" />
-        <div className="system-poly system-poly--3" />
+        {/* Plane Z-1: Monochrome Xerox vertical data rhythm spine on far left */}
+        <div className="xerox-spine hidden xl:block" />
 
-        {/* 1px architectural circuit traces, hex cascades, starbursts & target rings */}
+        {/* Plane Z-2: Grainy Klein Blue Orbs + Organic White-Outlined Spline Contour + Drafting Geometry */}
         <svg
-          className="system-circuits"
+          className="echo-artwork-layer"
           viewBox="0 0 1440 900"
           preserveAspectRatio="xMidYMid slice"
           fill="none"
         >
-          {/* Orthogonal / 45-degree circuit routing */}
+          <defs>
+            {/* Subtle stipple/risograph grain for the Klein Blue orbs, clipped strictly to each circle */}
+            <filter id="cobaltGrain" x="0%" y="0%" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="11" result="noise" />
+              <feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.14  0 0 0 0 0.96  0 0 0 0.34 0" in="noise" result="blueNoise" />
+              <feComposite operator="over" in="blueNoise" in2="SourceGraphic" />
+            </filter>
+            <clipPath id="orbClipA">
+              <circle cx="152" cy="196" r="56" />
+            </clipPath>
+            <clipPath id="orbClipB">
+              <circle cx="1178" cy="696" r="88" />
+            </clipPath>
+          </defs>
+
+          {/* Grainy Klein Blue Orb A (upper-left) */}
+          <g className="cobalt-orb cobalt-orb--a">
+            <g clipPath="url(#orbClipA)">
+              <circle cx="152" cy="196" r="56" fill="var(--orb-fill)" filter="url(#cobaltGrain)" opacity="var(--orb-opacity)" />
+            </g>
+            <circle cx="152" cy="196" r="68" stroke="var(--signal-text)" strokeWidth="0.9" strokeDasharray="3 5" opacity="0.4" />
+          </g>
+
+          {/* Grainy Klein Blue Orb B (lower-right, larger) */}
+          <g className="cobalt-orb cobalt-orb--b">
+            <g clipPath="url(#orbClipB)">
+              <circle cx="1178" cy="696" r="88" fill="var(--orb-fill)" filter="url(#cobaltGrain)" opacity="var(--orb-opacity)" />
+            </g>
+            <circle cx="1178" cy="696" r="106" stroke="var(--ink)" strokeWidth="0.9" opacity="0.22" />
+          </g>
+
+          {/* Giant sweeping architectural arc (like Image 2 background curve) */}
           <path
-            className="circuit-trace"
-            d="M0 112 H210 L264 166 H560 L608 118 H940"
-            stroke="currentColor"
-            strokeWidth="1"
+            className="echo-sweep-arc"
+            d="M-40 520 C360 120, 880 780, 1520 260"
+            stroke="var(--arc-color)"
+            strokeWidth="18"
+            opacity="0.26"
+          />
+
+          {/* Bold stark-white filled, crisp black-outlined organic calligraphic spline contour (Image 2 signature) */}
+          <path
+            className="echo-spline-contour"
+            d="M270 250 C340 130, 510 155, 540 245 C570 335, 455 370, 510 460 C565 550, 745 480, 815 565 C885 650, 780 790, 965 815"
+            fill="var(--spline-fill)"
+            fillOpacity="var(--spline-fill-opacity)"
+            stroke="var(--spline-stroke)"
+            strokeWidth="1.45"
           />
           <path
-            className="circuit-trace circuit-trace--alt"
-            d="M1440 218 H1170 L1116 272 H920 L876 316 V560 L824 612 H610"
-            stroke="currentColor"
-            strokeWidth="1"
-          />
-          <path
-            className="circuit-trace"
-            d="M72 900 V682 L134 620 H348 L402 566 V412"
-            stroke="currentColor"
-            strokeWidth="1"
+            className="echo-spline-wire"
+            d="M920 80 C980 210, 1140 185, 1190 310 C1235 422, 1085 495, 1145 615"
+            stroke="var(--spline-stroke)"
+            strokeWidth="1.15"
+            strokeDasharray="10 8"
           />
 
-          {/* Registration crosshairs */}
-          <g stroke="var(--signal)" strokeWidth="1.2" opacity="0.55">
-            <path d="M40 92 H58 M49 83 V101" />
-            <path d="M1376 146 H1394 M1385 137 V155" />
-            <path d="M1308 776 H1326 M1317 767 V785" />
+          {/* Orthogonal fracture hairlines connecting the drafting canvas */}
+          <g stroke="var(--grid-line-strong)" strokeWidth="0.9">
+            <path d="M0 112 H380 L432 164 H880" />
+            <path d="M1440 260 H1080 L1030 310 V640 H780" />
           </g>
 
-          {/* Pin 2 inspired concentric target ring */}
-          <g className="system-target-ring" stroke="var(--signal)" strokeWidth="1" opacity="0.28">
-            <circle cx="122" cy="770" r="64" strokeDasharray="6 6" />
-            <circle cx="122" cy="770" r="42" />
-            <circle cx="122" cy="770" r="18" strokeDasharray="2 4" />
-            <path d="M48 770 H196 M122 696 V844" opacity="0.65" />
+          {/* Precision drafting crosshairs + */}
+          <g stroke="var(--ink)" strokeWidth="1.2" opacity="0.42">
+            <path d="M84 96 H102 M93 87 V105" />
+            <path d="M1344 150 H1362 M1353 141 V159" />
+            <path d="M1288 776 H1306 M1297 767 V785" />
+            <path d="M292 732 H310 M301 723 V741" />
           </g>
 
-          {/* Pin 2 inspired 4-point starburst vector marks */}
-          <g className="system-starburst" fill="var(--signal)" opacity="0.45">
-            <path d="M1332 96 L1336 112 L1352 116 L1336 120 L1332 136 L1328 120 L1312 116 L1328 112 Z" />
-            <path d="M174 214 L177 224 L187 227 L177 230 L174 240 L171 230 L161 227 L171 224 Z" opacity="0.65" />
+          {/* Concentric target ring */}
+          <g className="system-target-ring" stroke="var(--signal-text)" strokeWidth="1" opacity="0.32">
+            <circle cx="118" cy="768" r="60" strokeDasharray="5 5" />
+            <circle cx="118" cy="768" r="38" />
+            <circle cx="118" cy="768" r="14" strokeDasharray="2 3" />
+            <path d="M48 768 H188 M118 698 V838" opacity="0.6" />
           </g>
 
-          {/* Pin 3 inspired cascading wireframe hexagon cluster */}
-          <g className="system-hex-cluster" stroke="currentColor" strokeWidth="1.15" opacity="0.26">
-            <polygon points="1276,612 1304,628 1304,660 1276,676 1248,660 1248,628" />
-            <polygon points="1302,646 1330,662 1330,694 1302,710 1274,694 1274,662" />
-            <polygon points="1328,680 1356,696 1356,728 1328,744 1300,728 1300,696" />
-            <polygon points="1354,714 1382,730 1382,762 1354,778 1326,762 1326,730" />
+          {/* 4-point starburst vector accents */}
+          <g fill="var(--signal-text)" opacity="0.52">
+            <path d="M1320 96 L1324 114 L1342 118 L1324 122 L1320 140 L1316 122 L1298 118 L1316 114 Z" />
+            <path d="M226 300 L229 310 L239 313 L229 316 L226 326 L223 316 L213 313 L223 310 Z" opacity="0.7" />
           </g>
+
+          {/* Single tiny razor crimson drafting mark */}
+          <rect x="92" y="192" width="12" height="4" fill="var(--crimson)" opacity="0.85" />
         </svg>
 
-        {/* Velocity-reactive chromatic prism flash streak */}
+        {/* Subtle velocity-reactive cobalt-crimson edge rule */}
         <div className="chromatic-slice" />
-        <div className="chromatic-slice chromatic-slice--edge" />
       </div>
 
-      {/* Fixed right-edge vertical telemetry rail (desktop >= xl) */}
+      {/* Fixed right-edge vertical X-Sheet rail (desktop >= xl) */}
       <aside className="system-rail hidden xl:flex" aria-hidden="true">
         <div className="system-rail__scroll-tag">
           <span>[SCROLL]</span>
-          <span className="font-mono-num text-[0.58rem] opacity-80">{String(scrollPct).padStart(3, '0')}%</span>
+          <span className="font-mono-num text-[0.58rem]">{String(scrollPct).padStart(3, '0')}%</span>
         </div>
 
         <div className="system-rail__track">
@@ -230,16 +281,16 @@ export default function SystemBackdrop({ activeCode = '001', activeLabel = 'REEL
         </div>
 
         <div className="system-rail__code">
-          <span className="font-mono-num text-[0.56rem] tracking-[0.18em] opacity-75">SYSTEM</span>
-          <span className="font-display text-[1.05rem] font-black leading-none text-[var(--signal)]">
-            {currentMeta.code}
+          <span className="font-mincho text-[0.95rem] font-extrabold leading-none text-[var(--ink)]">{kanji}</span>
+          <span className="font-numeral text-[1.15rem] font-light leading-none text-[var(--signal-text)]">
+            {activeCode}
           </span>
-          <span className="font-mono-num text-[0.56rem] tracking-[0.14em] opacity-75">{currentMeta.label}</span>
+          <span className="font-mono-num text-[0.54rem] tracking-[0.14em] opacity-75">{activeLabel}</span>
         </div>
 
         <svg className="system-rail__barcode" viewBox="0 0 18 68" width="14" height="54" fill="currentColor">
           {BARCODE_BARS.map((bar, i) => (
-            <rect key={i} x={bar.x} y={bar.h} width={bar.w} height="1.6" />
+            <rect key={i} x="0" y={bar.y} width={bar.w} height="1.5" />
           ))}
         </svg>
       </aside>

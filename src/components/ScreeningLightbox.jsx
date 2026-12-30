@@ -130,7 +130,7 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
             </div>
 
             <div className="flex flex-col overflow-y-auto">
-              <div className="relative grid min-h-[220px] max-h-[58dvh] place-items-center overflow-hidden bg-[#050505]">
+              <div className="relative grid min-h-[220px] max-h-[58dvh] place-items-center overflow-hidden bg-[#06070b]">
                 {item.type === 'video' ? (
                   <video
                     ref={videoRef}
@@ -169,10 +169,10 @@ export default function ScreeningLightbox({ t, localized, list, index, onClose, 
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
                   >
-                    <rect x="50" y="28" width="900" height="506" fill="none" stroke="#8BF236" strokeWidth="1.2" opacity="0.72" />
-                    <rect x="100" y="56" width="800" height="450" fill="none" stroke="#5CE1E6" strokeWidth="1" strokeDasharray="6 6" opacity="0.65" />
-                    <line x1="472" y1="281" x2="528" y2="281" stroke="#8BF236" strokeWidth="1.3" opacity="0.9" />
-                    <line x1="500" y1="253" x2="500" y2="309" stroke="#8BF236" strokeWidth="1.3" opacity="0.9" />
+                    <rect x="50" y="28" width="900" height="506" fill="none" stroke="#82A6FF" strokeWidth="1.2" opacity="0.82" />
+                    <rect x="100" y="56" width="800" height="450" fill="none" stroke="#FF4D4D" strokeWidth="1" strokeDasharray="6 6" opacity="0.72" />
+                    <line x1="472" y1="281" x2="528" y2="281" stroke="#82A6FF" strokeWidth="1.3" opacity="0.95" />
+                    <line x1="500" y1="253" x2="500" y2="309" stroke="#82A6FF" strokeWidth="1.3" opacity="0.95" />
                   </svg>
                 )}
               </div>

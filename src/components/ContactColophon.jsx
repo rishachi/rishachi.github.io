@@ -31,14 +31,14 @@ export default function ContactColophon({ t, localized, meta, credits, onCopyEma
   return (
     <section id="contact" aria-labelledby="contact-title" className="border-t border-[var(--line)]">
       <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20 xl:pr-12">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-[var(--line-strong)] pb-8">
-          <div>
-            <span className="font-mono-num mb-1.5 block text-[0.7rem] font-bold tracking-[0.18em] text-[var(--signal)]">
-              SYS // 005
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b border-[var(--ink)] pb-8">
+          <div className="flex items-end gap-4">
+            <span className="section-numeral hidden text-[clamp(3.6rem,6vw,5.6rem)] sm:inline-block" aria-hidden="true">
+              05
             </span>
             <h2
               id="contact-title"
-              className="font-display m-0 text-[clamp(2.4rem,5vw,4.5rem)] font-black leading-[0.9] tracking-[-0.045em]"
+              className="m-0 font-serif-ed text-[clamp(2.8rem,5.4vw,4.8rem)] font-bold italic leading-[0.88] tracking-[-0.03em] text-[var(--ink)]"
             >
               {t('contact.title')}
             </h2>
@@ -49,11 +49,11 @@ export default function ContactColophon({ t, localized, meta, credits, onCopyEma
               if (e.target.closest('a') || e.target.closest('button')) return;
               onCopyEmail(email);
             }}
-            className="flex cursor-pointer flex-wrap items-center gap-4"
+            className="flex cursor-pointer flex-wrap items-center gap-3"
           >
             <a
               href={`mailto:${email}`}
-              className="font-mono-num coarse-target inline-flex min-h-[36px] items-center border-b border-[var(--line-strong)] pb-0.5 text-[clamp(1rem,2vw,1.5rem)] font-bold text-[var(--ink)] transition-colors hover:border-[var(--signal)] hover:text-[var(--signal)]"
+              className="font-mono-num coarse-target inline-flex min-h-[40px] items-center bg-[var(--ink)] px-3.5 text-[clamp(0.95rem,1.8vw,1.32rem)] font-bold text-[var(--bg)] transition-colors hover:bg-[var(--signal)] hover:text-white"
             >
               {email}
             </a>
@@ -61,7 +61,7 @@ export default function ContactColophon({ t, localized, meta, credits, onCopyEma
               type="button"
               data-copy-email
               onClick={() => onCopyEmail(email)}
-              className="brutal-btn brutal-btn--signal"
+              className="brutal-btn brutal-btn--signal min-h-[40px]"
             >
               {t('contact.copyEmail')}
             </button>
@@ -73,12 +73,12 @@ export default function ContactColophon({ t, localized, meta, credits, onCopyEma
             <h3 className="m-0 mb-3 text-[0.82rem] font-bold text-[var(--ink)]">
               {t('contact.emailLabel')}
             </h3>
-            <div className="border-t border-[var(--line)]">
+            <div className="border-t border-[var(--line)] bg-[var(--bg-elevated)]/85">
               <a
                 href={meta?.xUrl}
                 target="_blank"
                 rel="noopener"
-                className="flex min-h-[46px] items-baseline justify-between gap-4 border-b border-[var(--line)] py-3 transition-colors hover:text-[var(--signal)]"
+                className="flex min-h-[46px] items-baseline justify-between gap-4 border-b border-[var(--line)] px-2 py-3 transition-colors hover:bg-[var(--signal-soft)] hover:text-[var(--signal-text)]"
               >
                 <span className="text-[0.78rem] text-[var(--ink-muted)]">{t('contact.xLabel')}</span>
                 <strong className="text-[0.92rem] font-bold">
@@ -89,7 +89,7 @@ export default function ContactColophon({ t, localized, meta, credits, onCopyEma
                 href={meta?.pixivUrl}
                 target="_blank"
                 rel="noopener"
-                className="flex min-h-[46px] items-baseline justify-between gap-4 border-b border-[var(--line)] py-3 transition-colors hover:text-[var(--signal)]"
+                className="flex min-h-[46px] items-baseline justify-between gap-4 border-b border-[var(--line)] px-2 py-3 transition-colors hover:bg-[var(--signal-soft)] hover:text-[var(--signal-text)]"
               >
                 <span className="text-[0.78rem] text-[var(--ink-muted)]">{t('contact.pixivLabel')}</span>
                 <strong className="text-[0.92rem] font-bold">
@@ -98,16 +98,19 @@ export default function ContactColophon({ t, localized, meta, credits, onCopyEma
               </a>
             </div>
 
-            <div className="mt-7 grid grid-cols-2 gap-3">
-              <div className="chamfer-sm border border-[var(--line-strong)] bg-[var(--bg-elevated)] p-3">
-                <span className="block text-[0.7rem] text-[var(--ink-muted)]">{t('contact.tzIct')}</span>
-                <time data-clock-ict className="font-mono-num text-[1.45rem] font-bold text-[var(--signal)]">
+            <div className="mt-7 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <div className="border border-[var(--ink)] bg-[var(--bg-elevated)] p-3">
+                <span className="block text-[0.68rem] text-[var(--ink-muted)]">{t('contact.tzIct')}</span>
+                <time data-clock-ict className="font-mono-num text-[1.4rem] font-bold text-[var(--signal-text)]">
                   {clocks.ict}
                 </time>
               </div>
-              <div className="chamfer-sm border border-[var(--line-strong)] bg-[var(--bg-elevated)] p-3">
-                <span className="block text-[0.7rem] text-[var(--ink-muted)]">{t('contact.tzJst')}</span>
-                <time data-clock-jst className="font-mono-num text-[1.45rem] font-bold text-[var(--ink)]">
+              <span className="font-mono-num bg-[var(--ink)] px-1.5 py-0.5 text-[0.62rem] font-bold text-[var(--bg)]">
+                +02H
+              </span>
+              <div className="border border-[var(--ink)] bg-[var(--bg-elevated)] p-3">
+                <span className="block text-[0.68rem] text-[var(--ink-muted)]">{t('contact.tzJst')}</span>
+                <time data-clock-jst className="font-mono-num text-[1.4rem] font-bold text-[var(--ink)]">
                   {clocks.jst}
                 </time>
               </div>
@@ -126,26 +129,28 @@ export default function ContactColophon({ t, localized, meta, credits, onCopyEma
               )}
             </div>
 
-            {/* Subtle cropped red-pencil sketch shard accent */}
-            <div className="mt-8 hidden max-w-[260px] overflow-hidden border border-[var(--line)] bg-white p-1 lg:block" aria-hidden="true">
-              <img
-                src="assets/img/works/oc-red-pencil-thumb.webp"
-                alt=""
-                width="260"
-                height="112"
-                loading="lazy"
-                decoding="async"
-                className="h-[112px] w-full object-cover opacity-90"
-                style={{ objectPosition: 'center 26%' }}
-              />
+            {/* Cobalt-duotone cropped red-pencil sketch shard (snaps to true red pencil on hover) */}
+            <div className="mt-8 hidden max-w-[260px] border border-[var(--ink)] p-1 lg:block" aria-hidden="true">
+              <div className="collage-duotone">
+                <img
+                  src="assets/img/works/oc-red-pencil-thumb.webp"
+                  alt=""
+                  width="260"
+                  height="112"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-[112px] w-full object-cover"
+                  style={{ objectPosition: 'center 26%' }}
+                />
+              </div>
             </div>
           </div>
 
-          <div>
+          <div className="bg-[var(--bg-elevated)]/85 p-1 sm:p-0">
             <h3 className="m-0 mb-3 text-[0.82rem] font-bold text-[var(--ink)]">
               {t('spec.heading')}
             </h3>
-            <dl className="m-0 border-t border-[var(--line)]">
+            <dl className="m-0 border-t border-[var(--ink)]">
               {[
                 ['spec.roleKey', 'spec.roleVal'],
                 ['spec.pipelineKey', 'spec.pipelineVal'],
@@ -165,7 +170,7 @@ export default function ContactColophon({ t, localized, meta, credits, onCopyEma
 
             <div className="mt-8">
               <h4 className="m-0 mb-3 text-[0.82rem] font-bold text-[var(--ink)]">{t('credits.heading')}</h4>
-              <table className="w-full border-collapse border-t border-[var(--line)] text-left text-[0.84rem]">
+              <table className="w-full border-collapse border-t border-[var(--ink)] text-left text-[0.84rem]">
                 <caption className="sr-only">{t('credits.heading')}</caption>
                 <thead className="hidden sm:table-header-group">
                   <tr className="border-b border-[var(--line)] text-[0.74rem] text-[var(--ink-muted)]">
@@ -191,7 +196,7 @@ export default function ContactColophon({ t, localized, meta, credits, onCopyEma
                 href={meta?.keyframeListUrl}
                 target="_blank"
                 rel="noopener"
-                className="mt-3 flex min-h-[42px] w-full items-center justify-between gap-2 border-y border-[var(--line-strong)] py-2.5 text-[0.84rem] font-bold text-[var(--blue)] transition-colors hover:border-[var(--signal)] hover:text-[var(--signal)]"
+                className="mt-3 flex min-h-[42px] w-full items-center justify-between gap-2 border-y border-[var(--ink)] py-2.5 text-[0.84rem] font-bold text-[var(--signal-text)] transition-colors hover:bg-[var(--signal)] hover:px-3 hover:text-white"
               >
                 <span>{t('credits.verifyLink')}</span>
                 <span className="link-arrow" aria-hidden="true">↗</span>

@@ -8,8 +8,8 @@
     "nav.works": "Works",
     "nav.contact": "Contact",
     "header.status": "Available for Freelance / Remote",
-    "header.themePaper": "Cobalt",
-    "header.themeDark": "Acid",
+    "header.themePaper": "Paper",
+    "header.themeDark": "Noir",
     "header.themeAria": "Switch color theme",
 
     "hero.name": "Phat Tran",
@@ -20,6 +20,7 @@
     "hero.ctaBreakdown": "View Breakdown",
     "hero.ctaContact": "Contact",
     "hero.detailLabel": "DETAIL SHOT",
+    "hero.manifesto": "24FPS DIGITAL PIPELINE / HAND-DRAWN CUTS",
 
     "player.title": "Showreel",
     "player.play": "Play",
@@ -52,6 +53,7 @@
     "breakdown.specTools": "Tools",
     "breakdown.specNote": "Camera / Timing Notes",
     "breakdown.stageUnavailable": "N/A",
+    "breakdown.ratioLabel": "SPLIT RATIO",
 
     "works.title": "Selected Works",
     "works.filter.all": "All",
@@ -70,6 +72,7 @@
     "multiplane.flatten": "Flatten Camera",
     "multiplane.hint": "Move cursor for 2.5D parallax depth, toggle layers or explode in 3D",
     "multiplane.scrollHint": "Scroll or move cursor for 2.5D depth, toggle layers or explode in 3D",
+    "multiplane.depthRail": "Z-STACK",
 
     "lb.close": "Close",
     "lb.prev": "Previous",
@@ -122,8 +125,8 @@
     "nav.works": "作品",
     "nav.contact": "連絡先",
     "header.status": "フリーランス・リモート案件受付中",
-    "header.themePaper": "コバルト (白)",
-    "header.themeDark": "アシッド (黒)",
+    "header.themePaper": "白紙 (青)",
+    "header.themeDark": "暗室 (藍)",
     "header.themeAria": "背景テーマを切替",
 
     "hero.name": "Phat Tran",
@@ -134,6 +137,7 @@
     "hero.ctaBreakdown": "工程比較を見る",
     "hero.ctaContact": "連絡先",
     "hero.detailLabel": "ディテールカット",
+    "hero.manifesto": "24FPS デジタル作画 / 手描きカット集",
 
     "player.title": "ショーリール",
     "player.play": "再生",
@@ -166,6 +170,7 @@
     "breakdown.specTools": "使用ツール",
     "breakdown.specNote": "カメラ・タイミング備考",
     "breakdown.stageUnavailable": "未登録",
+    "breakdown.ratioLabel": "比較比率",
 
     "works.title": "選定作品",
     "works.filter.all": "すべて",
@@ -184,6 +189,7 @@
     "multiplane.flatten": "平面カメラに戻す",
     "multiplane.hint": "カーソルで視差移動・各レイヤー表示切替・3D展開",
     "multiplane.scrollHint": "スクロール・カーソルで視差移動、各レイヤー切替・3D展開",
+    "multiplane.depthRail": "Z深度構成",
 
     "lb.close": "閉じる",
     "lb.prev": "前へ",

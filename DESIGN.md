@@ -1,23 +1,26 @@
-# DESIGN.md — RiSH Portfolio v10.0 ("SYSTEM // Kinetic Anime Dossier × Cobalt Collage")
+# DESIGN.md — RiSH Portfolio v11.0 ("ECHO // Cobalt X-Sheet Kinetic Collage")
 
-## Aesthetic Direction
-v10.0 fuses three visual references into one disciplined, dual-theme 2D anime portfolio system with zero fabricated artwork or credits:
-1. **Default Theme — Acid Dark (`:root`, "SYSTEM")**: Matte obsidian `#050607`, electric acid lime `#8BF236` (`14.6:1` contrast with `#050505` dark ink on signal surfaces), cyber cyan `#5CE1E6`, CRT micro-scanline grid, scroll-driven stepped chamfered polygon slabs, `1px` orthogonal/45° SVG circuit routing traces, cascading wireframe hexagons, vertical right-edge `SYSTEM // 001..005` + `[SCROLL]` + barcode telemetry rail, and velocity-reactive chromatic prism flash streaks.
-2. **Alternate Theme — Cobalt Collage (`data-theme="light"`, 1-click toggle)**: Stark white `#FFFFFF`, electric cobalt `#002BFF` (`7.1:1` contrast with `#FFFFFF` text), pitch black `#050505`, editorial crimson `#C81E0C`, `28px` blueprint graph-paper grid, micro-checkerboard seam strips, 4-point starburst marks, and concentric target rings.
-3. **Editorial Anime Dossier Details**: Oversized scattered wireframe backdrop glyphs (`原画 24FPS`), oblique production tag ribbon, interactive **3-vertical-crop `DETAIL SHOT` strip** sliced from Phat's own real cuts (`c278-poster.webp`, `golden-hour-poster.webp`, `c230-poster.webp`), parallax transparent character cel shard (`c230-cel-a.webp`), and crisp 4-point starburst click sparks (`KineticSparks.jsx`).
+## Creative Direction
+v11.0 synthesizes the two uploaded Japanese-Swiss / Y2K cobalt collage references into a tightly coupled kinetic portfolio where every graphic plane reacts logically to real user state:
+1. **Default Theme — Cobalt Paper (`:root`):** Cool gallery paper (`#F8F9FD`), International Klein Blue (`#0D25F5`, `7.1:1` with `#FFFFFF` ink), pitch ink black (`#06070B`), and razor crimson (`#C91616`) used sparingly.
+2. **Alternate Theme — Cobalt Noir (`data-theme="noir"`, 1-click toggle, persisted under `rish:theme:v11`):** Blueprint night ink (`#060812`), luminous cobalt fill (`#2448F5` with `#FFFFFF` ink, `6.0:1`), cobalt-ice text (`#82A6FF`, `8.4:1`), and crimson (`#FF4D4D`).
 
-## Contrast Guarantees (WCAG AA >= 4.5:1)
-- **Acid Dark (`#050607`)**: `--signal` (`#8BF236`) ALWAYS pairs with `--signal-ink` (`#050505`, `14.6:1`). Body ink `#FFFFFF` (`20.4:1`), muted ink `#A1ADA0` (`8.7:1`), cyan `--blue` (`#5CE1E6`, `12.8:1`).
-- **Cobalt Collage (`#FFFFFF`)**: `--signal` (`#002BFF`) ALWAYS pairs with `--signal-ink` (`#FFFFFF`, `7.1:1`). Body ink `#050505` (`20.4:1`), muted ink `#444B5E` (`8.4:1`), crimson `--blue` (`#C81E0C`, `6.0:1`).
+## Interlocking 5-Plane Kinetic System
+- **Plane Z-0:** `28px` hairline cobalt drafting grid + vertical ruled X-Sheet exposure columns (`A1///////`, `C230_24F`, `9087_876`) sliding at differential scroll speeds.
+- **Plane Z-1:** Far-left monochrome xerox data rhythm spine (`hidden xl:block`).
+- **Plane Z-2:** Two grainy Klein Blue circles (SVG turbulence filter) orbiting with scroll/pointer, stark-white filled black-outlined organic calligraphic spline contour drawn with `--scroll-p`, giant thin light-weight section numerals (`02`..`05`), drafting crosshairs, concentric target ring, and 4-point starbursts.
+- **Plane Z-3:** Mechanical couplings driven by live UI state:
+  - Hero pixel checkerboard crown (`--frame-tick`) shifts phase on every 24fps frame step.
+  - Fractured 3-cut cobalt collage grid (`C278`, `GOLDEN`, `C230`): cobalt blueprint duotone at rest, snapping cleanly to 100% pure full color on hover while nudging black corner anchor squares outward.
+  - Multi-Plane Camera live `Z-STACK` rail synchronized with layer toggles and `Explode 3D`.
+  - Cut Breakdown live `SPLIT RATIO` dual gauge synced directly to the Split Wipe / Light Table slider.
+  - Works Index solid Klein Blue left-to-right sweep (`color: #FFFFFF` on hover) + floating 24fps preview with black/crimson collage corner anchors.
+- **Plane Z-4:** Main `<video>` showreel, Cut Breakdown stage, Multi-Plane layers, Works Grid cards, and Lightbox stage remain 100% pure, opaque, and full-color.
 
-## Artwork Fidelity & Motion Safety
-- Video showreel, Cut Breakdown stages, Multi-Plane 3D layers, and Lightbox artwork stay 100% opaque, sharp, and untinted.
-- Scroll-driven backdrop slabs, floating cutout shards, scanlines, and optional 100-frame SVG guide use `pointer-events: none`.
-- Respects `prefers-reduced-motion: reduce` (freezes scroll/pointer transforms, disables click sparks, disables autoplay).
-- Outer floating cel shard and right-edge vertical telemetry rail hide below `xl` (`1280px`) to prevent any mobile `390×844` overflow.
+## Typography
+- **Editorial Serif / Kanji:** `Cormorant Garamond` (italic `Phat Tran`, `Get in touch`), `Shippori Mincho` (`原画`, `作画`, vertical rail section Kanji).
+- **Brutalist Display / Numerals:** `Archivo` (`900`), `Space Grotesk` (`300` giant numerals).
+- **Technical X-Sheet Mono:** `JetBrains Mono` (`tabular-nums`).
 
-## Dual Static Build (GitHub Pages Parity)
-- Vite input entry is `app.html` (`base: './'`).
-- `npm run build` runs `dualStaticBuild()` in `vite.config.js`:
-  - Emits compiled static bundle into `dist/` (renaming `dist/app.html` to `dist/index.html` and copying `assets/img`, `assets/video`, `assets/favicon.svg`, `data`, `.nojekyll`, `site.webmanifest`).
-  - Outside `GITHUB_ACTIONS`, syncs compiled `dist/index.html` -> `index.html` and `dist/assets/app/*` -> `assets/app/*` so both GitHub Pages Actions (`./dist`) and branch-root serving work identically.
+## Dual Static Build
+Vite input entry is `app.html` (`base: './'`). `npm run build` outputs to `dist/` and syncs compiled `index.html` + `assets/app/*` to the repo root outside `GITHUB_ACTIONS` for GitHub Pages branch/Actions parity.

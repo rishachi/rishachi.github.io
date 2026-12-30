@@ -97,20 +97,25 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
   const ch = Number(cut.height) || 933;
   const imgA = cut.stages?.[stageA] || cut.stages?.[availableKeys[0]];
   const imgB = cut.stages?.[stageB] || cut.stages?.[availableKeys[availableKeys.length - 1]];
+  const ratioA = mode === 'onion' ? onionOpacity : Math.round(splitPct);
+  const ratioB = 100 - ratioA;
 
   return (
     <section id="breakdown" aria-labelledby="breakdown-title" className="border-t border-[var(--line)]">
       <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20 xl:pr-12">
         <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="font-mono-num mb-1.5 block text-[0.7rem] font-bold tracking-[0.18em] text-[var(--signal)]">
-              SYS // 003
+          <div className="flex items-end gap-4">
+            <span className="section-numeral hidden text-[clamp(3.2rem,5.5vw,5rem)] sm:inline-block" aria-hidden="true">
+              03
             </span>
             <h2
               id="breakdown-title"
-              className="font-display m-0 text-[clamp(2rem,4vw,3.4rem)] font-black leading-[0.95] tracking-[-0.04em]"
+              className="m-0 flex flex-wrap items-baseline gap-2.5 text-[clamp(2rem,3.8vw,3.2rem)] font-black leading-[0.95] tracking-[-0.04em]"
             >
-              {t('breakdown.title')}
+              <span className="font-display">{t('breakdown.title')}</span>
+              <span className="font-serif-ed text-[0.72em] font-semibold italic text-[var(--signal-text)]" aria-hidden="true">
+                工程
+              </span>
             </h2>
           </div>
 
@@ -160,11 +165,11 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
           </div>
         </header>
 
-        {/* Asymmetric 72% / 28% Kinetic Desk */}
-        <div className="grid grid-cols-1 border-y border-[var(--line-strong)] lg:grid-cols-[minmax(0,1fr)_300px]">
+        {/* Asymmetric 72% / 28% Synchronized Mechanical Desk */}
+        <div className="grid grid-cols-1 border-y border-[var(--ink)] bg-[var(--bg-elevated)]/92 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0">
             <div className="flex flex-col items-center border-b border-[var(--line)] bg-[var(--compare-well)] px-3 pb-3.5 pt-2">
-              <div className={cn('pegbar pb-2 text-[var(--ink-muted)] opacity-70', pegFlash && 'pegbar-flash')} aria-hidden="true">
+              <div className={cn('pegbar pb-2 text-[var(--ink-muted)] opacity-75', pegFlash && 'pegbar-flash')} aria-hidden="true">
                 <svg viewBox="0 0 360 18" width="360" height="18" fill="none">
                   <rect x="34" y="5" width="44" height="8" rx="4" stroke="currentColor" strokeWidth="1.2" />
                   <circle cx="180" cy="9" r="4.5" stroke="currentColor" strokeWidth="1.2" />
@@ -199,7 +204,7 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
                   aspectRatio: `${cw} / ${ch}`,
                 }}
                 className={cn(
-                  'relative w-full select-none overflow-hidden border border-[var(--line-strong)] bg-white touch-pan-y',
+                  'relative w-full select-none overflow-hidden border border-[var(--ink)] bg-white touch-pan-y',
                   mode === 'wipe' ? 'cursor-ew-resize' : 'cursor-default',
                   pegFlash && 'chromatic-pulse'
                 )}
@@ -238,7 +243,7 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
 
                 {mode === 'wipe' && (
                   <div
-                    className="pointer-events-none absolute bottom-0 top-0 z-[4] w-[2px] -translate-x-px bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.3)]"
+                    className="pointer-events-none absolute bottom-0 top-0 z-[4] w-[2px] -translate-x-px bg-[var(--signal)] shadow-[0_0_0_1px_rgba(255,255,255,0.65)]"
                     style={{ left: 'var(--split)' }}
                   >
                     <div
@@ -256,7 +261,7 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
                         else if (e.key === 'Home') { e.preventDefault(); updateSplit(2); }
                         else if (e.key === 'End') { e.preventDefault(); updateSplit(98); }
                       }}
-                      className="pointer-events-auto absolute left-1/2 top-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center border-2 border-[var(--signal)] bg-[#050607] text-[0.82rem] font-bold text-white"
+                      className="pointer-events-auto absolute left-1/2 top-1/2 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize place-items-center border-2 border-[var(--ink)] bg-[var(--signal)] text-[0.82rem] font-bold text-white"
                     >
                       ⇆
                     </div>
@@ -271,7 +276,7 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
                 </span>
                 <span
                   data-compare-badge-b
-                  className="pointer-events-none absolute bottom-2.5 right-2.5 z-[3] border border-white/35 bg-black/88 px-2.5 py-1 text-[0.72rem] font-bold text-white"
+                  className="pointer-events-none absolute bottom-2.5 right-2.5 z-[3] border border-white/35 bg-[#06070b]/90 px-2.5 py-1 text-[0.72rem] font-bold text-white"
                 >
                   {t(`breakdown.stage.${stageB}`)}
                 </span>
@@ -279,7 +284,7 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
             </div>
 
             {mode === 'onion' && (
-              <div data-onion-bar className="flex items-center gap-4 border-b border-[var(--line)] px-2 py-2.5">
+              <div data-onion-bar className="flex items-center gap-4 border-b border-[var(--line)] px-3 py-2.5">
                 <label htmlFor="onion-range" className="whitespace-nowrap text-[0.78rem] font-semibold text-[var(--ink-soft)]">
                   {t('breakdown.opacityLabel')}
                 </label>
@@ -301,7 +306,7 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
               </div>
             )}
 
-            <div className="grid grid-cols-1 gap-4 py-3.5 sm:grid-cols-2 lg:pr-5">
+            <div className="grid grid-cols-1 gap-4 px-2 py-3.5 sm:grid-cols-2 lg:pr-5">
               <div>
                 <span className="mb-1.5 block text-[0.72rem] font-bold text-[var(--ink-muted)]">
                   {t('breakdown.layerA')}
@@ -349,8 +354,8 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
                         className={cn(
                           'coarse-target inline-flex min-h-[32px] items-center border px-2.5 text-[0.76rem] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-35',
                           active
-                            ? 'border-[var(--blue)] bg-[var(--blue-soft)] text-[var(--blue-ink)]'
-                            : 'border-[var(--line)] text-[var(--ink-muted)] hover:border-[var(--blue)] hover:text-[var(--ink)]'
+                            ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]'
+                            : 'border-[var(--line)] text-[var(--ink-muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]'
                         )}
                       >
                         {exists ? t(`breakdown.stage.${key}`) : `${t(`breakdown.stage.${key}`)} (${t('breakdown.stageUnavailable')})`}
@@ -362,7 +367,25 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
             </div>
           </div>
 
-          <aside aria-label="Cut specification sheet" className="flex flex-col gap-5 border-t border-[var(--line)] py-5 lg:border-l lg:border-t-0 lg:pl-6">
+          <aside aria-label="Cut specification sheet" className="flex flex-col gap-5 border-t border-[var(--line)] p-5 lg:border-l lg:border-t-0">
+            {/* Synchronized Mechanical Split Ratio Gauge */}
+            <div data-bd-ratio className="border-b border-[var(--line)] pb-4">
+              <div className="font-mono-num mb-1.5 flex items-center justify-between text-[0.68rem] font-bold">
+                <span className="text-[var(--ink-muted)]">{t('breakdown.ratioLabel')}</span>
+                <span className="text-[var(--signal-text)]">A {ratioA}% / B {ratioB}%</span>
+              </div>
+              <div className="flex h-2.5 w-full overflow-hidden border border-[var(--ink)] bg-[var(--bg-subtle)]">
+                <div
+                  className="h-full bg-[var(--signal)] transition-all duration-100"
+                  style={{ width: `${ratioA}%` }}
+                />
+                <div
+                  className="h-full bg-[var(--ink)] transition-all duration-100"
+                  style={{ width: `${ratioB}%` }}
+                />
+              </div>
+            </div>
+
             <dl className="m-0 grid grid-cols-2 gap-4 lg:grid-cols-1">
               <div className="border-b border-[var(--line)] pb-3">
                 <dt className="mb-1 text-[0.72rem] font-medium text-[var(--ink-muted)]">{t('breakdown.specFps')}</dt>
@@ -386,18 +409,20 @@ export default function CutBreakdown({ t, localized, breakdowns, activeCutId, se
               <span data-bd-note>{localized(cut.notes) || '—'}</span>
             </div>
 
-            {/* Cropped Real X-Sheet Collage Accent (desktop sidebar) */}
-            <div className="mt-auto hidden overflow-hidden border border-[var(--line)] bg-white p-1 lg:block" aria-hidden="true">
-              <img
-                src="assets/img/works/xsheet-blink-talk-thumb.webp"
-                alt=""
-                width="260"
-                height="96"
-                loading="lazy"
-                decoding="async"
-                className="h-[88px] w-full object-cover opacity-85"
-                style={{ objectPosition: 'center 22%' }}
-              />
+            {/* Cobalt-duotone cropped X-sheet inset (snaps to original ink on hover) */}
+            <div className="relative mt-auto hidden border border-[var(--ink)] p-1 lg:block" aria-hidden="true">
+              <div className="collage-duotone">
+                <img
+                  src="assets/img/works/xsheet-blink-talk-thumb.webp"
+                  alt=""
+                  width="260"
+                  height="88"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-[88px] w-full object-cover"
+                  style={{ objectPosition: 'center 22%' }}
+                />
+              </div>
             </div>
           </aside>
         </div>

@@ -6,7 +6,7 @@
   <title>Phat Tran (RiSH) — Layout / Genga / Douga &amp; Shiage | 2D Anime Portfolio</title>
   <meta name="description" content="Portfolio of Phat Tran (RiSH), a 2D anime artist covering Layout (LO), Key Animation (Genga), In-between (Douga), and Digital Paint (Shiage) with Clip Studio Paint EX, RETAS PaintMan, and After Effects.">
   <meta name="author" content="Phat Tran (RiSH)">
-  <meta name="theme-color" content="#050607">
+  <meta name="theme-color" content="#f8f9fd">
   <link rel="canonical" href="https://rishachi.github.io/">
 
   <!-- Open Graph / Twitter -->
@@ -27,10 +27,10 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
 
-  <!-- Brutalist Director Typography: Archivo + Space Grotesk + Noto Sans JP + JetBrains Mono -->
+  <!-- ECHO Cobalt X-Sheet Typography: Archivo + Cormorant Garamond + Shippori Mincho + Space Grotesk + Noto Sans JP + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
 
   <!-- Preload LCP showreel poster -->
   <link rel="preload" as="image" href="assets/img/golden-hour-poster.webp" fetchpriority="high">
@@ -41,11 +41,11 @@
       if (savedLang === 'ja' || savedLang === 'en') {
         document.documentElement.lang = savedLang;
       }
-      var savedTheme = localStorage.getItem('rish:theme');
-      if (savedTheme === 'light') {
-        document.documentElement.dataset.theme = 'light';
+      var savedTheme = localStorage.getItem('rish:theme:v11');
+      if (savedTheme === 'noir') {
+        document.documentElement.dataset.theme = 'noir';
         var tc = document.querySelector('meta[name="theme-color"]');
-        if (tc) tc.setAttribute('content', '#ffffff');
+        if (tc) tc.setAttribute('content', '#060812');
       }
     } catch (e) {}
   </script>

@@ -5,7 +5,7 @@ import { cn, createSpring, prefersReducedMotion } from '../lib/utils';
 const PREVIEW_W = 420;
 const PREVIEW_H = 245;
 
-function GridCard({ item, t, localized, onOpen }) {
+function GridCard({ item, idx, t, localized, onOpen }) {
   const [hovering, setHovering] = useState(false);
 
   return (
@@ -22,11 +22,12 @@ function GridCard({ item, t, localized, onOpen }) {
       className="work-card group flex flex-col bg-transparent p-0 text-left transition-opacity duration-200"
     >
       <div
-        className="work-card__media reticle-frame relative aspect-[16/10] w-full overflow-hidden border border-[var(--line)] bg-[var(--bg-elevated)] transition-colors group-hover:border-[var(--signal)]"
+        className="work-card__media reticle-frame relative aspect-[16/10] w-full overflow-hidden border border-[var(--line-strong)] bg-[var(--bg-elevated)] transition-colors group-hover:border-[var(--signal)]"
         style={item.thumbBg ? { background: item.thumbBg } : undefined}
       >
-        <span className="reticle-corner reticle-corner--tl opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-        <span className="reticle-corner reticle-corner--br opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+        <span className="font-mono-num absolute left-2 top-2 z-[2] bg-[var(--ink)] px-1.5 py-0.5 text-[0.62rem] font-bold text-[var(--bg)]">
+          {String(idx + 1).padStart(2, '0')}
+        </span>
 
         <img
           src={item.thumb}
@@ -56,7 +57,7 @@ function GridCard({ item, t, localized, onOpen }) {
           />
         )}
         {item.type === 'video' && (
-          <span className="font-mono-num absolute right-2 top-2 z-[2] bg-black/88 px-2 py-0.5 text-[0.65rem] font-bold text-[#8bf236]">
+          <span className="font-mono-num absolute right-2 top-2 z-[2] bg-[var(--signal)] px-2 py-0.5 text-[0.64rem] font-bold text-[var(--signal-ink)]">
             {t('works.videoBadge')}
           </span>
         )}
@@ -64,7 +65,7 @@ function GridCard({ item, t, localized, onOpen }) {
 
       <div className="grid gap-1 pt-2.5">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="m-0 text-[0.94rem] font-bold leading-snug tracking-tight text-[var(--ink)] group-hover:text-[var(--signal)]">
+          <h3 className="m-0 text-[0.94rem] font-bold leading-snug tracking-tight text-[var(--ink)] group-hover:text-[var(--signal-text)]">
             {localized(item.title)}
           </h3>
           <span className="font-mono-num shrink-0 text-[0.74rem] text-[var(--ink-muted)]">{item.year}</span>
@@ -154,15 +155,18 @@ export default function WorksArchive({
       <div className="checker-strip" aria-hidden="true" />
       <div className="mx-auto w-full max-w-[1440px] px-4 py-14 sm:px-6 lg:px-8 lg:py-20 xl:pr-12">
         <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="font-mono-num mb-1.5 block text-[0.7rem] font-bold tracking-[0.18em] text-[var(--signal)]">
-              SYS // 004
+          <div className="flex items-end gap-4">
+            <span className="section-numeral hidden text-[clamp(3.2rem,5.5vw,5rem)] sm:inline-block" aria-hidden="true">
+              04
             </span>
             <h2
               id="works-title"
-              className="font-display m-0 text-[clamp(2rem,4vw,3.4rem)] font-black leading-[0.95] tracking-[-0.04em]"
+              className="m-0 flex flex-wrap items-baseline gap-2.5 text-[clamp(2rem,3.8vw,3.2rem)] font-black leading-[0.95] tracking-[-0.04em]"
             >
-              {t('works.title')}
+              <span className="font-display">{t('works.title')}</span>
+              <span className="font-serif-ed text-[0.72em] font-semibold italic text-[var(--signal-text)]" aria-hidden="true">
+                作画
+              </span>
             </h2>
           </div>
 
@@ -177,7 +181,7 @@ export default function WorksArchive({
               </TabsList>
             </Tabs>
 
-            <div className="hidden items-center border border-[var(--line-strong)] md:inline-flex" role="group" aria-label="View mode">
+            <div className="hidden items-center border border-[var(--ink)] bg-[var(--bg-elevated)] md:inline-flex" role="group" aria-label="View mode">
               <button
                 type="button"
                 data-view-btn="index"
@@ -213,11 +217,11 @@ export default function WorksArchive({
           </div>
         </header>
 
-        {/* Desktop Director's Cut Index (with scanline sweep + live floating 24fps preview) */}
+        {/* Desktop X-Sheet Index (Solid Klein Blue block sweep -> white text on hover!) */}
         <div
           data-works-index
           data-active-filter={activeFilter}
-          className={cn('works-index border-t border-[var(--line-strong)]', viewMode === 'index' ? 'hidden md:block' : 'hidden')}
+          className={cn('works-index border-t border-[var(--ink)] bg-[var(--bg-elevated)]/82', viewMode === 'index' ? 'hidden md:block' : 'hidden')}
           onPointerMove={(e) => {
             if (hoveredItem && !prefersReducedMotion() && e.pointerType !== 'touch') {
               positionPreview(e.clientX, e.clientY, false);
@@ -239,12 +243,12 @@ export default function WorksArchive({
               }}
               onFocus={() => setHoveredItem(item)}
               onBlur={() => setHoveredItem(null)}
-              className="work-row group grid w-full grid-cols-[44px_minmax(0,1fr)_190px_165px_84px_24px] items-center gap-4 border-b border-[var(--line)] px-2 py-5 text-left transition-opacity duration-200"
+              className="work-row group grid w-full grid-cols-[44px_minmax(0,1fr)_190px_165px_84px_24px] items-center gap-4 border-b border-[var(--line)] px-3 py-5 text-left"
             >
-              <span className="font-mono-num text-[0.78rem] font-bold text-[var(--signal)]">
+              <span className="font-mono-num text-[0.78rem] font-bold text-[var(--signal-text)]">
                 {String(idx + 1).padStart(2, '0')}
               </span>
-              <span className="font-display text-[clamp(1.1rem,1.8vw,1.65rem)] font-bold leading-tight tracking-[-0.025em] text-[var(--ink)] transition-transform duration-200 group-hover:translate-x-3">
+              <span className="font-display text-[clamp(1.1rem,1.8vw,1.62rem)] font-bold leading-tight tracking-[-0.025em] text-[var(--ink)] group-hover:translate-x-3">
                 {localized(item.title)}
               </span>
               <span className="truncate text-[0.82rem] font-medium text-[var(--ink-soft)]">
@@ -255,7 +259,7 @@ export default function WorksArchive({
               </span>
               <span className="font-mono-num flex items-center justify-end gap-2 text-[0.74rem] text-[var(--ink-muted)]">
                 {item.type === 'video' && (
-                  <span className="font-bold text-[var(--signal)]">▶ 24</span>
+                  <span className="font-bold text-[var(--blue)]">▶ 24</span>
                 )}
                 <span>{item.year}</span>
               </span>
@@ -264,7 +268,7 @@ export default function WorksArchive({
           ))}
         </div>
 
-        {/* Collage 12-Col Grid View (default on mobile, toggleable on desktop) */}
+        {/* Asymmetric Collage Grid View */}
         <div
           data-works-grid
           data-active-filter={activeFilter}
@@ -277,6 +281,7 @@ export default function WorksArchive({
             <GridCard
               key={item.id}
               item={item}
+              idx={idx}
               t={t}
               localized={localized}
               onOpen={() => onOpenWork(filtered, idx)}
@@ -285,44 +290,43 @@ export default function WorksArchive({
         </div>
       </div>
 
-      {/* Floating Cursor-Following Live 24fps Cinema Preview */}
+      {/* Floating Cursor-Following Live 24fps Cinema Preview with Collage Corner Anchors */}
       {hoveredItem && viewMode === 'index' && (
         <div
           ref={previewRef}
           data-floating-preview
           aria-hidden="true"
-          className="floating-preview reticle-frame chamfer-sm hidden md:block"
-          style={{
-            background: hoveredItem.thumbBg || '#050505',
-          }}
+          className="floating-preview hidden md:block"
         >
-          <span className="reticle-corner reticle-corner--tl" />
-          <span className="reticle-corner reticle-corner--tr" />
-          <img
-            src={hoveredItem.thumb}
-            alt=""
-            className="h-full w-full"
-            style={{ objectFit: hoveredItem.thumbFit || 'cover' }}
-          />
-          {hoveredItem.type === 'video' && (
-            <video
-              key={hoveredItem.src}
-              src={hoveredItem.src}
-              muted
-              loop
-              autoPlay
-              playsInline
-              className="absolute inset-0 z-[1] h-full w-full"
-              style={{
-                objectFit: hoveredItem.thumbFit || 'cover',
-                background: hoveredItem.thumbBg || undefined,
-              }}
+          <span className="floating-preview__anchor floating-preview__anchor--tl" />
+          <span className="floating-preview__anchor floating-preview__anchor--br" />
+          <div className="floating-preview__inner" style={{ background: hoveredItem.thumbBg || '#06070b' }}>
+            <img
+              src={hoveredItem.thumb}
+              alt=""
+              className="h-full w-full"
+              style={{ objectFit: hoveredItem.thumbFit || 'cover' }}
             />
-          )}
-          <span className="font-mono-num absolute bottom-0 left-0 right-0 z-[2] flex items-center justify-between bg-black/88 px-2.5 py-1 text-[0.68rem] font-bold text-white">
-            <span className="truncate">{localized(hoveredItem.role)}</span>
-            <span className="text-[#8bf236]">{hoveredItem.year}</span>
-          </span>
+            {hoveredItem.type === 'video' && (
+              <video
+                key={hoveredItem.src}
+                src={hoveredItem.src}
+                muted
+                loop
+                autoPlay
+                playsInline
+                className="absolute inset-0 z-[1] h-full w-full"
+                style={{
+                  objectFit: hoveredItem.thumbFit || 'cover',
+                  background: hoveredItem.thumbBg || undefined,
+                }}
+              />
+            )}
+            <span className="font-mono-num absolute bottom-0 left-0 right-0 z-[2] flex items-center justify-between bg-[#06070b]/92 px-2.5 py-1 text-[0.68rem] font-bold text-white">
+              <span className="truncate">{localized(hoveredItem.role)}</span>
+              <span className="text-[#82a6ff]">{hoveredItem.year}</span>
+            </span>
+          </div>
         </div>
       )}
     </section>

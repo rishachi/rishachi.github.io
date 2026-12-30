@@ -30,9 +30,9 @@ function readInitialLang() {
 
 function readInitialTheme() {
   try {
-    return localStorage.getItem('rish:theme') === 'light' ? 'light' : 'dark';
+    return localStorage.getItem('rish:theme:v11') === 'noir' ? 'noir' : 'paper';
   } catch {
-    return 'dark';
+    return 'paper';
   }
 }
 
@@ -77,7 +77,6 @@ export default function App() {
     [lang]
   );
 
-  // Track active section code (001..005) for Header + System vertical rail
   useEffect(() => {
     const sections = SECTION_META.map((item) => document.getElementById(item.id)).filter(Boolean);
     if (!sections.length || typeof IntersectionObserver === 'undefined') return undefined;
@@ -106,7 +105,6 @@ export default function App() {
     };
   }, []);
 
-  // Sync language with <html>, <title>, meta description & localStorage
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = t('meta.title');
@@ -115,17 +113,15 @@ export default function App() {
     try { localStorage.setItem('rish:lang', lang); } catch {}
   }, [lang, t]);
 
-  // Sync theme with <html>, theme-color & localStorage
   useEffect(() => {
-    const isLight = theme === 'light';
-    if (isLight) document.documentElement.dataset.theme = 'light';
+    const isNoir = theme === 'noir';
+    if (isNoir) document.documentElement.dataset.theme = 'noir';
     else delete document.documentElement.dataset.theme;
     const tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.setAttribute('content', isLight ? '#ffffff' : '#050607');
-    try { localStorage.setItem('rish:theme', theme); } catch {}
+    if (tc) tc.setAttribute('content', isNoir ? '#060812' : '#f8f9fd');
+    try { localStorage.setItem('rish:theme:v11', theme); } catch {}
   }, [theme]);
 
-  // Sync URL ?filter= and ?cut=
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -181,7 +177,7 @@ export default function App() {
         setLang={setLangState}
         theme={theme}
         activeSection={activeSection}
-        toggleTheme={() => setThemeState((v) => (v === 'light' ? 'dark' : 'light'))}
+        toggleTheme={() => setThemeState((v) => (v === 'noir' ? 'paper' : 'noir'))}
       />
 
       <main id="main" tabIndex={-1}>
@@ -225,7 +221,7 @@ export default function App() {
       <footer className="border-t border-[var(--line)]">
         <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-6 text-[0.8rem] text-[var(--ink-muted)] sm:px-6 lg:px-8 xl:pr-12">
           <span className="font-mono-num">{t('footer.copy')}</span>
-          <a href="#hero" className="coarse-target inline-flex min-h-[28px] items-center font-semibold hover:text-[var(--signal)]">
+          <a href="#hero" className="coarse-target inline-flex min-h-[28px] items-center font-bold hover:text-[var(--signal-text)]">
             {t('footer.top')}
           </a>
         </div>
